@@ -50,19 +50,17 @@ create policy "own rows" on public.items for all
 ```
 
 3. Em **Project Settings → API**, copie a **Project URL** e a chave **anon public**.
-4. No `js/app.js`, procure `RADAR_CONFIG` e preencha `supabaseUrl` e `supabaseKey`. A chave anon pode ficar no código, porque a proteção dos dados vem da regra acima. Nunca use a chave `service_role`.
+4. No `index.html`, procure `RADAR_CONFIG` e preencha `supabaseUrl` e `supabaseKey`. A chave anon pode ficar no código, porque a proteção dos dados vem da regra acima. Nunca use a chave `service_role`.
 
 ### 2. Proteger o acesso
 - Em **Authentication → Sign In / Providers → Email**, é possível desligar "Confirm email" para entrar na hora.
 - Depois de criar a sua conta, desative **Allow new users to sign up**, para que ninguém mais crie conta no seu site.
 
 ### 3. Publicar
-Suba os arquivos do projeto para o repositório e ative o **GitHub Pages** (Settings → Pages → branch `main`, pasta `/root`).
+Suba o `index.html` na raiz do repositório e ative o **GitHub Pages** (Settings → Pages → branch `main`, pasta `/root`).
 
 ## Estrutura
 ```
-index.html        # estrutura da página
-css/style.css     # estilos e layout
-js/app.js         # lógica e interações
-README.md         # este arquivo
+index.html   # o site inteiro (HTML, CSS e JavaScript)
+README.md    # este arquivo
 ```

@@ -10,7 +10,257 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="css/style.css">
+<style>
+:root {
+  --bg: #000;
+  --fg: #f2f2f2;
+  --muted: #8c8c8c;
+  --faint: #5c5c5c;
+  --line: #1a1a1a;
+  --line2: #2b2b2b;
+  --surface: #0c0c0c;
+  --surface2: #161616;
+  --ok: #7bd8a4;
+  --ok-soft: rgba(123, 216, 164, .1);
+  --warn: #e8b95b;
+  --warn-soft: rgba(232, 185, 91, .1);
+  --bad: #ff7a7a;
+  --bad-soft: rgba(255, 122, 122, .1);
+  --serif: 'Instrument Serif', 'Times New Roman', serif;
+  --sans: 'Geist', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scroll-padding-top: env(safe-area-inset-top, 0px); }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--sans); font-size: 15px; line-height: 1.55; font-weight: 400;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  padding-top: calc(64px + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px));
+  padding-left: max(24px, env(safe-area-inset-left, 0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: inherit; }
+::selection { background: #fff; color: #000; }
+:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.mono { font-variant-numeric: tabular-nums; }
+.wrap { max-width: 1200px; margin: 0 auto; }
+
+/* Cabeçalho */
+.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px 48px; margin-bottom: 88px; animation: enter 1s cubic-bezier(.2, .7, .2, 1) both; }
+.brand h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(56px, 10vw, 118px); line-height: .92; letter-spacing: -.025em; margin: 0; text-wrap: balance; }
+.brand p#summary { margin: 24px 0 0; color: var(--muted); font-size: 16px; max-width: 44ch; }
+.top-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+@keyframes enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* Botões */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 40px; padding: 8px 20px; border-radius: 99px;
+  border: 1px solid var(--line2); background: transparent; color: var(--fg);
+  text-decoration: none; cursor: pointer; font-weight: 500; font-size: 14px;
+  transition: background .2s, border-color .2s, color .2s;
+}
+.btn:hover { border-color: var(--fg); }
+.btn.primary { background: var(--fg); border-color: var(--fg); color: #000; font-weight: 600; }
+.btn.primary:hover { background: #fff; border-color: #fff; }
+.btn.ghost { border-color: transparent; color: var(--muted); }
+.btn.ghost:hover { color: var(--fg); border-color: transparent; }
+.btn.danger { color: var(--bad); border-color: rgba(255, 122, 122, .35); }
+.btn.danger:hover { border-color: var(--bad); }
+.btn.small { min-height: 32px; padding: 4px 14px; font-size: 13px; }
+
+/* Números */
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-bottom: 96px; animation: enter 1s .12s cubic-bezier(.2, .7, .2, 1) both; }
+.stat { border-top: 1px solid var(--line2); padding-top: 20px; display: flex; flex-direction: column; gap: 6px; }
+.stat b { font-family: var(--serif); font-weight: 400; font-size: clamp(48px, 6vw, 72px); line-height: .95; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.stat b.warn { color: var(--warn); }
+.stat b.ok { color: var(--ok); }
+.stat span { color: var(--muted); font-size: 14px; }
+
+/* Grade */
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 88px; align-items: start; }
+.rail { order: 2; position: sticky; top: 32px; display: flex; flex-direction: column; gap: 56px; min-width: 0; }
+.main { min-width: 0; order: 1; }
+.panel { border-top: 1px solid var(--line2); padding-top: 20px; }
+.panel h2 { font-family: var(--serif); font-weight: 400; font-size: 28px; line-height: 1.1; letter-spacing: -.01em; margin: 0 0 20px; }
+
+/* Prazos */
+.dl { list-style: none; margin: 0; padding: 0; }
+.dl li + li { border-top: 1px solid var(--line); }
+.dl button { width: 100%; display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 14px; align-items: center; text-align: left; background: none; border: 0; padding: 14px 0; cursor: pointer; }
+.dl button:hover .dl-name { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.dl-date { display: flex; flex-direction: column; align-items: flex-start; line-height: 1; gap: 4px; }
+.dl-date b { font-family: var(--serif); font-weight: 400; font-size: 34px; letter-spacing: -.01em; }
+.dl-date i { font-style: normal; font-size: 12px; color: var(--muted); }
+.dl-date.t-bad b { color: var(--bad); }
+.dl-date.t-warn b { color: var(--warn); }
+.dl-name { font-weight: 500; font-size: 14.5px; overflow-wrap: anywhere; }
+.dl-what { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.empty-note { color: var(--muted); font-size: 14px; margin: 0; }
+
+/* Etiquetas */
+.pill { display: inline-flex; align-items: center; white-space: nowrap; font-size: 12.5px; font-weight: 500; padding: 3px 11px; border-radius: 99px; background: var(--surface2); color: var(--fg); border: 1px solid transparent; }
+.pill.bad { background: var(--bad-soft); color: var(--bad); }
+.pill.warn { background: var(--warn-soft); color: var(--warn); }
+.pill.ok { background: var(--ok-soft); color: var(--ok); }
+.pill.demo { background: transparent; border: 1px dashed var(--line2); color: var(--muted); }
+
+/* Gmail */
+.gm { display: flex; flex-direction: column; }
+.gm a { display: flex; justify-content: space-between; align-items: center; gap: 12px; text-decoration: none; padding: 12px 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); transition: color .2s; }
+.gm a:first-child { border-top: 0; }
+.gm a:hover { color: var(--fg); }
+.acct { margin: -8px 0 12px; color: var(--faint); font-size: 13px; overflow-wrap: anywhere; }
+
+/* Abas e filtros */
+.views { display: flex; flex-wrap: wrap; gap: 4px 32px; margin-bottom: 36px; border-bottom: 1px solid var(--line2); }
+.view { border: 0; border-bottom: 1px solid transparent; margin-bottom: -1px; background: transparent; color: var(--muted); padding: 0 0 14px; cursor: pointer; font-family: var(--serif); font-size: 28px; line-height: 1.1; letter-spacing: -.01em; transition: color .2s; }
+.view:hover { color: var(--fg); }
+.view[aria-pressed="true"] { color: var(--fg); border-bottom-color: var(--fg); }
+.view i { font-style: normal; font-family: var(--sans); font-size: 13px; margin-left: 8px; color: var(--faint); vertical-align: super; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 20px; }
+.search { flex: 1 1 240px; min-width: 0; }
+.field, .search input, .toolbar select { width: 100%; background: transparent; border: 1px solid var(--line2); border-radius: 12px; padding: 9px 14px; min-height: 42px; transition: border-color .2s; }
+.field:focus, .search input:focus, .toolbar select:focus { outline: none; border-color: var(--fg); }
+.field::placeholder, .search input::placeholder { color: var(--faint); }
+.search input { padding-left: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238c8c8c' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 14px 50%; }
+.toolbar select { width: auto; cursor: pointer; }
+.toolbar select option, .field option { background: var(--surface); color: var(--fg); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 44px; }
+.chip { border: 1px solid var(--line2); background: transparent; color: var(--muted); border-radius: 99px; padding: 5px 14px; font-size: 13px; cursor: pointer; transition: color .2s, border-color .2s; }
+.chip:hover { color: var(--fg); }
+.chip[aria-pressed="true"] { color: var(--fg); border-color: var(--fg); }
+.chip i { font-style: normal; margin-left: 7px; color: var(--faint); font-size: 12px; font-variant-numeric: tabular-nums; }
+
+/* Candidaturas */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 56px 48px; }
+.card { border-top: 1px solid var(--line2); padding-top: 22px; display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.card.closed { opacity: .55; }
+.card-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: start; }
+.ct { min-width: 0; }
+.card h3 { font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 1.02; letter-spacing: -.015em; margin: 0; overflow-wrap: anywhere; }
+.card .vaga { color: var(--muted); font-size: 14px; margin: 8px 0 0; overflow-wrap: anywhere; }
+.status-select { appearance: none; -webkit-appearance: none; cursor: pointer; border-radius: 99px; border: 1px solid var(--line2); background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 500; padding: 4px 12px; }
+.status-select[data-tone="blue"] { background: var(--surface2); color: var(--fg); border-color: transparent; }
+.status-select[data-tone="warn"] { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+.status-select[data-tone="ok"] { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+.status-select[data-tone="bad"] { background: var(--bad-soft); color: var(--bad); border-color: transparent; }
+.status-select option { background: var(--surface); color: var(--fg); }
+
+.next { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.next small { display: block; color: var(--faint); font-size: 13px; margin-bottom: 2px; }
+.next.t-bad small { color: var(--bad); }
+.next .what { font-size: 15px; font-weight: 500; overflow-wrap: anywhere; }
+.next .when { color: var(--muted); font-size: 13px; }
+.steps { display: flex; gap: 4px; }
+.steps i { flex: 1; height: 2px; background: var(--line2); }
+.steps i.on { background: var(--fg); }
+.steps-label { color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; margin-top: 10px; }
+.pay { display: flex; flex-wrap: wrap; gap: 12px 32px; font-size: 14px; }
+.pay > div { min-width: 0; display: flex; flex-direction: column; }
+.pay small { color: var(--faint); font-size: 13px; }
+.pay b { font-weight: 500; color: var(--fg); font-size: 15px; }
+.pay span { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.card-foot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+.hint { color: var(--muted); font-size: 13px; margin: 10px 0 0; }
+.card > .hint { margin: 0; }
+.req { border-top: 1px solid var(--line); }
+.req summary { cursor: pointer; padding: 12px 0; font-size: 13.5px; font-weight: 500; color: var(--muted); list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.req summary::-webkit-details-marker { display: none; }
+.req summary::after { content: '+'; font-size: 17px; color: var(--faint); }
+.req[open] summary::after { content: '\2013'; }
+.req summary:hover { color: var(--fg); }
+.req-body { padding: 0 0 12px; color: #c4c4c4; font-size: 14px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Estado vazio */
+.empty { border-top: 1px solid var(--line2); padding: 32px 0 0; max-width: 620px; }
+.empty h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 5vw, 56px); line-height: 1; letter-spacing: -.02em; margin: 0 0 18px; text-wrap: balance; }
+.empty > p { margin: 0 0 40px; color: var(--muted); max-width: 50ch; font-size: 16px; }
+.how { list-style: none; counter-reset: s; margin: 0 0 40px; padding: 0; display: flex; flex-direction: column; }
+.how li { counter-increment: s; display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 12px; align-items: baseline; padding: 18px 0; border-top: 1px solid var(--line); }
+.how li::before { content: counter(s); grid-row: span 2; font-family: var(--serif); font-size: 30px; line-height: 1; color: var(--muted); }
+.how b { font-weight: 500; font-size: 15px; }
+.how span { color: var(--muted); font-size: 14px; }
+.empty-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.state { border-top: 1px solid var(--line2); padding: 32px 0; color: var(--muted); }
+.sync { margin-top: 72px; color: var(--faint); font-size: 13px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+
+/* Janelas */
+.ov { position: fixed; inset: 0; background: rgba(0, 0, 0, .82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); display: flex; align-items: flex-start; justify-content: center; overflow-y: auto; z-index: 50;
+  padding: max(20px, env(safe-area-inset-top, 0px)) max(20px, env(safe-area-inset-right, 0px)) max(20px, env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px)); }
+.modal { width: min(740px, 100%); margin: auto; border: 1px solid var(--line2); border-radius: 24px; padding: 36px; background: var(--surface); }
+.modal h2 { font-family: var(--serif); font-weight: 400; font-size: 38px; line-height: 1.05; letter-spacing: -.015em; margin: 0 0 10px; }
+.modal .sub { color: var(--muted); margin: 0 0 28px; max-width: 56ch; }
+.form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.form .full { grid-column: 1 / -1; }
+label.l { display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted); font-weight: 500; }
+textarea.field { min-height: 90px; resize: vertical; }
+.et-head { display: flex; justify-content: space-between; align-items: center; margin: 8px 0 12px; }
+.et-head span { font-size: 13px; color: var(--muted); font-weight: 500; }
+.et-list { display: flex; flex-direction: column; gap: 10px; }
+.et { border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; }
+.et .nome { grid-column: 1 / -1; }
+.et .tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.et .done { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.modal-foot { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; margin-top: 32px; }
+.modal-foot .right { display: flex; gap: 10px; flex-wrap: wrap; margin-left: auto; }
+.err { color: var(--bad); font-size: 13px; min-height: 18px; margin: 12px 0 0; }
+.tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+pre.prompt { margin: 0 0 14px; background: transparent; border: 1px solid var(--line); border-radius: 14px; padding: 18px; white-space: pre-wrap; overflow-wrap: anywhere; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 12px; line-height: 1.7; max-height: 320px; overflow: auto; color: #bdbdbd; }
+.hr { height: 1px; background: var(--line); margin: 28px 0; }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: max(28px, env(safe-area-inset-bottom, 0px)); z-index: 80; background: var(--fg); color: #000; padding: 11px 22px; border-radius: 99px; font-size: 14px; font-weight: 500; max-width: calc(100vw - 32px); }
+.toast.err { background: #2a1010; color: var(--bad); }
+
+@media (max-width: 960px) {
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 72px; }
+  .rail { position: static; order: 2; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; margin-bottom: 72px; }
+  .top { margin-bottom: 64px; }
+}
+@media (max-width: 600px) {
+  body { padding-top: calc(40px + env(safe-area-inset-top, 0px)); padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+  .form { grid-template-columns: minmax(0, 1fr); }
+  .modal { padding: 24px; border-radius: 20px; }
+  .modal h2 { font-size: 32px; }
+  .field, .search input, .toolbar select { font-size: 16px; }
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .view { font-size: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .top, .stats { animation: none; }
+  * { transition: none !important; }
+}
+
+/* ---- cor, imagem, Manus, login ---- */
+:root { --red:#ff4545; --indigo:#a99bff; --indigo-soft:rgba(169,155,255,.13); --manus-logo:url(data:image/png;base64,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); }
+::selection { background:var(--red); color:#000; }
+:focus-visible { outline-color:var(--red); }
+.top { display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:56px; align-items:end; }
+.brand h1 { font-size:clamp(48px,8vw,104px); }
+.top-actions { margin-top:36px; }
+.art { margin:0; aspect-ratio:3/4; border-radius:24px; overflow:hidden; border:1px solid var(--line2); }
+.art img { width:100%; height:100%; object-fit:cover; object-position:50% 54%; display:block; }
+.btn.primary { background:var(--red); border-color:var(--red); color:#000; }
+.btn.primary:hover { background:#ff6a6a; border-color:#ff6a6a; }
+.stat:nth-child(1) b { color:var(--red); } .stat:nth-child(2) b { color:var(--warn); }
+.stat:nth-child(3) b { color:var(--indigo); } .stat:nth-child(4) b { color:var(--ok); }
+.view[aria-pressed="true"] { border-bottom-color:var(--red); }
+.chip[aria-pressed="true"] { border-color:var(--red); }
+.steps i.on { background:var(--red); }
+.card { transition:border-color .25s; } .card:hover { border-top-color:var(--red); }
+.status-select[data-tone="blue"] { background:var(--indigo-soft); color:var(--indigo); }
+.acct:empty { display:none; }
+.mlogo { display:block; width:150px; height:34px; background:var(--manus-logo) no-repeat left center/contain; margin:0 0 20px; }
+.mlogo.sm { display:inline-block; width:52px; height:15px; margin:0 8px 0 -2px; vertical-align:-2px; }
+.modal .how { margin-bottom:28px; } .modal .how li::before { color:var(--red); }
+.modal.narrow { width:min(440px,100%); }
+@media (max-width:960px) { .top { grid-template-columns:minmax(0,1fr); gap:40px; } .art { aspect-ratio:16/10; } }
+
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -179,7 +429,837 @@
 
 <div class="toast" id="toast" hidden></div>
 
+<script>window.RADAR_CONFIG = { supabaseUrl: "", supabaseKey: "" }; /* preencha — veja o README */</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="js/app.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var STATUS = [
+    { id: 'interessado', label: 'Interessado', tone: '' },
+    { id: 'inscrito', label: 'Inscrito', tone: 'blue' },
+    { id: 'andamento', label: 'Em andamento', tone: 'warn' },
+    { id: 'aprovado', label: 'Aprovado', tone: 'ok' },
+    { id: 'reprovado', label: 'Reprovado', tone: 'bad' },
+    { id: 'desistiu', label: 'Desistiu', tone: '' }
+  ];
+  var CLOSED = ['aprovado', 'reprovado', 'desistiu'];
+  var LS_KEY = 'radar-estagios-v1';
+
+  var $ = function (s, el) { return (el || document).querySelector(s); };
+  var esc = function (s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  };
+
+  /* ---------- datas ---------- */
+  function todayStart() { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function parseD(s) {
+    if (!s || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return null;
+    var p = s.split('-').map(Number);
+    return new Date(p[0], p[1] - 1, p[2]);
+  }
+  function daysUntil(s) { var d = parseD(s); return d ? Math.round((d - todayStart()) / 86400000) : null; }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function toISO(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function addDays(n) { var d = todayStart(); d.setDate(d.getDate() + n); return toISO(d); }
+  function wk(d) { return d.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', ''); }
+  function fmtDay(s) {
+    var d = parseD(s); if (!d) return '—';
+    var y = d.getFullYear() !== todayStart().getFullYear() ? '/' + String(d.getFullYear()).slice(2) : '';
+    return wk(d) + ' ' + pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + y;
+  }
+  function fmtShort(s) {
+    var d = parseD(s); if (!d) return '—';
+    return pad(d.getDate()) + '/' + pad(d.getMonth() + 1);
+  }
+  function rel(n) {
+    if (n == null) return '';
+    if (n < -1) return 'há ' + (-n) + ' dias';
+    if (n === -1) return 'ontem';
+    if (n === 0) return 'hoje';
+    if (n === 1) return 'amanhã';
+    return 'em ' + n + ' dias';
+  }
+  function tone(n) { return n < 0 ? 'bad' : n <= 2 ? 'bad' : n <= 7 ? 'warn' : ''; }
+  function safeUrl(u) {
+    if (!u) return '';
+    try {
+      var s = String(u).trim();
+      if (!/^https?:\/\//i.test(s)) s = 'https://' + s;
+      var x = new URL(s);
+      return /^https?:$/.test(x.protocol) ? x.href : '';
+    } catch (e) { return ''; }
+  }
+  function newId() {
+    try { if (crypto && crypto.randomUUID) return crypto.randomUUID(); } catch (e) {}
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  }
+
+  /* ---------- dados ---------- */
+  var apps = [];
+  var vagas = [];
+  var store = { db: null, col: null, ready: false, mode: 'loading' };
+  var ui = { q: '', filter: 'ativas', sort: 'prazo', view: 'cand' };
+
+  function list() { return apps; }
+
+  function loadLocal() {
+    try { var r = localStorage.getItem(LS_KEY); apps = r ? JSON.parse(r) : []; if (!Array.isArray(apps)) apps = []; } catch (e) { apps = []; }
+  }
+  function persistLocal() { try { localStorage.setItem(LS_KEY, JSON.stringify(apps)); } catch (e) {} }
+
+  var queue = Promise.resolve();
+  function enqueue(fn) {
+    queue = queue.then(fn).catch(function (e) {
+      toast('Não foi possível salvar' + (e && e.message ? ': ' + e.message : ''), true);
+    });
+    return queue;
+  }
+  function clean(a) { return JSON.parse(JSON.stringify(a)); }
+  function saveApp(a) {
+    var i = apps.findIndex(function (x) { return x.id === a.id; });
+    if (i >= 0) apps[i] = a; else apps.push(a);
+    render();
+    if (store.col) return enqueue(function () { return store.col.doc(a.id).set(clean(a)); });
+    persistLocal();
+  }
+  function removeApp(id) {
+    apps = apps.filter(function (x) { return x.id !== id; });
+    render();
+    if (store.col) return enqueue(function () { return store.col.doc(id).delete(); });
+    persistLocal();
+  }
+
+  /* ---------- eventos e prazos ---------- */
+  function eventsOf(a) {
+    var ev = [];
+    if (a.status === 'interessado' && a.prazoInscricao) ev.push({ date: a.prazoInscricao, label: 'Fim das inscrições', app: a });
+    if (CLOSED.indexOf(a.status) < 0) {
+      (a.etapas || []).forEach(function (e) {
+        if (e.feita) return;
+        var nome = e.nome || 'Etapa';
+        if (e.data) ev.push({ date: e.data, label: nome, app: a });
+        if (e.prazo && e.prazo !== e.data) ev.push({ date: e.prazo, label: 'Prazo: ' + nome, app: a });
+      });
+    }
+    return ev.sort(function (x, y) { return x.date.localeCompare(y.date); });
+  }
+  function nextInfo(a) {
+    var ev = eventsOf(a);
+    var up = ev.filter(function (e) { return daysUntil(e.date) >= 0; });
+    if (up.length) return { ev: up[0], late: false };
+    if (ev.length) return { ev: ev[ev.length - 1], late: true };
+    return null;
+  }
+  function statusOf(id) { return STATUS.find(function (s) { return s.id === id; }) || STATUS[1]; }
+
+  /* ---------- render ---------- */
+  var GMAIL = 'https://mail.google.com/mail/u/0/#', ACCT = '';
+  function gmailSearch(q) { return GMAIL + 'search/' + encodeURIComponent(q); }
+
+  function render() {
+    var L = list();
+    var open = L.filter(function (a) { return CLOSED.indexOf(a.status) < 0; });
+    var week = 0;
+    L.forEach(function (a) { eventsOf(a).forEach(function (e) { var n = daysUntil(e.date); if (n >= 0 && n <= 7) week++; }); });
+
+    var sum = $('#summary');
+    if (!store.ready) sum.textContent = 'Carregando suas candidaturas…';
+    else if (!L.length) sum.textContent = 'Nenhuma candidatura cadastrada ainda.';
+    else sum.textContent = 'Todos os seus processos seletivos, prazos e etapas num lugar só.';
+    renderStats(L, open.length, week);
+
+    renderDeadlines(L);
+    renderGmail();
+    renderChips(L);
+    renderCards(L);
+    renderVagas();
+    renderSync();
+  }
+
+  var MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+
+  function renderStats(L, ativas, week) {
+    var el = $('#stats');
+    if (!store.ready || !L.length) { el.hidden = true; return; }
+    var emAnd = L.filter(function (a) { return a.status === 'andamento'; }).length;
+    var apr = L.filter(function (a) { return a.status === 'aprovado'; }).length;
+    var items = [['Candidaturas ativas', ativas, ''], ['Prazos em 7 dias', week, week ? 'warn' : ''], ['Em andamento', emAnd, ''], ['Aprovadas', apr, apr ? 'ok' : '']];
+    el.hidden = false;
+    el.innerHTML = items.map(function (s) { return '<div class="stat"><b class="' + s[2] + '">' + s[1] + '</b><span>' + s[0] + '</span></div>'; }).join('');
+  }
+
+  function renderDeadlines(L) {
+    var ev = [];
+    L.forEach(function (a) { ev = ev.concat(eventsOf(a)); });
+    ev.sort(function (x, y) { return x.date.localeCompare(y.date); });
+    var el = $('#deadlines');
+    if (!store.ready) { el.innerHTML = '<li><p class="empty-note">Carregando…</p></li>'; return; }
+    if (!ev.length) { el.innerHTML = '<li><p class="empty-note">Nenhum prazo em aberto. Cadastre uma candidatura ou importe da Manus.</p></li>'; return; }
+    el.innerHTML = ev.slice(0, 9).map(function (e) {
+      var n = daysUntil(e.date);
+      return '<li><button type="button" data-open="' + esc(e.app.id) + '">' +
+        '<span class="dl-date t-' + tone(n) + '"><b>' + pad(parseD(e.date).getDate()) + '</b><i>' + MES[parseD(e.date).getMonth()] + '</i></span>' +
+        '<span><span class="dl-name">' + esc(e.app.empresa) + '</span><br><span class="dl-what">' + esc(e.label) + ' · ' + esc(wk(parseD(e.date))) + '</span></span>' +
+        '<span class="pill ' + tone(n) + '">' + esc(rel(n)) + '</span></button></li>';
+    }).join('');
+  }
+
+  function renderGmail() {
+    var links = [
+      ['Abrir caixa de entrada', GMAIL + 'inbox'],
+      ['Estágio e processo seletivo', gmailSearch('(estágio OR "processo seletivo" OR "programa de estágio") newer_than:90d')],
+      ['Testes, cases e entrevistas', gmailSearch('(teste OR case OR entrevista OR dinâmica) newer_than:60d')],
+      ['Confirmações de inscrição', gmailSearch('(inscrição OR candidatura) newer_than:30d')]
+    ];
+    $('#gm-top').href = GMAIL + 'inbox';
+    $('#gmail').innerHTML = links.map(function (l) {
+      return '<a href="' + esc(l[1]) + '" target="_blank" rel="noopener"><span>' + esc(l[0]) + '</span><span>↗</span></a>';
+    }).join('');
+  }
+
+  function renderChips(L) {
+    var counts = { todas: L.length, ativas: L.filter(function (a) { return CLOSED.indexOf(a.status) < 0; }).length };
+    STATUS.forEach(function (s) { counts[s.id] = L.filter(function (a) { return a.status === s.id; }).length; });
+    var defs = [{ id: 'ativas', label: 'Ativas' }, { id: 'todas', label: 'Todas' }].concat(STATUS);
+    $('#chips').innerHTML = defs.map(function (d) {
+      return '<button type="button" class="chip" data-filter="' + d.id + '" aria-pressed="' + (ui.filter === d.id) + '">' + esc(d.label) + '<i>' + counts[d.id] + '</i></button>';
+    }).join('');
+  }
+
+  function renderCards(L) {
+    var el = $('#cards');
+    if (!store.ready) { el.innerHTML = '<div class="state">Carregando…</div>'; return; }
+    $('#toolbar').hidden = !L.length; $('#chips').hidden = !L.length;
+    if (!L.length) {
+      el.innerHTML = '<section class="empty"><h2>Comece pela primeira candidatura</h2>' +
+        '<p>Os processos seletivos que hoje se perdem no Gmail passam a ficar aqui, com data e prazo de cada etapa.</p>' +
+        '<ol class="how">' +
+        '<li><b>Copie o prompt</b><span>Cole na Manus uma única vez. Ele já leva o link deste site.</span></li>' +
+        '<li><b>Mande o link da vaga</b><span>Ela abre a página, lê as etapas e devolve um JSON.</span></li>' +
+        '<li><b>Importe aqui</b><span>Prazos e etapas entram organizados, prontos para acompanhar.</span></li>' +
+        '</ol>' +
+        '<div class="empty-actions"><button class="btn primary" type="button" data-go="manus">Abrir o prompt da Manus</button>' +
+        '<button class="btn" type="button" data-go="new">Cadastrar manualmente</button></div></section>';
+      return;
+    }
+    var q = ui.q.trim().toLowerCase();
+    var v = L.filter(function (a) {
+      if (ui.filter === 'ativas' && CLOSED.indexOf(a.status) >= 0) return false;
+      if (ui.filter !== 'ativas' && ui.filter !== 'todas' && a.status !== ui.filter) return false;
+      if (q && (a.empresa + ' ' + a.vaga).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+    v.sort(function (a, b) {
+      if (ui.sort === 'empresa') return (a.empresa || '').localeCompare(b.empresa || '', 'pt-BR');
+      if (ui.sort === 'recentes') return (b.criadoEm || 0) - (a.criadoEm || 0);
+      var na = nextInfo(a), nb = nextInfo(b);
+      var ka = na && !na.late ? na.ev.date : (na ? '8' + na.ev.date : '9');
+      var kb = nb && !nb.late ? nb.ev.date : (nb ? '8' + nb.ev.date : '9');
+      if (CLOSED.indexOf(a.status) >= 0) ka = 'z' + ka;
+      if (CLOSED.indexOf(b.status) >= 0) kb = 'z' + kb;
+      return ka.localeCompare(kb);
+    });
+
+    var banner = '';
+    if (!v.length) {
+      el.innerHTML = banner + '<div class="state">' + (L.length ? 'Nenhuma candidatura neste filtro.' : 'Nenhuma candidatura ainda.') + '</div>';
+      return;
+    }
+    el.innerHTML = banner + '<div class="cards">' + v.map(cardHTML).join('') + '</div>';
+  }
+
+  function cardHTML(a) {
+    var st = statusOf(a.status);
+    var closed = CLOSED.indexOf(a.status) >= 0;
+    var url = safeUrl(a.link);
+    var et = a.etapas || [];
+    var done = et.filter(function (e) { return e.feita; }).length;
+    var nx = closed ? null : nextInfo(a);
+
+    var head;
+    if (a.demo) head = '<span class="pill demo">Exemplo</span>';
+    else head = '<select class="status-select" data-tone="' + st.tone + '" data-status="' + esc(a.id) + '" aria-label="Status de ' + esc(a.empresa) + '">' +
+      STATUS.map(function (s) { return '<option value="' + s.id + '"' + (s.id === a.status ? ' selected' : '') + '>' + s.label + '</option>'; }).join('') + '</select>';
+
+    var next = '';
+    if (nx) {
+      var n = daysUntil(nx.ev.date);
+      next = '<div class="next t-' + (nx.late ? 'bad' : tone(n)) + '"><div><small>' + (nx.late ? 'Atrasado?' : 'Próximo') + '</small><div class="what">' + esc(nx.ev.label) + '</div><div class="when mono">' + esc(fmtDay(nx.ev.date)) + '</div></div><span class="pill ' + tone(n) + '">' + esc(rel(n)) + '</span></div>';
+    } else if (!closed && a.status === 'interessado' && a.prazoInscricao) {
+      next = '';
+    } else if (closed) {
+      next = '<div class="next"><div><small>Encerrada</small><div class="what">' + esc(st.label) + '</div></div></div>';
+    } else {
+      next = '<div class="next"><div><small>Próximo</small><div class="what">Sem prazos em aberto</div></div></div>';
+    }
+
+    var steps = '';
+    if (et.length) {
+      steps = '<div><div class="steps">' + et.map(function (e) { return '<i class="' + (e.feita ? 'on' : '') + '"></i>'; }).join('') + '</div><div class="steps-label"><span>Etapas</span><span class="mono">' + done + '/' + et.length + '</span></div></div>';
+    }
+
+    var pay = '';
+    if (a.bolsaMensal || a.beneficios) {
+      pay = '<div class="pay">' +
+        (a.bolsaMensal ? '<div><small>Bolsa mensal</small><b class="mono">' + esc(a.bolsaMensal) + '</b>' + (a.bolsaFonte ? '<span>' + esc(a.bolsaFonte) + '</span>' : '') + '</div>' : '') +
+        (a.beneficios ? '<div><small>Benefícios</small><span>' + esc(a.beneficios) + '</span></div>' : '') + '</div>';
+    }
+    var foot = '';
+    if (!a.demo) {
+      foot = '<div class="card-foot">' +
+        (url ? '<a class="btn small" href="' + esc(url) + '" target="_blank" rel="noopener">Vaga ↗</a>' : '') +
+        '<a class="btn small" href="' + esc(gmailSearch('"' + a.empresa + '"')) + '" target="_blank" rel="noopener">Gmail ↗</a>' +
+        '<button class="btn small" type="button" data-open="' + esc(a.id) + '">Editar</button></div>';
+    }
+
+    return '<article class="card' + (closed ? ' closed' : '') + '">' +
+      '<div class="card-head"><div class="ct"><h3>' + esc(a.empresa) + '</h3><p class="vaga">' + esc(a.vaga || 'Sem nome de vaga') + '</p></div>' + head + '</div>' +
+      next + pay + steps + foot + '</article>';
+  }
+
+  function renderSync() {
+    var t = {
+      loading: 'Conectando…',
+      cloud: 'Salvo na sua conta' + (ACCT ? ' (' + ACCT + ')' : '') + '.',
+      local: 'Modo local: salvo só neste navegador. Para salvar na sua conta, ative o login (veja o README).',
+      slow: 'O servidor não respondeu ainda. O que aparece pode estar desatualizado.',
+      error: 'Não foi possível carregar os dados salvos. Recarregue a página.'
+    }[store.mode];
+    $('#sync').textContent = t;
+  }
+
+  /* ---------- toast ---------- */
+  var toastT;
+  function toast(msg, isErr) {
+    var t = $('#toast'); t.textContent = msg; t.className = 'toast' + (isErr ? ' err' : ''); t.hidden = false;
+    clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, 3800);
+  }
+
+  /* ---------- editor ---------- */
+  var editingId = null, delArmed = false;
+  function etRow(e) {
+    e = e || { nome: '', data: '', prazo: '', feita: false };
+    var d = document.createElement('div'); d.className = 'et';
+    d.innerHTML =
+      '<label class="l nome">Nome da etapa<input class="field et-nome" placeholder="Ex.: Teste online, Case, Entrevista" value="' + esc(e.nome) + '"></label>' +
+      '<label class="l">Data prevista<input class="field et-data" type="date" value="' + esc(e.data) + '"></label>' +
+      '<label class="l">Prazo para cumprir<input class="field et-prazo" type="date" value="' + esc(e.prazo) + '"></label>' +
+      '<div class="tools"><label class="done"><input type="checkbox" class="et-feita"' + (e.feita ? ' checked' : '') + '> Concluída</label><button type="button" class="btn small ghost et-rm">Remover</button></div>';
+    return d;
+  }
+  function openEditor(id) {
+    var a = id ? apps.find(function (x) { return x.id === id; }) : null;
+    if (id && !a) return;
+    editingId = a ? a.id : null;
+    var d = a || { empresa: '', vaga: '', link: '', status: 'inscrito', prazoInscricao: '', etapas: [], notas: '' };
+    $('#ed-title').textContent = a ? 'Editar candidatura' : 'Nova candidatura';
+    $('#f-empresa').value = d.empresa; $('#f-vaga').value = d.vaga; $('#f-link').value = d.link;
+    $('#f-status').value = d.status; $('#f-insc').value = d.prazoInscricao || ''; $('#f-notas').value = d.notas || '';
+    $('#f-bolsa').value = d.bolsaMensal || ''; $('#f-bolsafonte').value = d.bolsaFonte || ''; $('#f-benef').value = d.beneficios || '';
+    var lst = $('#et-list'); lst.innerHTML = '';
+    (d.etapas || []).forEach(function (e) { lst.appendChild(etRow(e)); });
+    $('#ed-err').textContent = '';
+    delArmed = false; var del = $('#ed-del'); del.hidden = !a; del.textContent = 'Excluir';
+    $('#ov-edit').hidden = false;
+    setTimeout(function () { $('#f-empresa').focus(); }, 0);
+  }
+  function closeEditor() { $('#ov-edit').hidden = true; }
+
+  function saveEditor() {
+    var empresa = $('#f-empresa').value.trim();
+    if (!empresa) { $('#ed-err').textContent = 'Informe o nome da empresa.'; $('#f-empresa').focus(); return; }
+    var prev = editingId ? apps.find(function (x) { return x.id === editingId; }) : null;
+    var etapas = Array.prototype.map.call(document.querySelectorAll('#et-list .et'), function (r) {
+      return { nome: $('.et-nome', r).value.trim(), data: $('.et-data', r).value, prazo: $('.et-prazo', r).value, feita: $('.et-feita', r).checked };
+    }).filter(function (e) { return e.nome || e.data || e.prazo; });
+    var a = {
+      id: prev ? prev.id : newId(), criadoEm: prev ? prev.criadoEm : Date.now(),
+      empresa: empresa, vaga: $('#f-vaga').value.trim(), link: $('#f-link').value.trim(),
+      status: $('#f-status').value, prazoInscricao: $('#f-insc').value, etapas: etapas, notas: $('#f-notas').value.trim(),
+      bolsaMensal: $('#f-bolsa').value.trim(), bolsaFonte: $('#f-bolsafonte').value.trim(), beneficios: $('#f-benef').value.trim()
+    };
+    saveApp(a); closeEditor(); toast('Candidatura salva');
+  }
+
+  /* ---------- Manus: prompts e importação ---------- */
+  var JSON_EX = '{\n  "empresa": "Nome da empresa",\n  "vaga": "Nome do programa ou da vaga",\n  "link": "URL da candidatura",\n  "status": "inscrito",\n  "prazoInscricao": "AAAA-MM-DD",\n  "etapas": [\n    { "nome": "Teste online", "data": "AAAA-MM-DD", "prazo": "AAAA-MM-DD" },\n    { "nome": "Entrevista", "data": "AAAA-MM-DD", "prazo": "" }\n  ],\n  "bolsaMensal": "R$ 0.000",\n  "bolsaFonte": "página da vaga, ou estimativa com o nome do site consultado",\n  "beneficios": "VR, VT, plano de saúde etc.",\n  "notas": "Documentos exigidos e observações importantes"\n}';
+
+  function prompt1Base() {
+    return 'Você é meu assistente de organização de candidaturas de estágio. Toda vez que eu te enviar o link de uma candidatura, faça exatamente isto:\n\n' +
+      '1. Abra o link no navegador e leia a página inteira, incluindo seções como "Etapas", "Processo seletivo", "Cronograma", "Calendário", "Perguntas frequentes" e "Requisitos". Se a página pedir login e eu já estiver logado no navegador, continue normalmente.\n\n' +
+      '2. Apenas leia. Não preencha formulários, não clique em "Inscrever-se", "Enviar" ou "Finalizar" e não altere nada na minha conta.\n\n' +
+      '3. Extraia:\n' +
+      '- empresa e nome do programa ou da vaga;\n' +
+      '- data final para inscrição;\n' +
+      '- todas as etapas do processo seletivo, na ordem (por exemplo: inscrição, testes online, vídeo, case, dinâmica de grupo, entrevistas, oferta);\n' +
+      '- para cada etapa: a data prevista e o prazo que eu tenho para cumprir (por exemplo, entregar o teste em 3 dias ou enviar documentos até certa data);\n' +
+      '- bolsa-auxílio mensal e benefícios (vale-refeição, vale-transporte, plano de saúde etc.) quando a página informar;\n' +
+      '- documentos exigidos e observações importantes, em poucas linhas.\n\n' +
+      '4. Escreva todas as datas no formato AAAA-MM-DD. Se a página não informar o ano, use o próximo ano em que aquela data ainda não passou. Se a data for apenas um mês ou um período, deixe o campo como "" e escreva o período em "notas".\n\n' +
+      '5. Não invente nada. Se uma informação não estiver na página, deixe o campo como "" e anote em "notas" o que faltou. A única exceção é a bolsa: se a página não informar o valor, pesquise na web quanto essa empresa costuma pagar de bolsa-auxílio a estagiários nessa área e cidade (por exemplo em Glassdoor, Vagas.com, Catho, LinkedIn e relatos recentes de estagiários). Se encontrar, preencha "bolsaMensal" com o valor ou a faixa mais comum e escreva em "bolsaFonte" que é uma estimativa, de qual site veio e o ano da informação. Se a página informar o valor, escreva "página da vaga" em "bolsaFonte". Se não achar nada confiável, deixe "bolsaMensal" como "" e diga isso em "notas".\n\n' +
+      '6. Use "status": "inscrito" quando eu disser que já me candidatei e "interessado" quando eu disser que ainda vou me candidatar.\n\n' +
+      '7. Monte um bloco de código JSON válido neste formato:\n\n' + JSON_EX + '\n\n' +
+      '';
+  }
+  function prompt2Base() {
+    var nomes = [];
+    apps.forEach(function (a) { if (CLOSED.indexOf(a.status) < 0 && a.empresa && nomes.indexOf(a.empresa) < 0) nomes.push(a.empresa); });
+    var lista = nomes.length ? nomes.join(', ') : 'todas as empresas em que eu me candidatei';
+    return 'Abra o Gmail no navegador (já estou logado) e procure e-mails dos últimos 60 dias sobre processos seletivos de estágio. Busque por "estágio", "processo seletivo", "teste online", "entrevista", "case" e pelos nomes destas empresas: ' + lista + '.\n\n' +
+      'Apenas leia. Não responda e-mails, não arquive, não apague e não clique em links de testes ou formulários.\n\n' +
+      'Para cada empresa com novidades (convite para teste, entrevista marcada, mudança de data, prazo novo, reprovação ou aprovação), extraia a etapa, a data e o prazo para cumprir. Datas no formato AAAA-MM-DD. Não invente nada: o que não estiver no e-mail fica como "".\n\n' +
+      'Monte um bloco de código JSON válido contendo uma lista com um objeto por empresa, neste formato:\n\n[\n' + JSON_EX.replace(/^/gm, '  ') + '\n]\n\n' +
+      'Se algum e-mail trouxer valor de bolsa ou benefícios, preencha "bolsaMensal", "beneficios" e escreva "e-mail" em "bolsaFonte".\n\n' +
+      'Use "status": "andamento" se houver etapa nova ou marcada, "reprovado" se o e-mail disser que não segui no processo e "aprovado" se houve oferta.';
+  }
+  function siteUrl() { var u = location.href.split('#')[0].split('?')[0]; return /^https?:/.test(u) ? u : '[cole aqui o link do seu site]'; }
+  function deliver(onde) {
+    return '\n\nENTREGA: meu painel fica em ' + siteUrl() + ' . Use o meu navegador, onde já estou logado. Abra o link, ' + onde + ' Confirme que apareceu no painel e me diga o que entrou. Neste painel você pode clicar e digitar (a regra de apenas ler vale para as páginas das empresas e do Gmail). Se o painel pedir login, pare e me avise, sem criar conta. Se não conseguir abrir o painel, envie o JSON aqui no chat.';
+  }
+  var DEL_C = 'clique em "Atualizar com a Manus", cole o JSON no campo "Resposta da Manus (JSON)" e clique em "Importar".';
+  var DEL_V = 'abra a aba "Vagas abertas", clique em "Buscar vagas com a Manus", cole o JSON no campo "Resposta da Manus (JSON)" e clique em "Importar vagas".';
+  function prompt1() { return 'Meu painel de candidaturas é o site ' + siteUrl() + ' .\n\n' + prompt1Base() + deliver(DEL_C); }
+  function prompt2() { return prompt2Base() + deliver(DEL_C); }
+  function promptVagas() { return promptVagasBase() + deliver(DEL_V); }
+
+  var tab = 1;
+  function showPrompt() {
+    $('#prompt-text').textContent = tab === 1 ? prompt1() : prompt2();
+    $('#tab-1').setAttribute('aria-pressed', tab === 1); $('#tab-2').setAttribute('aria-pressed', tab === 2);
+  }
+  function copyText(text, el) {
+    function fallback() {
+      var r = document.createRange(); r.selectNodeContents(el); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      toast('Selecionei o texto. Use Ctrl+C (ou Cmd+C) para copiar.');
+    }
+    try { navigator.clipboard.writeText(text).then(function () { toast('Prompt copiado'); }, fallback); } catch (e) { fallback(); }
+  }
+
+  function extractJSON(t) {
+    t = t.trim();
+    var f = t.match(/```(?:json)?\s*([\s\S]*?)```/i); if (f) t = f[1].trim();
+    var a = t.search(/[\[{]/); if (a < 0) throw new Error('Não encontrei JSON no texto colado.');
+    var end = Math.max(t.lastIndexOf(']'), t.lastIndexOf('}'));
+    var data = JSON.parse(t.slice(a, end + 1));
+    if (data && !Array.isArray(data) && Array.isArray(data.candidaturas)) data = data.candidaturas;
+    return Array.isArray(data) ? data : [data];
+  }
+  function normDate(v) {
+    v = String(v == null ? '' : v).trim();
+    var m = v.match(/^(\d{4})-(\d{2})-(\d{2})/); if (m) return m[0];
+    var b = v.match(/^(\d{2})\/(\d{2})\/(\d{4})/); return b ? b[3] + '-' + b[2] + '-' + b[1] : '';
+  }
+  function pick(o, keys) { for (var i = 0; i < keys.length; i++) { if (o[keys[i]] != null && o[keys[i]] !== '') return o[keys[i]]; } return ''; }
+  function norm(o) {
+    return {
+      empresa: String(pick(o, ['empresa', 'company'])).trim(),
+      vaga: String(pick(o, ['vaga', 'programa', 'cargo'])).trim(),
+      link: String(pick(o, ['link', 'url'])).trim(),
+      status: STATUS.some(function (s) { return s.id === o.status; }) ? o.status : '',
+      prazoInscricao: normDate(pick(o, ['prazoInscricao', 'prazo_inscricao', 'fimInscricao'])),
+      etapas: (Array.isArray(o.etapas) ? o.etapas : []).map(function (e) {
+        return { nome: String(pick(e, ['nome', 'name'])).trim(), data: normDate(e.data), prazo: normDate(e.prazo), feita: !!e.feita };
+      }),
+      bolsaMensal: String(pick(o, ['bolsaMensal', 'bolsa', 'salario'])).trim(),
+      bolsaFonte: String(pick(o, ['bolsaFonte', 'fonteBolsa'])).trim(),
+      beneficios: String(pick(o, ['beneficios', 'benefícios'])).trim(),
+      notas: String(pick(o, ['notas', 'observacoes'])).trim(),
+      id: o.id ? String(o.id) : '', criadoEm: o.criadoEm
+    };
+  }
+  function keyOf(a) { return (String(a.empresa).toLowerCase() + '|' + String(a.vaga).toLowerCase()); }
+  function sameLink(a, b) { return a && b && a.replace(/\/+$/, '').toLowerCase() === b.replace(/\/+$/, '').toLowerCase(); }
+
+  function importText(text) {
+    var items = extractJSON(text).map(norm).filter(function (x) { return x.empresa; });
+    if (!items.length) throw new Error('Nenhuma candidatura com nome de empresa foi encontrada.');
+    var added = 0, updated = 0;
+    items.forEach(function (n) {
+      var ex = apps.find(function (a) { return (n.id && a.id === n.id) || sameLink(a.link, n.link) || keyOf(a) === keyOf(n) || (!n.vaga && a.empresa.toLowerCase() === n.empresa.toLowerCase()); });
+      if (!ex) {
+        saveApp({ id: n.id || newId(), criadoEm: n.criadoEm || Date.now(), empresa: n.empresa, vaga: n.vaga, link: n.link, status: n.status || 'inscrito',
+          prazoInscricao: n.prazoInscricao, etapas: n.etapas, notas: n.notas,
+          bolsaMensal: n.bolsaMensal, bolsaFonte: n.bolsaFonte, beneficios: n.beneficios });
+        added++;
+      } else {
+        var m = clean(ex);
+        if (n.vaga) m.vaga = n.vaga;
+        if (n.link) m.link = n.link;
+        if (n.status) m.status = n.status;
+        if (n.prazoInscricao) m.prazoInscricao = n.prazoInscricao;
+        if (n.bolsaMensal) { m.bolsaMensal = n.bolsaMensal; m.bolsaFonte = n.bolsaFonte; }
+        if (n.beneficios) m.beneficios = n.beneficios;
+        m.etapas = m.etapas || [];
+        n.etapas.forEach(function (e) {
+          var t = m.etapas.find(function (x) { return x.nome.toLowerCase() === e.nome.toLowerCase(); });
+          if (t) { if (e.data) t.data = e.data; if (e.prazo) t.prazo = e.prazo; if (e.feita) t.feita = true; }
+          else if (e.nome) m.etapas.push(e);
+        });
+        if (n.notas && (m.notas || '').indexOf(n.notas) < 0) m.notas = m.notas ? m.notas + '\n' + n.notas : n.notas;
+        saveApp(m); updated++;
+      }
+    });
+    return { added: added, updated: updated };
+  }
+
+  /* ---------- eventos ---------- */
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    var o = t.closest && t.closest('[data-open]'); if (o) { openEditor(o.getAttribute('data-open')); return; }
+    var f = t.closest && t.closest('[data-filter]'); if (f) { ui.filter = f.getAttribute('data-filter'); render(); return; }
+    var g = t.closest && t.closest('[data-go]'); if (g) { $({ manus: '#btn-manus', vagas: '#btn-vagas' }[g.getAttribute('data-go')] || '#btn-new').click(); return; }
+    var vw = t.closest && t.closest('[data-view]'); if (vw) { ui.view = vw.getAttribute('data-view'); render(); return; }
+    var vf = t.closest && t.closest('[data-vfilter]'); if (vf) { vui.filter = vf.getAttribute('data-vfilter'); renderVagas(); return; }
+    var vs = t.closest && t.closest('[data-vsave]'); if (vs) { guardarVaga(vs.getAttribute('data-vsave')); return; }
+    var vd = t.closest && t.closest('[data-vdel]');
+    if (vd) {
+      if (vd.getAttribute('data-armed') !== '1') {
+        vd.setAttribute('data-armed', '1'); vd.textContent = 'Confirmar';
+        setTimeout(function () { if (vd.isConnected) { vd.removeAttribute('data-armed'); vd.textContent = 'Descartar'; } }, 3500);
+      } else { removeVaga(vd.getAttribute('data-vdel')); toast('Vaga descartada'); }
+      return;
+    }
+    if (t.classList && t.classList.contains('ov') && t.id !== 'ov-login') { t.hidden = true; return; }
+    var rm = t.closest && t.closest('.et-rm'); if (rm) { rm.closest('.et').remove(); return; }
+  });
+  document.addEventListener('change', function (ev) {
+    var s = ev.target.closest && ev.target.closest('[data-status]');
+    if (s) {
+      var a = apps.find(function (x) { return x.id === s.getAttribute('data-status'); });
+      if (a) { var m = clean(a); m.status = s.value; saveApp(m); }
+    }
+  });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') { $('#ov-edit').hidden = true; $('#ov-manus').hidden = true; $('#ov-vagas').hidden = true; } });
+
+  $('#q').addEventListener('input', function (e) { ui.q = e.target.value; renderCards(list()); });
+  $('#sort').addEventListener('change', function (e) { ui.sort = e.target.value; renderCards(list()); });
+  $('#btn-new').addEventListener('click', function () { openEditor(null); });
+  $('#et-add').addEventListener('click', function () { var r = etRow(); $('#et-list').appendChild(r); $('.et-nome', r).focus(); });
+  $('#ed-cancel').addEventListener('click', closeEditor);
+  $('#ed-save').addEventListener('click', saveEditor);
+  $('#ed-del').addEventListener('click', function () {
+    if (!delArmed) { delArmed = true; this.textContent = 'Confirmar exclusão'; return; }
+    removeApp(editingId); closeEditor(); toast('Candidatura excluída');
+  });
+  $('#f-status').innerHTML = STATUS.map(function (s) { return '<option value="' + s.id + '">' + s.label + '</option>'; }).join('');
+
+  $('#btn-manus').addEventListener('click', function () { $('#mn-err').textContent = ''; showPrompt(); $('#ov-manus').hidden = false; });
+  $('#tab-1').addEventListener('click', function () { tab = 1; showPrompt(); });
+  $('#tab-2').addEventListener('click', function () { tab = 2; showPrompt(); });
+  $('#copy-prompt').addEventListener('click', function () { copyText($('#prompt-text').textContent, $('#prompt-text')); });
+  $('#mn-close').addEventListener('click', function () { $('#ov-manus').hidden = true; });
+  $('#mn-import').addEventListener('click', function () {
+    var txt = $('#import-text').value;
+    if (!txt.trim()) { $('#mn-err').textContent = 'Cole o JSON que a Manus devolveu.'; return; }
+    try {
+      var r = importText(txt);
+      $('#import-text').value = ''; $('#mn-err').textContent = ''; $('#ov-manus').hidden = true;
+      toast(r.added + (r.added === 1 ? ' nova' : ' novas') + ' · ' + r.updated + (r.updated === 1 ? ' atualizada' : ' atualizadas'));
+    } catch (e) {
+      $('#mn-err').textContent = 'Não consegui ler esse texto: ' + e.message + ' Peça à Manus para responder só com o JSON.';
+    }
+  });
+
+  /* ---------- vagas abertas ---------- */
+  var LS_V = 'radar-vagas-v1', LS_F = 'radar-filtros-v1';
+  var vui = { q: '', filter: 'abertas' };
+  var vready = false;
+
+  function loadLocalV() {
+    try { var r = localStorage.getItem(LS_V); vagas = r ? JSON.parse(r) : []; if (!Array.isArray(vagas)) vagas = []; } catch (e) { vagas = []; }
+    vready = true;
+  }
+  function persistV() { try { localStorage.setItem(LS_V, JSON.stringify(vagas)); } catch (e) {} }
+  function subscribeVagas() {
+    var tm = setTimeout(function () { if (!vready) { vready = true; render(); } }, 10000);
+    store.vcol.onSnapshot(function (snap) {
+      clearTimeout(tm);
+      vagas = snap.docs.map(function (d) { var x = d.data() || {}; x.id = d.id; return x; });
+      vready = true; render();
+    }, function () { clearTimeout(tm); vready = true; render(); });
+  }
+  function saveVaga(v) {
+    var i = vagas.findIndex(function (x) { return x.id === v.id; });
+    if (i >= 0) vagas[i] = v; else vagas.push(v);
+    render();
+    if (store.vcol) return enqueue(function () { return store.vcol.doc(v.id).set(clean(v)); });
+    persistV();
+  }
+  function removeVaga(id) {
+    vagas = vagas.filter(function (x) { return x.id !== id; });
+    render();
+    if (store.vcol) return enqueue(function () { return store.vcol.doc(id).delete(); });
+    persistV();
+  }
+  function vagaInfo(v) { var n = daysUntil(v.prazoInscricao); return { n: n, closed: n != null && n < 0 }; }
+
+  function renderVagas() {
+    var abertas = vagas.filter(function (v) { return !vagaInfo(v).closed; });
+    $('#vt-cand').textContent = apps.length;
+    $('#vt-vagas').textContent = abertas.length;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-view]'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-view') === ui.view); });
+    $('#cand-view').hidden = ui.view !== 'cand';
+    $('#vagas-view').hidden = ui.view !== 'vagas';
+    if (ui.view !== 'vagas') return;
+
+    var el = $('#vagas-list');
+    $('#vsearch').hidden = !vagas.length; $('#vchips').hidden = !vagas.length;
+    if (!vready) { el.innerHTML = '<div class="state">Carregando…</div>'; return; }
+    if (!vagas.length) {
+      el.innerHTML = '<section class="empty"><h2>Descubra vagas sem caçar em cada site</h2>' +
+        '<p>A Manus pesquisa programas de estágio abertos nas empresas que você escolher e devolve link, bolsa, prazo de inscrição e requisitos obrigatórios.</p>' +
+        '<ol class="how">' +
+        '<li><b>Diga o que procura</b><span>Empresas, curso, cidade e ano de formatura.</span></li>' +
+        '<li><b>Cole o prompt na Manus</b><span>Ela lê as páginas de carreira e os sites de vagas, sem se inscrever em nada.</span></li>' +
+        '<li><b>Importe o resultado</b><span>As vagas aparecem aqui, ordenadas por quem fecha primeiro.</span></li>' +
+        '</ol><div class="empty-actions"><button class="btn primary" type="button" data-go="vagas">Montar o prompt de busca</button></div></section>';
+      return;
+    }
+    var encerradas = vagas.length - abertas.length;
+    var defs = [['abertas', 'Abertas', abertas.length], ['encerradas', 'Encerradas', encerradas], ['todas', 'Todas', vagas.length]];
+    $('#vchips').innerHTML = defs.map(function (d) {
+      return '<button type="button" class="chip" data-vfilter="' + d[0] + '" aria-pressed="' + (vui.filter === d[0]) + '">' + d[1] + '<i>' + d[2] + '</i></button>';
+    }).join('');
+
+    var q = vui.q.trim().toLowerCase();
+    var v = vagas.filter(function (x) {
+      var c = vagaInfo(x).closed;
+      if (vui.filter === 'abertas' && c) return false;
+      if (vui.filter === 'encerradas' && !c) return false;
+      if (q && ((x.empresa || '') + ' ' + (x.vaga || '')).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+    v.sort(function (a, b) {
+      function k(x) { var i = vagaInfo(x); return i.closed ? 'z' + x.prazoInscricao : (x.prazoInscricao ? 'a' + x.prazoInscricao : 'm'); }
+      return k(a).localeCompare(k(b));
+    });
+    if (!v.length) { el.innerHTML = '<div class="state">Nenhuma vaga neste filtro.</div>'; return; }
+    el.innerHTML = '<div class="cards">' + v.map(vcardHTML).join('') + '</div>';
+  }
+
+  function vcardHTML(v) {
+    var inf = vagaInfo(v), url = safeUrl(v.link);
+    var tn = inf.closed ? 'bad' : (inf.n == null ? '' : tone(inf.n));
+    var pill = v.prazoInscricao
+      ? '<span class="pill ' + tn + '">' + (inf.closed ? 'Encerrada' : esc(rel(inf.n))) + '</span>'
+      : '<span class="pill">Sem data</span>';
+    var prazo = v.prazoInscricao
+      ? '<div class="next t-' + (inf.closed ? 'bad' : tn) + '"><div><small>Inscrições até</small><div class="what mono">' + esc(fmtDay(v.prazoInscricao)) + '</div></div></div>'
+      : '<div class="next"><div><small>Inscrições</small><div class="what">Data limite não informada</div></div></div>';
+    var pay = '';
+    if (v.bolsaMensal || v.beneficios || v.local) {
+      pay = '<div class="pay">' +
+        (v.bolsaMensal ? '<div><small>Bolsa mensal</small><b class="mono">' + esc(v.bolsaMensal) + '</b>' + (v.bolsaFonte ? '<span>' + esc(v.bolsaFonte) + '</span>' : '') + '</div>' : '') +
+        (v.local ? '<div><small>Local</small><span>' + esc(v.local) + '</span></div>' : '') +
+        (v.beneficios ? '<div><small>Benefícios</small><span>' + esc(v.beneficios) + '</span></div>' : '') + '</div>';
+    }
+    var req = v.requisitos
+      ? '<details class="req"' + (v.requisitos.length < 160 ? ' open' : '') + '><summary>Requisitos obrigatórios</summary><div class="req-body">' + esc(v.requisitos) + '</div></details>'
+      : '<p class="hint">Requisitos não informados.</p>';
+    return '<article class="card' + (inf.closed ? ' closed' : '') + '">' +
+      '<div class="card-head">' +
+      '<div class="ct"><h3>' + esc(v.empresa) + '</h3><p class="vaga">' + esc(v.vaga || 'Programa de estágio') + '</p></div>' + pill + '</div>' +
+      prazo + pay + req +
+      '<div class="card-foot">' +
+      (url ? '<a class="btn small primary" href="' + esc(url) + '" target="_blank" rel="noopener">Me candidatar ↗</a>' : '') +
+      '<button class="btn small" type="button" data-vsave="' + esc(v.id) + '">Guardar nas candidaturas</button>' +
+      '<button class="btn small danger" type="button" data-vdel="' + esc(v.id) + '">Descartar</button></div></article>';
+  }
+
+  function guardarVaga(id) {
+    var v = vagas.find(function (x) { return x.id === id; }); if (!v) return;
+    var notas = [];
+    if (v.requisitos) notas.push('Requisitos: ' + v.requisitos);
+    if (v.local) notas.push('Local: ' + v.local);
+    saveApp({ id: newId(), criadoEm: Date.now(), empresa: v.empresa, vaga: v.vaga || '', link: v.link || '', status: 'interessado',
+      prazoInscricao: v.prazoInscricao || '', etapas: [], notas: notas.join('\n'),
+      bolsaMensal: v.bolsaMensal || '', bolsaFonte: v.bolsaFonte || '', beneficios: v.beneficios || '' });
+    removeVaga(v.id);
+    toast('Guardada em Candidaturas como "Interessado"');
+  }
+
+  function normV(o) {
+    return {
+      empresa: String(pick(o, ['empresa', 'company'])).trim(),
+      vaga: String(pick(o, ['vaga', 'titulo', 'programa', 'cargo'])).trim(),
+      link: String(pick(o, ['link', 'url'])).trim(),
+      prazoInscricao: normDate(pick(o, ['prazoInscricao', 'prazo_inscricao', 'fimInscricao'])),
+      bolsaMensal: String(pick(o, ['bolsaMensal', 'bolsa', 'salario'])).trim(),
+      bolsaFonte: String(pick(o, ['bolsaFonte', 'fonteBolsa'])).trim(),
+      beneficios: String(pick(o, ['beneficios', 'benefícios'])).trim(),
+      requisitos: String(pick(o, ['requisitos', 'descricao', 'requisitosObrigatorios'])).trim(),
+      local: String(pick(o, ['local', 'cidade'])).trim(),
+      fonte: String(pick(o, ['fonte', 'origem'])).trim()
+    };
+  }
+  function importVagas(text) {
+    var items = extractJSON(text).map(normV).filter(function (x) { return x.empresa; });
+    if (!items.length) throw new Error('Nenhuma vaga com nome de empresa foi encontrada.');
+    var added = 0, upd = 0, skip = 0;
+    items.forEach(function (n) {
+      var ex = vagas.find(function (a) { return sameLink(a.link, n.link) || keyOf(a) === keyOf(n); });
+      if (!ex) {
+        if (n.link && apps.some(function (a) { return sameLink(a.link, n.link); })) { skip++; return; }
+        var nv = clean(n); nv.id = newId(); nv.criadoEm = Date.now();
+        saveVaga(nv); added++;
+      } else {
+        var m = clean(ex);
+        Object.keys(n).forEach(function (k) { if (n[k]) m[k] = n[k]; });
+        saveVaga(m); upd++;
+      }
+    });
+    return { added: added, upd: upd, skip: skip };
+  }
+
+  function getFiltros() { try { return JSON.parse(localStorage.getItem(LS_F)) || {}; } catch (e) { return {}; } }
+  function lerFiltros() {
+    return { empresas: $('#vf-empresas').value.trim(), curso: $('#vf-curso').value.trim(), cidade: $('#vf-cidade').value.trim(), formatura: $('#vf-formatura').value.trim() };
+  }
+  function promptVagasBase() {
+    var f = lerFiltros();
+    var h = new Date();
+    var hoje = pad(h.getDate()) + '/' + pad(h.getMonth() + 1) + '/' + h.getFullYear();
+    return 'Hoje é ' + hoje + '. Você é meu assistente de busca de vagas de estágio. Pesquise e me devolva os programas e vagas de estágio que estão ABERTOS para inscrição agora.\n\n' +
+      'Meu perfil:\n' +
+      '- Empresas de interesse: ' + (f.empresas || 'grandes empresas e bancos do Brasil') + '\n' +
+      '- Curso: ' + (f.curso || 'qualquer curso') + '\n' +
+      '- Cidade ou modalidade: ' + (f.cidade || 'qualquer cidade ou remoto') + '\n' +
+      '- Previsão de formatura: ' + (f.formatura || 'não informada') + '\n\n' +
+      'Onde procurar: primeiro as páginas oficiais de carreira e de programas de estágio das empresas acima; depois Gupy, Vagas.com, Catho, LinkedIn Vagas, Infojobs, CIEE e IEL. Se eu estiver logado no navegador, pode usar minha sessão. Prefira sempre a página oficial da empresa.\n\n' +
+      'Regras:\n' +
+      '1. Apenas leia e pesquise. Não se candidate, não crie conta, não preencha formulários e não clique em "Enviar" ou "Inscrever-se".\n' +
+      '2. Inclua somente vagas com inscrições abertas hoje. Se a data limite já passou ou a página diz encerrado, ignore.\n' +
+      '3. Abra a página de cada vaga e extraia: empresa; nome do programa ou da vaga; local ou modalidade; link direto da vaga ou da inscrição (não o link de uma busca); data final das inscrições; bolsa-auxílio mensal; benefícios; e os requisitos obrigatórios (curso, semestre ou ano de formatura, idiomas, disponibilidade de horas, etc.), em texto curto.\n' +
+      '4. Datas no formato AAAA-MM-DD. Se a página não informar a data limite, deixe "" e não invente.\n' +
+      '5. Bolsa: se a página não informar, pesquise quanto a empresa costuma pagar a estagiários nessa área e cidade (Glassdoor, Vagas.com, Catho, LinkedIn, relatos recentes). Preencha "bolsaMensal" com o valor ou faixa mais comum e escreva em "bolsaFonte" que é estimativa, o site e o ano. Se a página informar, escreva "página da vaga". Se não achar nada confiável, deixe "".\n' +
+      '6. Não repita vagas e não invente nenhuma informação. No máximo 20 vagas, começando pelas que fecham primeiro.\n' +
+      '7. Monte um bloco de código JSON válido, uma lista com um objeto por vaga:\n\n' +
+      '[\n  {\n    "empresa": "Nome da empresa",\n    "vaga": "Nome do programa ou da vaga",\n    "local": "São Paulo/SP ou Remoto",\n    "link": "URL direta da vaga",\n    "prazoInscricao": "AAAA-MM-DD",\n    "bolsaMensal": "R$ 0.000",\n    "bolsaFonte": "página da vaga, ou estimativa com site e ano",\n    "beneficios": "VR, VT, plano de saúde etc.",\n    "requisitos": "Requisitos obrigatórios em poucas linhas",\n    "fonte": "site onde a vaga foi encontrada"\n  }\n]';
+  }
+  function showVPrompt() { $('#vprompt').textContent = promptVagas(); }
+
+  $('#btn-vagas').addEventListener('click', function () {
+    var f = getFiltros();
+    $('#vf-empresas').value = f.empresas || ''; $('#vf-curso').value = f.curso || ''; $('#vf-cidade').value = f.cidade || ''; $('#vf-formatura').value = f.formatura || '';
+    $('#vg-err').textContent = ''; showVPrompt(); $('#ov-vagas').hidden = false;
+  });
+  ['#vf-empresas', '#vf-curso', '#vf-cidade', '#vf-formatura'].forEach(function (s) {
+    $(s).addEventListener('input', function () { try { localStorage.setItem(LS_F, JSON.stringify(lerFiltros())); } catch (e) {} showVPrompt(); });
+  });
+  $('#copy-vprompt').addEventListener('click', function () { copyText($('#vprompt').textContent, $('#vprompt')); });
+  $('#vg-close').addEventListener('click', function () { $('#ov-vagas').hidden = true; });
+  $('#vq').addEventListener('input', function (e) { vui.q = e.target.value; renderVagas(); });
+  $('#vg-import').addEventListener('click', function () {
+    var txt = $('#vimport').value;
+    if (!txt.trim()) { $('#vg-err').textContent = 'Cole o JSON que a Manus devolveu.'; return; }
+    try {
+      var r = importVagas(txt);
+      $('#vimport').value = ''; $('#vg-err').textContent = ''; $('#ov-vagas').hidden = true;
+      toast(r.added + (r.added === 1 ? ' vaga nova' : ' vagas novas') + ' · ' + r.upd + ' atualizada(s)' + (r.skip ? ' · ' + r.skip + ' já em candidaturas' : ''));
+    } catch (e) {
+      $('#vg-err').textContent = 'Não consegui ler esse texto: ' + e.message + ' Peça à Manus para responder só com o JSON.';
+    }
+  });
+
+  /* ---------- backup ---------- */
+  function downloadFile(name, text) {
+    var blob = new Blob([text], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+  }
+  function setupExport() {
+    var b = $('#btn-export'); b.hidden = false;
+    b.addEventListener('click', function () {
+      if (!apps.length && !vagas.length) { toast('Ainda não há dados para exportar.'); return; }
+      downloadFile('radar-de-estagios-backup.json', JSON.stringify({ candidaturas: apps, vagas: vagas }, null, 2));
+    });
+  }
+
+  /* ---------- login + armazenamento na conta (Supabase) ---------- */
+  var sbc = null;
+  function supaStore(sb, uid) {
+    var pend = 0;
+    function done(r) { pend--; if (r.error) throw r.error; }
+    function col(kind) {
+      return {
+        doc: function (id) {
+          return {
+            set: function (data) { pend++; return sb.from('items').upsert({ user_id: uid, kind: kind, id: id, data: data, updated_at: new Date().toISOString() }).then(done); },
+            delete: function () { pend++; return sb.from('items').delete().match({ user_id: uid, kind: kind, id: id }).then(done); }
+          };
+        },
+        onSnapshot: function (ok, err) {
+          function load() {
+            if (pend) return;
+            sb.from('items').select('id,data').eq('kind', kind).then(function (r) {
+              if (r.error) { err(r.error); return; }
+              if (pend) return;
+              ok({ docs: r.data.map(function (x) { return { id: x.id, data: function () { return x.data; } }; }) });
+            });
+          }
+          load();
+          setInterval(function () { if (!document.hidden) load(); }, 30000);
+          document.addEventListener('visibilitychange', function () { if (!document.hidden) load(); });
+        }
+      };
+    }
+    return { collection: col };
+  }
+  var LOGIN_ERR = { 'Invalid login credentials': 'E-mail ou senha incorretos.', 'User already registered': 'Este e-mail já tem conta. Toque em Entrar.', 'Email not confirmed': 'Confirme o e-mail que você recebeu e tente de novo.' };
+  function login() {
+    return new Promise(function (resolve) {
+      var ov = $('#ov-login'), err = $('#lg-err'); ov.hidden = false; $('#lg-email').focus();
+      function go(signup) {
+        var e = $('#lg-email').value.trim(), p = $('#lg-pass').value;
+        if (!e || p.length < 6) { err.textContent = 'Informe o e-mail e uma senha de pelo menos 6 caracteres.'; return; }
+        err.textContent = '';
+        var call = signup ? sbc.auth.signUp({ email: e, password: p }) : sbc.auth.signInWithPassword({ email: e, password: p });
+        call.then(function (r) {
+          if (r.error) { err.textContent = LOGIN_ERR[r.error.message] || r.error.message; return; }
+          if (!r.data.session) { err.textContent = 'Conta criada. Confirme o e-mail que você recebeu e depois toque em Entrar.'; return; }
+          ov.hidden = true; resolve();
+        });
+      }
+      $('#lg-in').onclick = function () { go(false); };
+      $('#lg-up').onclick = function () { go(true); };
+      ov.onkeydown = function (ev) { if (ev.key === 'Enter') go(false); };
+    });
+  }
+
+  /* ---------- início ---------- */
+  async function boot() {
+    render();
+    var cfg = window.RADAR_CONFIG || {};
+    if (cfg.supabaseUrl && cfg.supabaseKey && window.supabase) {
+      sbc = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey);
+      var ses = (await sbc.auth.getSession()).data.session;
+      if (!ses) { await login(); ses = (await sbc.auth.getSession()).data.session; }
+      ACCT = ses.user.email || '';
+      if (/@(gmail|googlemail)\.com$/i.test(ACCT)) GMAIL = 'https://mail.google.com/mail/?authuser=' + encodeURIComponent(ACCT) + '#';
+      $('#acct').textContent = ACCT;
+      var out = $('#btn-out'); out.hidden = false;
+      out.addEventListener('click', function () { sbc.auth.signOut().then(function () { location.reload(); }); });
+      var db = supaStore(sbc, ses.user.id);
+      store.db = db; store.col = db.collection('apps'); store.vcol = db.collection('vagas'); store.mode = 'cloud'; subscribeVagas();
+      var timer = setTimeout(function () { if (!store.ready) { store.ready = true; store.mode = 'slow'; render(); } }, 10000);
+      store.col.onSnapshot(function (snap) {
+        clearTimeout(timer);
+        apps = snap.docs.map(function (d) { var x = d.data() || {}; x.id = d.id; return x; });
+        store.ready = true; store.mode = 'cloud'; render();
+      }, function () { clearTimeout(timer); store.ready = true; store.mode = 'error'; render(); });
+    } else {
+      loadLocal(); loadLocalV(); store.mode = 'local'; store.ready = true; render();
+    }
+    setupExport();
+  }
+  boot();
+
+})();
+</script>
 
 </body></html>

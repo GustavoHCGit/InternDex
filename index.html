@@ -2,6 +2,22 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<!-- ============================================================================
+     NÃO APAGAR AO ATUALIZAR
+     Configuração da nuvem (Supabase). Ao trocar este arquivo por uma versão nova,
+     copie este bloco para a versão nova antes de publicar.
+     Project Settings → API: use a URL do projeto e a chave "anon public".
+     NUNCA use a chave "service_role" aqui (o site recusa essa chave).
+     Vazio = modo local (salva só neste navegador). O site também guarda a última
+     configuração válida neste navegador e a usa se este bloco vier vazio.
+     ============================================================================ -->
+<script>
+window.RADAR_CONFIG = {
+  supabaseUrl: '',
+  supabaseKey: ''
+};
+</script>
+<!-- ======================== FIM DO BLOCO NÃO APAGAR ========================== -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Radar de Estágios</title>
 <meta name="description" content="Painel pessoal para acompanhar candidaturas, prazos e vagas de estágio.">
@@ -354,14 +370,50 @@ label.done { display: flex; align-items: center; gap: 10px; font-size: 13px; col
 @media (max-width: 600px) { .card, .panel { padding: 20px; } .stat { padding: 18px; } }
 @media (prefers-reduced-motion: reduce) { .ov, .modal, .next.t-bad small::before { animation: none; } .stat:hover { transform: none; } }
 
+/* Avisos de modo, conta e recuperação de dados */
+.notices { display: flex; flex-direction: column; gap: 10px; max-width: 1200px; margin: 0 auto 40px; }
+.notices:empty { display: none; }
+.notice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 12px 18px; border: 1px solid var(--line2); border-radius: 16px; background: var(--surface2); color: var(--muted); font-size: 13px; }
+.notice p { margin: 0; flex: 1 1 320px; }
+.notice b { color: var(--fg); font-weight: 500; }
+.notice .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.notice.warn { border-color: rgba(232, 185, 91, .35); background: var(--warn-soft); color: var(--warn); }
+.notice.bad { border-color: rgba(255, 122, 122, .5); background: var(--bad-soft); color: var(--bad); }
+.notice.warn b, .notice.bad b { color: inherit; font-weight: 600; }
+.who { margin: 10px 0 0; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.who b { color: var(--fg); font-weight: 500; }
+.dlg-list { display: flex; flex-direction: column; gap: 12px; }
+textarea.field.mono-box { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 12px; min-height: 110px; }
+#lg-google { display: flex; width: 100%; justify-content: center; align-items: center; gap: 10px; }
+.lg-or { display: flex; align-items: center; gap: 12px; margin: 18px 0 4px; color: var(--muted); font-size: 12px; }
+.lg-or::before, .lg-or::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.lg-or span { margin: 0; }
+/* Página de login em tela cheia */
+#ov-login { background: radial-gradient(900px 520px at 88% -6%, rgba(255,69,69,.18), transparent 60%), radial-gradient(820px 620px at -8% 22%, rgba(169,155,255,.14), transparent 60%), #000; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 0; align-items: stretch; }
+.modal.lp { width: 100%; max-width: 1240px; margin: 0 auto; min-height: 100%; border: 0; border-radius: 0; background: transparent; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(32px, 6vw, 96px); align-items: center; padding: max(32px, env(safe-area-inset-top, 0px)) clamp(20px, 5vw, 56px) max(32px, env(safe-area-inset-bottom, 0px)); }
+.lp-kicker { margin: 0 0 28px; color: var(--red); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+.lp-h { font-family: var(--serif); font-weight: 400; font-size: clamp(52px, 8vw, 104px); line-height: .94; letter-spacing: -.025em; margin: 0; text-wrap: balance; }
+.lp-text { margin: 24px 0 0; color: var(--muted); font-size: 16px; max-width: 46ch; }
+.lp-points { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 10px; color: var(--muted); font-size: 14px; }
+.lp-points li { display: flex; gap: 10px; align-items: center; }
+.lp-points li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--red); flex: none; }
+.lp-card { width: 100%; max-width: 460px; justify-self: end; border: 1px solid var(--line2); border-radius: 24px; padding: clamp(24px, 4vw, 40px); background: var(--surface); }
+.lp-card h2 { font-family: var(--serif); font-weight: 400; font-size: 40px; line-height: 1.05; letter-spacing: -.015em; margin: 0 0 22px; }
+.lp-keep { display: flex; align-items: center; gap: 10px; margin: 16px 0 0; color: var(--muted); font-size: 13px; cursor: pointer; }
+.lp-actions { display: grid; gap: 10px; margin-top: 18px; }
+.lp-actions .btn { display: flex; width: 100%; justify-content: center; }
+.lp-nc { margin: 0; color: var(--muted); font-size: 14px; }
+@media (max-width: 860px) { .modal.lp { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 32px; } .lp-card { justify-self: stretch; max-width: none; } .lp-h { font-size: clamp(44px, 13vw, 72px); } .lp-kicker { margin-bottom: 18px; } }
 </style>
 </head>
 <body>
 <div class="demo-bar" id="demo-bar" hidden><span>Modo demonstração: os dados são fictícios e nada é salvo.</span><button class="btn small ghost" id="btn-leave-demo" type="button">Sair da demonstração</button></div>
+<div class="notices" id="notices"></div>
 <div class="wrap">
   <header class="top">
     <div class="brand">
       <h1>Radar de Estágios</h1>
+      <p class="who" id="who" hidden></p>
       <p id="summary">Carregando suas candidaturas…</p>
       <div class="top-actions">
         <button class="btn" id="btn-manus" type="button"><span class="mlogo sm" aria-hidden="true"></span>Atualizar com a Manus</button>
@@ -420,7 +472,7 @@ label.done { display: flex; align-items: center; gap: 10px; font-size: 13px; col
         <div class="chips" id="vchips" role="group" aria-label="Filtrar vagas"></div>
         <div id="vagas-list"></div>
       </section>
-      <div class="sync"><span id="sync"></span><button class="btn small ghost" id="btn-export" type="button" hidden>Exportar backup (.json)</button></div>
+      <div class="sync"><span id="sync"></span><button class="btn small ghost" id="btn-export" type="button" hidden>Exportar backup (.json)</button><button class="btn small ghost" id="btn-import" type="button" hidden>Importar backup (.json)</button><input type="file" id="bk-file" accept=".json,application/json" hidden><button class="btn small ghost" id="btn-restore" type="button" hidden>Restaurar cópia de segurança</button></div>
     </main>
   </div>
 </div>
@@ -514,7 +566,7 @@ label.done { display: flex; align-items: center; gap: 10px; font-size: 13px; col
     <div class="hr"></div>
     <pre class="prompt" id="vprompt" tabindex="0"></pre>
     <button class="btn" type="button" id="copy-vprompt">Copiar prompt</button>
-    <p class="hint">Quer receber toda semana? Se a sua Manus tiver tarefas agendadas, peça: "repita essa busca toda segunda às 8h e me envie o JSON".</p>
+    <p class="hint">Quer receber toda semana? Se a sua Manus tiver tarefas agendadas, peça: "repita essa busca toda segunda às 8h e me envie o JSON". O prompt leva a lista do que você já tem e, ao repetir, ela confere o painel antes de pesquisar.</p>
     <div class="hr"></div>
     <label class="l">Resposta da Manus (JSON)
       <textarea class="field" id="vimport" style="min-height:120px" placeholder="Cole aqui o JSON com as vagas"></textarea>
@@ -527,17 +579,34 @@ label.done { display: flex; align-items: center; gap: 10px; font-size: 13px; col
   </div>
 </div>
 
-<div class="ov" id="ov-login" hidden>
-  <div class="modal narrow" role="dialog" aria-modal="true" aria-labelledby="lg-t">
-    <h2 id="lg-t">Entrar</h2>
-    <p class="sub">Seus dados ficam salvos na sua conta, em qualquer navegador.</p>
-    <div class="form">
-      <label class="l full">E-mail<input class="field" id="lg-email" type="email" autocomplete="username"></label>
-      <label class="l full">Senha<input class="field" id="lg-pass" type="password" autocomplete="current-password"></label>
-    </div>
-    <p class="err" id="lg-err" role="alert"></p>
-    <div class="modal-foot"><button class="btn" id="lg-up" type="button">Criar conta</button><div class="right"><button class="btn primary" id="lg-in" type="button">Entrar</button></div></div>
-    <div class="lg-links"><button class="btn small ghost" id="lg-forgot" type="button">Esqueci minha senha</button><button class="btn small ghost" id="lg-demo" type="button">Ver demonstração</button></div>
+<div class="ov login-page" id="ov-login" hidden>
+  <div class="modal lp" role="dialog" aria-modal="true" aria-labelledby="lg-t">
+    <section class="lp-hero">
+      <p class="lp-kicker">Radar de Estágios</p>
+      <p class="lp-h">Bem-vindo de volta</p>
+      <p class="lp-text">Entre para ver suas candidaturas, vagas abertas e prazos em qualquer aparelho. Tudo o que você faz aqui fica salvo na sua conta.</p>
+      <ul class="lp-points"><li>Candidaturas e etapas salvas na nuvem</li><li>Acesse de qualquer navegador</li><li>Cada pessoa vê só os próprios dados</li></ul>
+    </section>
+    <section class="lp-card">
+      <h2 id="lg-t">Entrar</h2>
+      <div id="lg-cloud">
+        <button class="btn" id="lg-google" type="button"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Continuar com Google</button>
+        <p class="lg-or"><span>ou</span></p>
+        <div class="form">
+          <label class="l full">E-mail<input class="field" id="lg-email" type="email" autocomplete="username"></label>
+          <label class="l full">Senha<input class="field" id="lg-pass" type="password" autocomplete="current-password"></label>
+        </div>
+        <label class="lp-keep"><input type="checkbox" id="lg-keep" checked> Manter conectado neste aparelho</label>
+        <p class="err" id="lg-err" role="alert"></p>
+        <div class="lp-actions"><button class="btn primary" id="lg-in" type="button">Entrar</button><button class="btn" id="lg-up" type="button">Criar conta</button></div>
+        <div class="lg-links"><button class="btn small ghost" id="lg-forgot" type="button">Esqueci minha senha</button><button class="btn small ghost" id="lg-demo" type="button">Ver demonstração</button></div>
+      </div>
+      <div id="lg-nocloud" hidden>
+        <p class="lp-nc">A nuvem ainda não está configurada neste site, por isso não há uma conta para entrar. Informe o seu projeto do Supabase uma vez e a tela de login (Google, e-mail e senha) passa a funcionar. Se preferir, use o site sem conta: os dados ficam só neste navegador.</p>
+        <div class="lp-actions"><button class="btn primary" id="lg-cfg" type="button">Configurar e entrar</button><button class="btn" id="lg-local" type="button">Usar sem conta (modo local)</button></div>
+        <div class="lg-links"><button class="btn small ghost" id="lg-demo2" type="button">Ver demonstração</button></div>
+      </div>
+    </section>
   </div>
 </div>
 
@@ -550,18 +619,17 @@ label.done { display: flex; align-items: center; gap: 10px; font-size: 13px; col
     <div class="modal-foot"><div class="right"><button class="btn primary" id="np-save" type="button">Salvar senha</button></div></div>
   </div>
 </div>
+<div class="ov" id="ov-dlg" hidden>
+  <div class="modal narrow" role="dialog" aria-modal="true" aria-labelledby="dlg-t">
+    <h2 id="dlg-t"></h2>
+    <p class="sub" id="dlg-text"></p>
+    <div id="dlg-body"></div>
+    <p class="err" id="dlg-err" role="alert"></p>
+    <div class="modal-foot"><div class="right" id="dlg-acts"></div></div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<script>
-// Dados do seu projeto no Supabase (Project Settings → API).
-// A chave "anon public" pode ficar aqui. Nunca use a chave "service_role".
-// Deixe vazio para usar o site em modo local (salva só no navegador).
-window.RADAR_CONFIG = {
-  supabaseUrl: '',
-  supabaseKey: ''
-};
-
-</script>
 <script>
 // Radar de Estágios · constantes, status e funções de data
 'use strict';
@@ -640,9 +708,14 @@ var ui = { q: '', filter: 'ativas', sort: 'prazo', view: 'cand' };
 function list() { return apps; }
 
 function loadLocal() {
-  try { var r = localStorage.getItem(LS_KEY); apps = r ? JSON.parse(r) : []; if (!Array.isArray(apps)) apps = []; } catch (e) { apps = []; }
+  try { var r = localStorage.getItem(LS_KEY); apps = r ? JSON.parse(r) : []; if (!Array.isArray(apps)) throw new Error('formato'); } catch (e) { apps = []; keepCorrupt(LS_KEY); }
 }
-function persistLocal() { if (store.mode === 'demo') return; try { localStorage.setItem(LS_KEY, JSON.stringify(apps)); } catch (e) {} }
+// Lista vazia só é gravada quando o usuário excluiu o último item (allowEmpty).
+function persistLocal() {
+  if (store.mode === 'demo') return;
+  if (!apps.length && !allowEmpty.apps) return;
+  try { localStorage.setItem(LS_KEY, JSON.stringify(apps)); } catch (e) { toast('Não consegui salvar neste navegador (armazenamento cheio?).', true); }
+}
 
 var queue = Promise.resolve();
 function enqueue(fn) {
@@ -653,6 +726,7 @@ function enqueue(fn) {
 }
 function clean(a) { return JSON.parse(JSON.stringify(a)); }
 function saveApp(a) {
+  pushBackup();
   var i = apps.findIndex(function (x) { return x.id === a.id; });
   if (i >= 0) apps[i] = a; else apps.push(a);
   render();
@@ -660,7 +734,9 @@ function saveApp(a) {
   persistLocal();
 }
 function removeApp(id) {
+  pushBackup();
   apps = apps.filter(function (x) { return x.id !== id; });
+  allowEmpty.apps = apps.length === 0;
   render();
   if (store.col) return enqueue(function () { return store.col.doc(id).delete(); });
   persistLocal();
@@ -876,9 +952,11 @@ function renderSync() {
     demo: 'Modo demonstração: os dados são fictícios e nada é salvo.',
     local: 'Modo local: salvo só neste navegador. Para salvar na sua conta, ative o login (veja o README).',
     slow: 'O servidor não respondeu ainda. O que aparece pode estar desatualizado.',
+    offline: 'Sem conexão com a sua conta: o que aparece vem só deste navegador.',
     error: 'Não foi possível carregar os dados salvos. Recarregue a página.'
   }[store.mode];
   $('#sync').textContent = t;
+  renderWho(); renderNotices(); updateBackupButtons();
 }
 
 var toastT;
@@ -995,14 +1073,27 @@ function copyText(text, el) {
   try { navigator.clipboard.writeText(text).then(function () { toast('Prompt copiado'); }, fallback); } catch (e) { fallback(); }
 }
 
-function extractJSON(t) {
+function parseJSONText(t) {
   t = t.trim();
   var f = t.match(/```(?:json)?\s*([\s\S]*?)```/i); if (f) t = f[1].trim();
   var a = t.search(/[\[{]/); if (a < 0) throw new Error('Não encontrei JSON no texto colado.');
   var end = Math.max(t.lastIndexOf(']'), t.lastIndexOf('}'));
-  var data = JSON.parse(t.slice(a, end + 1));
-  if (data && !Array.isArray(data) && Array.isArray(data.candidaturas)) data = data.candidaturas;
+  return JSON.parse(t.slice(a, end + 1));
+}
+function extractJSON(t, kind) {
+  var data = parseJSONText(t);
+  if (data && !Array.isArray(data)) {
+    if (kind === 'vagas' && Array.isArray(data.vagas)) data = data.vagas;
+    else if (Array.isArray(data.candidaturas)) data = data.candidaturas;
+  }
   return Array.isArray(data) ? data : [data];
+}
+// Aceita o JSON do backup: devolve candidaturas e vagas juntas.
+function extractAll(t) {
+  var data = parseJSONText(t);
+  if (Array.isArray(data)) return { apps: data, vagas: [] };
+  var hasC = Array.isArray(data.candidaturas), hasV = Array.isArray(data.vagas);
+  return { apps: hasC ? data.candidaturas : (hasV ? [] : [data]), vagas: hasV ? data.vagas : [] };
 }
 function normDate(v) {
   v = String(v == null ? '' : v).trim();
@@ -1031,8 +1122,10 @@ function keyOf(a) { return (String(a.empresa).toLowerCase() + '|' + String(a.vag
 function sameLink(a, b) { return a && b && a.replace(/\/+$/, '').toLowerCase() === b.replace(/\/+$/, '').toLowerCase(); }
 
 function importText(text) {
-  var items = extractJSON(text).map(norm).filter(function (x) { return x.empresa; });
-  if (!items.length) throw new Error('Nenhuma candidatura com nome de empresa foi encontrada.');
+  var all = extractAll(text);
+  var items = all.apps.map(norm).filter(function (x) { return x.empresa; });
+  var vitems = all.vagas.map(normV).filter(function (x) { return x.empresa; });
+  if (!items.length && !vitems.length) throw new Error('Nenhuma candidatura com nome de empresa foi encontrada.');
   var added = 0, updated = 0;
   items.forEach(function (n) {
     var ex = apps.find(function (a) { return (n.id && a.id === n.id) || sameLink(a.link, n.link) || keyOf(a) === keyOf(n) || (!n.vaga && a.empresa.toLowerCase() === n.empresa.toLowerCase()); });
@@ -1059,7 +1152,8 @@ function importText(text) {
       saveApp(m); updated++;
     }
   });
-  return { added: added, updated: updated };
+  var rv = vitems.length ? importVagasItems(vitems) : null;
+  return { added: added, updated: updated, vagas: rv };
 }
 
 </script>
@@ -1072,21 +1166,28 @@ var vui = { q: '', filter: 'abertas' };
 var vready = false;
 
 function loadLocalV() {
-  try { var r = localStorage.getItem(LS_V); vagas = r ? JSON.parse(r) : []; if (!Array.isArray(vagas)) vagas = []; } catch (e) { vagas = []; }
+  try { var r = localStorage.getItem(LS_V); vagas = r ? JSON.parse(r) : []; if (!Array.isArray(vagas)) throw new Error('formato'); } catch (e) { vagas = []; keepCorrupt(LS_V); }
   vready = true;
 }
-function persistV() { if (store.mode === 'demo') return; try { localStorage.setItem(LS_V, JSON.stringify(vagas)); } catch (e) {} }
+function persistV() {
+  if (store.mode === 'demo') return;
+  if (!vagas.length && !allowEmpty.vagas) return;
+  try { localStorage.setItem(LS_V, JSON.stringify(vagas)); } catch (e) { toast('Não consegui salvar neste navegador (armazenamento cheio?).', true); }
+}
 function subscribeVagas() {
   var tm = setTimeout(function () { if (!vready) { vready = true; render(); } }, 10000);
   store.vcol.onSnapshot(function (snap) {
     clearTimeout(tm);
     var nv = snap.docs.map(function (d) { var x = d.data() || {}; x.id = d.id; return x; }), sg = JSON.stringify(nv);
-    if (vready && sg === lastSigV) return;
-    lastSigV = sg; vagas = nv;
-    vready = true; render();
+    if (vready && sg === lastSigV) { cloudOk.vagas = true; if (emptyWarn.vagas) { emptyWarn.vagas = false; render(); } return; }
+    // Lista vazia vinda da conta nunca apaga o que já está carregado (só exclusão manual faz isso).
+    if (!nv.length && vagas.length && !allowEmpty.vagas) { emptyWarn.vagas = true; cloudOk.vagas = true; vready = true; render(); return; }
+    lastSigV = sg; vagas = nv; allowEmpty.vagas = false; emptyWarn.vagas = false;
+    vready = true; cloudOk.vagas = true; afterCloudLoad(); render();
   }, function () { clearTimeout(tm); vready = true; render(); });
 }
 function saveVaga(v) {
+  pushBackup();
   var i = vagas.findIndex(function (x) { return x.id === v.id; });
   if (i >= 0) vagas[i] = v; else vagas.push(v);
   render();
@@ -1094,7 +1195,9 @@ function saveVaga(v) {
   persistV();
 }
 function removeVaga(id) {
+  pushBackup();
   vagas = vagas.filter(function (x) { return x.id !== id; });
+  allowEmpty.vagas = vagas.length === 0;
   render();
   if (store.vcol) return enqueue(function () { return store.vcol.doc(id).delete(); });
   persistV();
@@ -1201,13 +1304,16 @@ function normV(o) {
   };
 }
 function importVagas(text) {
-  var items = extractJSON(text).map(normV).filter(function (x) { return x.empresa; });
+  var items = extractJSON(text, 'vagas').map(normV).filter(function (x) { return x.empresa; });
   if (!items.length) throw new Error('Nenhuma vaga com nome de empresa foi encontrada.');
+  return importVagasItems(items);
+}
+function importVagasItems(items) {
   var added = 0, upd = 0, skip = 0;
   items.forEach(function (n) {
     var ex = vagas.find(function (a) { return sameLink(a.link, n.link) || keyOf(a) === keyOf(n); });
     if (!ex) {
-      if (n.link && apps.some(function (a) { return sameLink(a.link, n.link); })) { skip++; return; }
+      if (jaCandidatei(n)) { skip++; return; }
       var nv = clean(n); nv.id = newId(); nv.criadoEm = Date.now();
       saveVaga(nv); added++;
     } else {
@@ -1243,27 +1349,53 @@ function trechoBusca(f) {
   if (f.cv) t += '\nMeu currículo (texto):\n' + f.cv.slice(0, 6000) + '\n';
   return t + '\n';
 }
+function linkBase(u) { return String(u || '').trim().split('#')[0].split('?')[0]; }
+// Lista do que já está no painel, para a Manus não trazer de novo vagas em que o usuário já se candidatou.
+function trechoJaTenho() {
+  var linhas = [], visto = {};
+  function add(x, tag) {
+    if (!x || !x.empresa) return;
+    var k = [x.empresa, x.vaga || '', linkBase(x.link)].join('|').toLowerCase();
+    if (visto[k]) return; visto[k] = 1;
+    linhas.push('- ' + x.empresa + (x.vaga ? ' | ' + x.vaga : '') + (linkBase(x.link) ? ' | ' + linkBase(x.link) : '') + ' [' + tag + ']');
+  }
+  function maisNovo(p, q) { return (q.criadoEm || 0) - (p.criadoEm || 0); }
+  apps.slice().sort(maisNovo).forEach(function (a) { add(a, a.status === 'interessado' ? 'já está no meu painel' : 'já me candidatei'); });
+  vagas.slice().sort(maisNovo).forEach(function (v) { add(v, 'já salva no meu painel'); });
+  if (!linhas.length) return '';
+  var total = linhas.length;
+  return 'Já no meu painel (NÃO traga estas de novo):\n' + linhas.slice(0, 90).join('\n') +
+    (total > 90 ? '\n(lista cortada nas 90 mais recentes; no painel há ' + total + ')' : '') + '\n\n';
+}
+function jaCandidatei(n) {
+  return apps.some(function (a) { return (n.link && a.link && sameLink(linkBase(a.link), linkBase(n.link))) || looseSame(a, n); });
+}
 function promptVagasBase() {
   var f = lerFiltros();
   var qtd = Math.min(Math.max(parseInt(f.qtd, 10) || 10, 1), 30);
   var h = new Date();
   var hoje = pad(h.getDate()) + '/' + pad(h.getMonth() + 1) + '/' + h.getFullYear();
+  var ja = trechoJaTenho();
+  var regras = ['Apenas leia e pesquise. Não se candidate, não crie conta, não preencha formulários e não clique em "Enviar" ou "Inscrever-se".'];
+  if (ja) regras.push('NÃO repita o que já está no meu painel. A lista "Já no meu painel" acima traz as vagas em que eu já me candidatei ou que já salvei. Antes de montar o JSON, compare cada vaga encontrada com essa lista, pela empresa e o nome do programa ou pelo link (ignorando tudo depois do "?"), e descarte as que baterem, mesmo que o título esteja escrito de outro jeito. Se a mesma empresa tiver outro programa ou outra vaga aberta que NÃO está na lista, essa pode entrar.');
+  regras.push(
+    'Inclua somente vagas com inscrições abertas hoje. Se a data limite já passou ou a página diz encerrado, ignore.',
+    'Abra a página de cada vaga e extraia: empresa; nome do programa ou da vaga; local ou modalidade; link direto da vaga ou da inscrição (não o link de uma busca); data final das inscrições; bolsa-auxílio mensal; benefícios; e os requisitos obrigatórios (curso, semestre ou ano de formatura, idiomas, disponibilidade de horas, etc.), em texto curto.',
+    'Datas no formato AAAA-MM-DD. Se a página não informar a data limite, deixe "" e não invente.',
+    'Bolsa: se a página não informar, pesquise quanto a empresa costuma pagar a estagiários nessa área e cidade (Glassdoor, Vagas.com, Catho, LinkedIn, relatos recentes). Preencha "bolsaMensal" com o valor ou faixa mais comum e escreva em "bolsaFonte" que é estimativa, o site e o ano. Se a página informar, escreva "página da vaga". Se não achar nada confiável, deixe "".',
+    'Não repita vagas dentro do próprio resultado e não invente nenhuma informação. Traga no máximo ' + qtd + ' vagas, começando pelas que fecham primeiro.',
+    'Cada pedido é uma busca nova: não reaproveite o JSON de buscas anteriores desta conversa, pesquise de novo nas páginas. Se depois de descartar as repetidas faltarem vagas para chegar ao máximo, procure em outras fontes e em empresas parecidas com as que listei, em vez de completar com vagas repetidas. Se não houver nenhuma vaga nova, responda com [] e diga isso em uma frase. Se este pedido for uma busca repetida ou agendada, a lista acima pode estar desatualizada: antes de pesquisar, abra o meu painel (' + siteUrl() + ') e confira as abas de candidaturas e de vagas abertas.',
+    'Monte um bloco de código JSON válido, uma lista com um objeto por vaga:\n\n' +
+    '[\n  {\n    "empresa": "Nome da empresa",\n    "vaga": "Nome do programa ou da vaga",\n    "local": "São Paulo/SP ou Remoto",\n    "link": "URL direta da vaga",\n    "prazoInscricao": "AAAA-MM-DD",\n    "bolsaMensal": "R$ 0.000",\n    "bolsaFonte": "página da vaga, ou estimativa com site e ano",\n    "beneficios": "VR, VT, plano de saúde etc.",\n    "requisitos": "Requisitos obrigatórios em poucas linhas",\n    "fonte": "site onde a vaga foi encontrada"\n  }\n]'
+  );
   return 'Hoje é ' + hoje + '. Você é meu assistente de busca de vagas de estágio. Pesquise e me devolva os programas e vagas de estágio que estão ABERTOS para inscrição agora.\n\n' +
     'Meu perfil:\n' +
     '- Empresas de interesse: ' + (f.empresas || 'grandes empresas e bancos do Brasil') + '\n' +
     '- Curso: ' + (f.curso || 'qualquer curso') + '\n' +
     '- Cidade ou modalidade: ' + (f.cidade || 'qualquer cidade ou remoto') + '\n' +
-    '- Previsão de formatura: ' + (f.formatura || 'não informada') + '\n' + trechoBusca(f) +
+    '- Previsão de formatura: ' + (f.formatura || 'não informada') + '\n' + trechoBusca(f) + ja +
     'Onde procurar: primeiro as páginas oficiais de carreira e de programas de estágio das empresas acima; depois Gupy, Vagas.com, Catho, LinkedIn Vagas, Infojobs, CIEE e IEL. Se eu estiver logado no navegador, pode usar minha sessão. Prefira sempre a página oficial da empresa.\n\n' +
-    'Regras:\n' +
-    '1. Apenas leia e pesquise. Não se candidate, não crie conta, não preencha formulários e não clique em "Enviar" ou "Inscrever-se".\n' +
-    '2. Inclua somente vagas com inscrições abertas hoje. Se a data limite já passou ou a página diz encerrado, ignore.\n' +
-    '3. Abra a página de cada vaga e extraia: empresa; nome do programa ou da vaga; local ou modalidade; link direto da vaga ou da inscrição (não o link de uma busca); data final das inscrições; bolsa-auxílio mensal; benefícios; e os requisitos obrigatórios (curso, semestre ou ano de formatura, idiomas, disponibilidade de horas, etc.), em texto curto.\n' +
-    '4. Datas no formato AAAA-MM-DD. Se a página não informar a data limite, deixe "" e não invente.\n' +
-    '5. Bolsa: se a página não informar, pesquise quanto a empresa costuma pagar a estagiários nessa área e cidade (Glassdoor, Vagas.com, Catho, LinkedIn, relatos recentes). Preencha "bolsaMensal" com o valor ou faixa mais comum e escreva em "bolsaFonte" que é estimativa, o site e o ano. Se a página informar, escreva "página da vaga". Se não achar nada confiável, deixe "".\n' +
-    '6. Não repita vagas e não invente nenhuma informação. Traga no máximo ' + qtd + ' vagas, começando pelas que fecham primeiro.\n' +
-    '7. Monte um bloco de código JSON válido, uma lista com um objeto por vaga:\n\n' +
-    '[\n  {\n    "empresa": "Nome da empresa",\n    "vaga": "Nome do programa ou da vaga",\n    "local": "São Paulo/SP ou Remoto",\n    "link": "URL direta da vaga",\n    "prazoInscricao": "AAAA-MM-DD",\n    "bolsaMensal": "R$ 0.000",\n    "bolsaFonte": "página da vaga, ou estimativa com site e ano",\n    "beneficios": "VR, VT, plano de saúde etc.",\n    "requisitos": "Requisitos obrigatórios em poucas linhas",\n    "fonte": "site onde a vaga foi encontrada"\n  }\n]';
+    'Regras:\n' + regras.map(function (r, i) { return (i + 1) + '. ' + r; }).join('\n');
 }
 function showVPrompt() { $('#vprompt').textContent = promptVagas(); }
 
@@ -1320,6 +1452,7 @@ function setupExport() {
     if (!apps.length && !vagas.length) { toast('Ainda não há dados para exportar.'); return; }
     downloadFile('radar-de-estagios-backup.json', JSON.stringify({ candidaturas: apps, vagas: vagas }, null, 2));
   });
+  setupBackupTools();
 }
 
 </script>
@@ -1416,10 +1549,10 @@ function supaStore(sb, uid) {
         function load() {
           if (pend) return;
           sb.from('items').select('id,data').eq('user_id', uid).eq('kind', kind).then(function (r) {
-            if (r.error) { err(r.error); return; }
+            if (r.error || !Array.isArray(r.data)) { err(r.error || new Error('Resposta inválida')); return; }
             if (pend) return;
             ok({ docs: r.data.map(function (x) { return { id: x.id, data: function () { return x.data; } }; }) });
-          });
+          }, function (e) { err(e); });
         }
         load();
         setInterval(function () { if (!document.hidden) load(); }, 30000);
@@ -1430,9 +1563,29 @@ function supaStore(sb, uid) {
   return { collection: col };
 }
 var LOGIN_ERR = { 'Invalid login credentials': 'E-mail ou senha incorretos.', 'User already registered': 'Este e-mail já tem conta. Toque em Entrar.', 'Email not confirmed': 'Confirme o e-mail que você recebeu e tente de novo.' };
+var LOCAL_OK_KEY = 'radar-modo-local-v1', KEEP_KEY = 'radar-manter-v1', SESS_KEY = 'radar-sessao-v1';
+var TXT_CFG_LOGIN = 'Para entrar numa conta (Google, e-mail e senha), o site precisa saber qual é o seu projeto do Supabase. Cole a URL e a chave “anon public” (Supabase → Project Settings → API) uma vez; depois disso a tela de login aparece sempre que você abrir o site neste navegador. Nunca use a chave service_role.';
+function ssGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+function ssSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+// "Manter conectado": desmarcado = ao fechar o navegador e abrir de novo, pede o login outra vez.
+function marcarSessao() { lsSet(KEEP_KEY, $('#lg-keep').checked ? '1' : '0'); ssSet(SESS_KEY, '1'); }
+// Sem configuração da nuvem: a mesma tela cheia, com o caminho para configurar e entrar.
+function gateSemNuvem() {
+  return new Promise(function (resolve) {
+    var ov = $('#ov-login');
+    $('#lg-cloud').hidden = true; $('#lg-nocloud').hidden = false; $('#lg-t').textContent = 'Entrar na conta';
+    ov.hidden = false;
+    function fechar(r) { ov.hidden = true; $('#lg-cloud').hidden = false; $('#lg-nocloud').hidden = true; $('#lg-t').textContent = 'Entrar'; resolve(r); }
+    $('#lg-cfg').onclick = function () { openCfgDialog(TXT_CFG_LOGIN); };
+    $('#lg-local').onclick = function () { lsSet(LOCAL_OK_KEY, '1'); fechar({}); };
+    $('#lg-demo2').onclick = function () { fechar({ demo: true }); };
+  });
+}
 function login() {
   return new Promise(function (resolve) {
-    var ov = $('#ov-login'), err = $('#lg-err'); ov.hidden = false; $('#lg-email').focus();
+    var ov = $('#ov-login'), err = $('#lg-err'); ov.hidden = false;
+    var ultimo = (readMarker() || {}).conta; if (ultimo && !$('#lg-email').value) $('#lg-email').value = ultimo;
+    $('#lg-email').focus();
     function go(signup) {
       var e = $('#lg-email').value.trim(), p = $('#lg-pass').value;
       if (!e || p.length < 6) { err.textContent = 'Informe o e-mail e uma senha de pelo menos 6 caracteres.'; return; }
@@ -1441,11 +1594,19 @@ function login() {
       call.then(function (r) {
         if (r.error) { err.textContent = LOGIN_ERR[r.error.message] || r.error.message; return; }
         if (!r.data.session) { err.textContent = 'Conta criada. Confirme o e-mail que você recebeu e depois toque em Entrar.'; return; }
-        ov.hidden = true; resolve({});
+        marcarSessao(); ov.hidden = true; resolve({});
       });
     }
     $('#lg-in').onclick = function () { go(false); };
     $('#lg-up').onclick = function () { go(true); };
+    $('#lg-google').onclick = function () {
+      var u = siteUrl();
+      if (!/^https?:/.test(u)) { err.textContent = 'Para entrar com o Google, abra o site pelo endereço publicado (https://…), não pelo arquivo no computador.'; return; }
+      err.textContent = ''; marcarSessao();
+      sbc.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: u } }).then(function (r) {
+        if (r && r.error) err.textContent = 'Não consegui iniciar o login com o Google: ' + r.error.message;
+      });
+    };
     $('#lg-demo').onclick = function () { ov.hidden = true; resolve({ demo: true }); };
     $('#lg-forgot').onclick = function () {
       var e = $('#lg-email').value.trim();
@@ -1499,7 +1660,7 @@ document.addEventListener('click', function (ev) {
     } else { removeVaga(vd.getAttribute('data-vdel')); toast('Vaga descartada'); }
     return;
   }
-  if (t.classList && t.classList.contains('ov') && downOn === t && t.id !== 'ov-login' && t.id !== 'ov-newpass') { t.hidden = true; return; }
+  if (t.classList && t.classList.contains('ov') && downOn === t && t.id !== 'ov-login' && t.id !== 'ov-newpass' && t.id !== 'ov-dlg') { t.hidden = true; return; }
   var rm = t.closest && t.closest('.et-rm'); if (rm) { rm.closest('.et').remove(); return; }
 });
 document.addEventListener('change', function (ev) {
@@ -1534,7 +1695,7 @@ $('#mn-import').addEventListener('click', function () {
   try {
     var r = importText(txt);
     $('#import-text').value = ''; $('#mn-err').textContent = ''; $('#ov-manus').hidden = true;
-    toast(r.added + (r.added === 1 ? ' nova' : ' novas') + ' · ' + r.updated + (r.updated === 1 ? ' atualizada' : ' atualizadas'));
+    toast(r.added + (r.added === 1 ? ' nova' : ' novas') + ' · ' + r.updated + (r.updated === 1 ? ' atualizada' : ' atualizadas') + (r.vagas ? ' · vagas: ' + r.vagas.added + ' nova(s), ' + r.vagas.upd + ' atualizada(s)' : ''));
   } catch (e) {
     $('#mn-err').textContent = 'Não consegui ler esse texto: ' + e.message + ' Peça à Manus para responder só com o JSON.';
   }
@@ -1724,16 +1885,439 @@ var lastSig = '', lastSigV = '';
 })();
 </script>
 <script>
+// Radar de Estágios · proteção contra perda de dados: configuração, avisos, backup, recuperação, migração e importação
+'use strict';
+
+var CFG_KEY = 'radar-config-v1', MARK_KEY = 'radar-lastmode-v1', BK_KEY = 'radar-backup-v1', IGN_KEY = 'radar-ignorados-v1';
+var cfgState = { cfg: null, source: 'nenhuma', problem: 'vazia', fileProblem: 'vazia', hadBefore: false, sbHint: '' };
+var activeCfg = null, cfgConfirmed = false, migChecked = false, acctPrev = '';
+var legacy = { ready: false, apps: [], vagas: [] };
+var allowEmpty = { apps: false, vagas: false };      // só vira true quando o usuário exclui o último item
+var cloudOk = { apps: false, vagas: false };         // só vira true quando a conta respondeu com sucesso
+var emptyWarn = { apps: false, vagas: false };       // a conta devolveu lista vazia e nós seguramos os dados da tela
+var bkAt = 0, bkCount = -1;
+
+var PROB = {
+  vazia: 'preencha a URL e a chave',
+  incompleta: 'faltou a URL ou a chave',
+  url: 'a URL do projeto parece inválida (use https://…)',
+  service_role: 'essa é uma chave secreta (service_role) e nunca deve ficar no site; use a chave anon public',
+  chave: 'a chave parece curta demais'
+};
+
+function hash36(s) { var h = 5381, i; for (i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36); }
+function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+function lsJSON(k) { try { return JSON.parse(lsGet(k)); } catch (e) { return null; } }
+
+/* ---------- Configuração do Supabase ---------- */
+function cleanCfg(c) {
+  c = c || {};
+  return { supabaseUrl: String(c.supabaseUrl || '').trim().replace(/\/+$/, ''), supabaseKey: String(c.supabaseKey || '').trim() };
+}
+function jwtRole(k) {
+  try {
+    var p = k.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+    while (p.length % 4) p += '=';
+    return JSON.parse(atob(p)).role || '';
+  } catch (e) { return ''; }
+}
+function cfgProblem(c) {
+  if (!c.supabaseUrl && !c.supabaseKey) return 'vazia';
+  if (!c.supabaseUrl || !c.supabaseKey) return 'incompleta';
+  if (!/^https:\/\/[^\s\/]+\.[^\s\/]+$/i.test(c.supabaseUrl)) return 'url';
+  if (/^sb_secret_/i.test(c.supabaseKey) || jwtRole(c.supabaseKey) === 'service_role') return 'service_role';
+  if (c.supabaseKey.length < 20) return 'chave';
+  return '';
+}
+function findSbSession() {
+  try {
+    for (var i = 0; i < localStorage.length; i++) {
+      var m = /^sb-([a-z0-9]+)-auth-token/i.exec(localStorage.key(i) || '');
+      if (m) return m[1];
+    }
+  } catch (e) {}
+  return '';
+}
+function readSavedCfg() { var s = lsJSON(CFG_KEY); if (!s) return null; var c = cleanCfg(s); if (cfgProblem(c)) return null; c.origem = s.origem || 'arquivo'; return c; }
+// origem: 'arquivo' (veio do bloco do topo) ou 'manual' (informada pelo botão "Entrar na conta").
+function saveCfg(c, origem) {
+  var prev = readSavedCfg();
+  if (!origem) origem = (prev && prev.supabaseUrl === c.supabaseUrl && prev.supabaseKey === c.supabaseKey) ? prev.origem : 'arquivo';
+  lsSet(CFG_KEY, JSON.stringify({ supabaseUrl: c.supabaseUrl, supabaseKey: c.supabaseKey, origem: origem, salvoEm: new Date().toISOString() }));
+}
+function readMarker() { return lsJSON(MARK_KEY); }
+function writeMarker() { lsSet(MARK_KEY, JSON.stringify({ modo: 'cloud', conta: ACCT, em: new Date().toISOString() })); }
+function cfgSnippet(c) { return "window.RADAR_CONFIG = {\n  supabaseUrl: '" + c.supabaseUrl + "',\n  supabaseKey: '" + c.supabaseKey + "'\n};"; }
+
+// Arquivo válido > última configuração válida salva > nenhuma. Nunca troca de nuvem para local sem avisar.
+function resolveConfig() {
+  var s = cfgState, f = cleanCfg(window.RADAR_CONFIG), fp = cfgProblem(f), saved = readSavedCfg(), ref = findSbSession();
+  s.sbHint = ref ? 'https://' + ref + '.supabase.co' : '';
+  s.hadBefore = lsGet(CFG_KEY) != null || !!readMarker() || !!ref;
+  s.fileProblem = fp;
+  if (!fp) { s.cfg = f; s.source = 'arquivo'; s.problem = ''; }
+  else if (saved) { s.cfg = saved; s.source = 'salva'; s.problem = ''; }
+  else { s.cfg = null; s.source = 'nenhuma'; s.problem = fp; }
+  return s;
+}
+
+/* ---------- Cópia de segurança (últimas 3 versões) ---------- */
+function sigOf(a, v) { return hash36(JSON.stringify([a, v])); }
+function readBackups() {
+  var a = lsJSON(BK_KEY);
+  return Array.isArray(a) ? a.filter(function (b) { return b && Array.isArray(b.apps) && Array.isArray(b.vagas); }) : [];
+}
+// Guarda o estado de ANTES da alteração. Várias gravações em sequência (importação) contam como uma só.
+function pushBackup(force) {
+  if (store.mode === 'demo') return;
+  if (!apps.length && !vagas.length) return;           // nunca guarda cópia vazia por cima de uma boa
+  var now = Date.now();
+  if (!force && now - bkAt < 15000) return;
+  var sig = sigOf(apps, vagas), list = readBackups();
+  if (list[0] && list[0].sig === sig) { bkAt = now; return; }
+  list.unshift({ ts: new Date(now).toISOString(), sig: sig, modo: store.mode, conta: ACCT, apps: clean(apps), vagas: clean(vagas) });
+  list = list.slice(0, 3);
+  while (list.length) {
+    if (lsSet(BK_KEY, JSON.stringify(list))) { bkAt = now; bkCount = list.length; return; }
+    list.pop();                                         // armazenamento cheio: descarta a mais antiga e tenta de novo
+  }
+}
+function keepCorrupt(key) {
+  try {
+    var raw = localStorage.getItem(key);
+    if (raw) { localStorage.setItem('radar-corrompido-' + Date.now(), raw); toast('Dados locais ilegíveis foram preservados em uma cópia; nada foi apagado.', true); }
+  } catch (e) {}
+}
+
+/* ---------- Normalização e mesclagem (nunca apaga) ---------- */
+function hasEmpresa(o) { return !!o && typeof o === 'object' && String(pick(o, ['empresa', 'company'])).trim() !== ''; }
+function fixDate(o, i) { return typeof o.criadoEm === 'number' ? o.criadoEm : (Date.parse(o.criadoEm) || Date.now() - (i || 0)); }
+function fixApp(o, i) {
+  var n = norm(o), a = clean(o);
+  a.empresa = n.empresa; a.vaga = n.vaga; a.link = n.link; a.status = n.status || 'inscrito';
+  a.prazoInscricao = n.prazoInscricao; a.etapas = n.etapas;
+  a.bolsaMensal = n.bolsaMensal; a.bolsaFonte = n.bolsaFonte; a.beneficios = n.beneficios; a.notas = n.notas;
+  a.id = n.id || 'rec-' + hash36(keyOf(a) + '|' + a.link);
+  a.criadoEm = fixDate(o, i);
+  return a;
+}
+function fixVaga(o, i) {
+  var n = normV(o), v = clean(o);
+  Object.keys(n).forEach(function (k) { v[k] = n[k]; });
+  v.id = o.id ? String(o.id) : 'rec-' + hash36(keyOf(v) + '|' + v.link);
+  v.criadoEm = fixDate(o, i);
+  return v;
+}
+function looseSame(x, y) {
+  if (x.id && y.id && x.id === y.id) return true;
+  if (String(x.empresa || '').toLowerCase() !== String(y.empresa || '').toLowerCase()) return false;
+  if (x.link && y.link && sameLink(String(x.link), String(y.link))) return true;
+  return !!(x.vaga && y.vaga && String(x.vaga).toLowerCase() === String(y.vaga).toLowerCase());
+}
+function isEmptyVal(v) { return v == null || v === '' || (Array.isArray(v) && !v.length); }
+function mergeItem(ex, inc, incomingWins) {
+  var m = clean(ex);
+  Object.keys(inc).forEach(function (k) {
+    if (k === 'id') return;
+    var v = inc[k];
+    if (k === 'etapas' && Array.isArray(v)) {
+      m.etapas = Array.isArray(m.etapas) ? m.etapas : [];
+      v.forEach(function (e) {
+        var nm = String(e && e.nome || '').toLowerCase();
+        var t = m.etapas.find(function (x) { return String(x.nome || '').toLowerCase() === nm; });
+        if (!t) { m.etapas.push(clean(e)); return; }
+        Object.keys(e).forEach(function (kk) {
+          if (incomingWins ? !isEmptyVal(e[kk]) : (isEmptyVal(t[kk]) && !isEmptyVal(e[kk]))) t[kk] = e[kk];
+        });
+      });
+      return;
+    }
+    if (isEmptyVal(v)) return;
+    if (incomingWins || isEmptyVal(m[k])) m[k] = clean(v);
+  });
+  return m;
+}
+// Mescla por id. Padrão: o que já existe vence e o novo só preenche campos vazios. Nunca remove nada.
+function mergeList(kind, items, opts) {
+  opts = opts || {};
+  var arr = kind === 'apps' ? apps : vagas, save = kind === 'apps' ? saveApp : saveVaga, r = { added: 0, updated: 0, same: 0 };
+  items.forEach(function (it) {
+    var ex = arr.find(function (x) { return x.id === it.id; });
+    if (!ex && opts.loose) ex = arr.find(function (x) { return looseSame(x, it); });
+    if (!ex) { save(clean(it)); r.added++; return; }
+    var m = mergeItem(ex, it, opts.incomingWins);
+    if (JSON.stringify(m) !== JSON.stringify(ex)) { save(m); r.updated++; } else r.same++;
+  });
+  return r;
+}
+
+/* ---------- Dados legados no navegador ---------- */
+function normKey(k) { k = String(k || '').toLowerCase(); try { k = k.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch (e) {} return k; }
+function isLegacyKey(k) {
+  var n = normKey(k);
+  if (!(n.indexOf('radar') === 0 || n.indexOf('estagio') === 0)) return false;
+  return [CFG_KEY, MARK_KEY, BK_KEY, IGN_KEY, LS_F].indexOf(k) < 0 && n.indexOf('radar-corrompido') !== 0;
+}
+function parseLoose(raw) {
+  try { var d = JSON.parse(String(raw).replace(/^\uFEFF/, '')); if (typeof d === 'string') d = JSON.parse(d); return d; } catch (e) { return null; }
+}
+function isVagaShape(o) { return !o.status && !o.etapas && !!(o.requisitos || o.local || o.fonte); }
+function listsFrom(data, keyHint) {
+  var out = { apps: [], vagas: [] }, vk = /vaga|job/i.test(keyHint || '');
+  function take(arr, forceV) {
+    (Array.isArray(arr) ? arr : []).filter(hasEmpresa).forEach(function (o) { (forceV || vk || isVagaShape(o) ? out.vagas : out.apps).push(o); });
+  }
+  if (Array.isArray(data)) take(data);
+  else if (data && typeof data === 'object') {
+    take(data.candidaturas || data.apps || data.candidatures);
+    take(data.vagas || data.jobs, true);
+    if (!out.apps.length && !out.vagas.length && hasEmpresa(data)) take([data]);
+  }
+  return out;
+}
+function ignoredSet() { var a = lsJSON(IGN_KEY), s = {}; (Array.isArray(a) ? a : []).forEach(function (id) { s[id] = 1; }); return s; }
+function markIgnored(items) {
+  var a = lsJSON(IGN_KEY); a = Array.isArray(a) ? a : [];
+  items.forEach(function (x) { if (a.indexOf(x.id) < 0) a.push(x.id); });
+  lsSet(IGN_KEY, JSON.stringify(a.slice(-3000)));
+}
+function addUnique(arr, item, ign) {
+  if (ign[item.id]) return;
+  if (arr.some(function (x) { return looseSame(x, item); })) return;
+  arr.push(item);
+}
+function scanLegacy() {
+  var keys = [], found = { apps: [], vagas: [] }, ign = ignoredSet(), i;
+  try { for (i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i)); } catch (e) { return found; }
+  keys = keys.filter(isLegacyKey).sort(function (a, b) {
+    var pa = (a === LS_KEY || a === LS_V) ? 0 : 1, pb = (b === LS_KEY || b === LS_V) ? 0 : 1;
+    return pa !== pb ? pa - pb : (a < b ? 1 : a > b ? -1 : 0);
+  });
+  keys.forEach(function (k) {
+    var data = parseLoose(lsGet(k)); if (!data) return;
+    var L = listsFrom(data, k);
+    L.apps.forEach(function (o, n) { addUnique(found.apps, fixApp(o, n), ign); });
+    L.vagas.forEach(function (o, n) { addUnique(found.vagas, fixVaga(o, n), ign); });
+  });
+  return found;
+}
+function refreshLegacy() {
+  if (store.mode === 'demo') return;
+  var f = scanLegacy();
+  legacy = {
+    ready: true,
+    apps: f.apps.filter(function (x) { return !apps.some(function (c) { return looseSame(c, x); }); }),
+    vagas: f.vagas.filter(function (x) { return !vagas.some(function (c) { return looseSame(c, x); }); })
+  };
+}
+function cloudReady() { return store.mode !== 'cloud' || (cloudOk.apps && cloudOk.vagas); }
+function recoverLegacy() {
+  if (store.mode === 'demo') return;
+  if (!cloudReady()) { toast('Aguarde a conta terminar de carregar.', true); return; }
+  refreshLegacy();
+  var A = legacy.apps.slice(), V = legacy.vagas.slice();
+  if (!A.length && !V.length) { toast('Nada novo para recuperar neste navegador.'); render(); return; }
+  pushBackup(true);
+  var ra = mergeList('apps', A, { loose: true }), rv = mergeList('vagas', V, { loose: true });
+  markIgnored(A.concat(V));
+  refreshLegacy(); render();
+  toast('Recuperadas ' + ra.added + ' candidatura(s) e ' + rv.added + ' vaga(s) deste navegador.');
+}
+
+/* ---------- Depois do login: conta carregada ---------- */
+function afterCloudLoad() {
+  if (!cfgConfirmed && cloudOk.apps && activeCfg) { cfgConfirmed = true; saveCfg(activeCfg); writeMarker(); }
+  if (cloudOk.apps && cloudOk.vagas) {
+    refreshLegacy();
+    if (!migChecked) { migChecked = true; maybeOfferMigration(); }
+  }
+}
+function maybeOfferMigration() {
+  if (store.mode !== 'cloud' || apps.length || vagas.length) return;   // conta com dados: o botão de recuperação cobre esse caso
+  var na = legacy.apps.length, nv = legacy.vagas.length;
+  if (!na && !nv) return;
+  openDialog({
+    title: 'Enviar dados deste navegador para a sua conta?',
+    text: 'A conta ' + (ACCT || '') + ' ainda está vazia, mas este navegador tem ' + na + ' candidatura(s) e ' + nv + ' vaga(s) salvas. Posso enviar tudo para a conta. Nada será apagado e itens com o mesmo id não são duplicados.',
+    buttons: [{ label: 'Agora não' }, { label: 'Enviar para a conta', primary: true, fn: function () { recoverLegacy(); } }]
+  });
+}
+
+/* ---------- Janela de diálogo genérica ---------- */
+function openDialog(o) {
+  $('#dlg-t').textContent = o.title || '';
+  $('#dlg-text').textContent = o.text || '';
+  $('#dlg-body').innerHTML = o.body || '';
+  $('#dlg-err').textContent = '';
+  var acts = $('#dlg-acts'); acts.innerHTML = '';
+  (o.buttons || []).forEach(function (b) {
+    var el = document.createElement('button');
+    el.type = 'button'; el.className = 'btn' + (b.primary ? ' primary' : ''); el.textContent = b.label;
+    el.onclick = function () { var r = b.fn ? b.fn() : undefined; if (r !== false) closeDialog(); };
+    acts.appendChild(el);
+  });
+  $('#ov-dlg').hidden = false;
+  setTimeout(function () { var f = $('#dlg-body input, #dlg-body textarea') || acts.lastChild; if (f) f.focus(); }, 0);
+}
+function closeDialog() { $('#ov-dlg').hidden = true; }
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('#ov-dlg').hidden) closeDialog(); });
+
+function openCfgDialog(texto) {
+  var cur = cfgState.cfg || readSavedCfg() || { supabaseUrl: cfgState.sbHint || '', supabaseKey: '' };
+  openDialog({
+    title: 'Informar configuração da nuvem',
+    text: texto || 'Cole a URL do projeto e a chave “anon public” (Supabase → Project Settings → API). Nunca use a chave service_role. Os valores ficam salvos neste navegador; para valer em qualquer lugar, cole-os também no bloco do topo do arquivo.',
+    body: '<div class="form"><label class="l full">URL do projeto<input class="field" id="cf-url" autocomplete="off" placeholder="https://xxxx.supabase.co" value="' + esc(cur.supabaseUrl) + '"></label>' +
+      '<label class="l full">Chave anon public<input class="field" id="cf-key" autocomplete="off" value="' + esc(cur.supabaseKey) + '"></label></div>',
+    buttons: [{ label: 'Cancelar' }, { label: 'Salvar e abrir o login', primary: true, fn: function () {
+      var c = cleanCfg({ supabaseUrl: $('#cf-url').value, supabaseKey: $('#cf-key').value }), p = cfgProblem(c);
+      if (p) { $('#dlg-err').textContent = 'Configuração inválida: ' + PROB[p] + '.'; return false; }
+      saveCfg(c, 'manual'); location.reload();
+    } }]
+  });
+}
+function openCopyDialog() {
+  var c = cfgState.cfg; if (!c) return;
+  openDialog({
+    title: 'Bloco de configuração',
+    text: 'Cole este bloco no lugar do bloco “NÃO APAGAR AO ATUALIZAR” no topo do arquivo, sempre que atualizar o site.',
+    body: '<textarea class="field mono-box" id="cf-snip" readonly>' + esc(cfgSnippet(c)) + '</textarea>',
+    buttons: [{ label: 'Fechar' }, { label: 'Copiar', primary: true, fn: function () {
+      var t = $('#cf-snip'); t.focus(); t.select();
+      function ok() { toast('Bloco copiado'); }
+      function old() { try { document.execCommand('copy'); ok(); } catch (e) {} }
+      try { navigator.clipboard.writeText(t.value).then(ok, old); } catch (e) { old(); }
+      return false;
+    } }]
+  });
+}
+function openRestoreDialog() {
+  var list = readBackups();
+  if (!list.length) { toast('Ainda não há cópia de segurança.'); return; }
+  var body = '<div class="dlg-list">' + list.map(function (b, i) {
+    return '<label class="done"><input type="radio" name="bk-pick" value="' + i + '"' + (i === 0 ? ' checked' : '') + '> ' +
+      esc(new Date(b.ts).toLocaleString('pt-BR')) + ' · ' + b.apps.length + ' candidatura(s) · ' + b.vagas.length + ' vaga(s)</label>';
+  }).join('') + '</div>';
+  openDialog({
+    title: 'Restaurar cópia de segurança',
+    text: 'Cada cópia guarda o estado de antes de uma alteração. Restaurar traz de volta itens apagados e valores antigos, sem apagar nada do que existe agora. O estado atual também vira uma cópia, então dá para voltar.',
+    body: body,
+    buttons: [{ label: 'Cancelar' }, { label: 'Restaurar', primary: true, fn: function () {
+      var r = document.querySelector('input[name="bk-pick"]:checked'), b = r && list[+r.value];
+      if (!b) return false;
+      if (!cloudReady()) { $('#dlg-err').textContent = 'Aguarde a conta terminar de carregar.'; return false; }
+      pushBackup(true);
+      var ra = mergeList('apps', b.apps.filter(hasEmpresa).map(fixApp), { incomingWins: true });
+      var rv = mergeList('vagas', b.vagas.filter(hasEmpresa).map(fixVaga), { incomingWins: true });
+      refreshLegacy(); render();
+      toast('Cópia restaurada: ' + (ra.added + rv.added) + ' item(ns) de volta, ' + (ra.updated + rv.updated) + ' atualizado(s).');
+    } }]
+  });
+}
+
+/* ---------- Importar backup (.json) ---------- */
+function importBackupFile(f) {
+  if (f.size > 8e6) { toast('Esse arquivo é grande demais para ser um backup.', true); return; }
+  var r = new FileReader();
+  r.onerror = function () { toast('Não consegui ler o arquivo.', true); };
+  r.onload = function () {
+    try {
+      var data = parseLoose(r.result);
+      if (!data) throw new Error('o arquivo não é um JSON válido.');
+      var L = listsFrom(data, ''), A = L.apps.map(fixApp), V = L.vagas.map(fixVaga);
+      if (!A.length && !V.length) throw new Error('não encontrei candidaturas nem vagas nesse arquivo.');
+      if (!cloudReady()) throw new Error('aguarde a conta terminar de carregar e tente de novo.');
+      pushBackup(true);
+      var ra = mergeList('apps', A, {}), rv = mergeList('vagas', V, {});
+      refreshLegacy(); render();
+      toast('Backup importado: ' + ra.added + ' candidatura(s) nova(s), ' + ra.updated + ' atualizada(s); ' + rv.added + ' vaga(s) nova(s), ' + rv.updated + ' atualizada(s).');
+    } catch (e) { toast('Não consegui importar: ' + e.message, true); }
+  };
+  r.readAsText(f);
+}
+var backupWired = false;
+function setupBackupTools() {
+  var imp = $('#btn-import'), file = $('#bk-file'), rst = $('#btn-restore');
+  if (store.mode !== 'demo') imp.hidden = false;
+  if (!backupWired) {
+    backupWired = true;
+    imp.addEventListener('click', function () { file.click(); });
+    file.addEventListener('change', function () { var f = file.files && file.files[0]; file.value = ''; if (f) importBackupFile(f); });
+    rst.addEventListener('click', openRestoreDialog);
+  }
+  updateBackupButtons();
+}
+function updateBackupButtons() {
+  var r = $('#btn-restore'); if (!r) return;
+  if (bkCount < 0) bkCount = readBackups().length;
+  r.hidden = store.mode === 'demo' || !bkCount;
+}
+
+/* ---------- Avisos no topo e e-mail da conta ---------- */
+function nt(cls, html, acts) {
+  return '<div class="notice ' + cls + '" role="' + (cls === 'bad' ? 'alert' : 'status') + '"><p>' + html + '</p>' + (acts ? '<div class="acts">' + acts + '</div>' : '') + '</div>';
+}
+function nbtn(act, label) { return '<button class="btn small" type="button" data-act="' + act + '">' + label + '</button>'; }
+function renderWho() {
+  var w = $('#who'); if (!w) return;
+  if (store.mode === 'demo' || store.mode === 'loading') { w.hidden = true; return; }
+  if (ACCT) { w.innerHTML = 'Conta: <b>' + esc(ACCT) + '</b>'; w.hidden = false; }
+  else if (store.mode === 'local' || store.mode === 'offline') { w.textContent = 'Sem conta conectada · modo local'; w.hidden = false; }
+  else w.hidden = true;
+}
+function renderNotices() {
+  var box = $('#notices'); if (!box) return;
+  var m = store.mode, s = cfgState, h = [];
+  if (m !== 'demo' && m !== 'loading') {
+    if (s.source === 'salva' && s.cfg.origem === 'manual') {
+      h.push(nt('warn', '<b>Usando a configuração da nuvem salva neste navegador.</b> Em outros navegadores ou aparelhos, a tela de login só aparece se o bloco “NÃO APAGAR AO ATUALIZAR” estiver preenchido no topo do arquivo.', nbtn('copycfg', 'Copiar bloco de configuração')));
+    } else if (s.source === 'salva') {
+      var why = s.fileProblem === 'vazia' ? 'veio vazia' : 'é inválida (' + PROB[s.fileProblem] + ')';
+      h.push(nt('bad', '<b>A configuração da nuvem deste arquivo ' + why + '.</b> Estou usando a última configuração válida salva neste navegador, mas ela pode se perder. Cole o bloco “NÃO APAGAR AO ATUALIZAR” de volta no topo do arquivo.', nbtn('copycfg', 'Copiar bloco de configuração')));
+    } else if (s.source === 'nenhuma' && s.problem === 'vazia' && s.hadBefore) {
+      h.push(nt('bad', '<b>A configuração da nuvem foi perdida.</b> O site foi atualizado sem a URL e a chave do Supabase e voltou ao modo local: ele não está lendo a sua conta. Seus dados na nuvem continuam salvos; o que aparece aqui é só deste navegador. Informe a configuração para voltar à conta.', nbtn('setcfg', 'Informar configuração')));
+    } else if (s.source === 'nenhuma' && s.problem !== 'vazia') {
+      h.push(nt('bad', '<b>Configuração do Supabase inválida:</b> ' + PROB[s.problem] + '. O site está em modo local e não está acessando a sua conta.', nbtn('setcfg', 'Informar configuração')));
+    }
+    if (m === 'offline') h.push(nt('bad', '<b>Sem conexão com a nuvem.</b> Não consegui carregar a biblioteca do Supabase (sem internet ou bloqueio). O que aparece é só deste navegador e o que você salvar agora fica só aqui. Nada foi apagado da sua conta.', nbtn('retry', 'Tentar de novo')));
+    if (m === 'error') h.push(nt('warn', '<b>Não consegui ler a sua conta agora.</b> Mantive o que já estava na tela e não apaguei nada.', nbtn('retry', 'Recarregar')));
+    if (m === 'local') h.push(nt('', '<b>Modo local:</b> seus dados estão só neste navegador e neste endereço.', nbtn('login', 'Entrar na conta')));
+    if (emptyWarn.apps || emptyWarn.vagas) h.push(nt('warn', '<b>A conta devolveu uma lista vazia.</b> Mantive na tela os dados já carregados e não apaguei nada. Se foi você que excluiu tudo em outro aparelho, recarregue a página.', nbtn('retry', 'Recarregar')));
+    if (m === 'cloud' && acctPrev && ACCT && acctPrev.toLowerCase() !== ACCT.toLowerCase()) h.push(nt('warn', 'Você entrou com <b>' + esc(ACCT) + '</b>, mas a última conta usada neste navegador foi <b>' + esc(acctPrev) + '</b>. Se não era essa, toque em Sair.'));
+    if (legacy.ready && cloudReady() && m !== 'slow' && (legacy.apps.length || legacy.vagas.length)) {
+      h.push(nt('warn', 'Encontrei dados salvos neste navegador que não estão na lista atual: <b>' + legacy.apps.length + ' candidatura(s)</b> e <b>' + legacy.vagas.length + ' vaga(s)</b>.', nbtn('recover', 'Recuperar dados encontrados neste navegador')));
+    }
+  }
+  var html = h.join('');
+  if (box._h !== html) { box._h = html; box.innerHTML = html; }
+}
+document.addEventListener('click', function (ev) {
+  var b = ev.target.closest && ev.target.closest('[data-act]');
+  if (!b || !b.closest('#notices')) return;
+  var a = b.getAttribute('data-act');
+  if (a === 'recover') recoverLegacy();
+  else if (a === 'retry') location.reload();
+  else if (a === 'setcfg') openCfgDialog();
+  else if (a === 'login') openCfgDialog(TXT_CFG_LOGIN);
+  else if (a === 'copycfg') openCopyDialog();
+});
+
+</script>
+<script>
 // Radar de Estágios · inicialização
 'use strict';
 
 async function boot() {
   render();
-  var cfg = window.RADAR_CONFIG || {};
-  if (cfg.supabaseUrl && cfg.supabaseKey && (window.supabase || await loadSupabase())) {
+  var res = resolveConfig(), cfg = res.cfg;
+  acctPrev = (readMarker() || {}).conta || '';
+  if (cfg && (window.supabase || await loadSupabase())) {
+    activeCfg = cfg;
     sbc = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey);
     watchRecovery();
     var ses = (await sbc.auth.getSession()).data.session;
+    if (ses && lsGet(KEEP_KEY) === '0' && !ssGet(SESS_KEY)) { await sbc.auth.signOut(); ses = null; }
     if (!ses) {
       var r = await login();
       if (r.demo) { startDemo(); setupExport(); setupCalendar(); return; }
@@ -1750,12 +2334,20 @@ async function boot() {
     store.col.onSnapshot(function (snap) {
       clearTimeout(timer);
       var nx = snap.docs.map(function (d) { var x = d.data() || {}; x.id = d.id; return x; }), sg = JSON.stringify(nx);
-      if (store.ready && sg === lastSig && store.mode === 'cloud') return;
-      lastSig = sg; apps = nx;
-      store.ready = true; store.mode = 'cloud'; render();
+      if (store.ready && sg === lastSig && store.mode === 'cloud') { cloudOk.apps = true; if (emptyWarn.apps) { emptyWarn.apps = false; render(); } return; }
+      // Lista vazia vinda da conta nunca apaga o que já está carregado (só exclusão manual faz isso).
+      if (!nx.length && apps.length && !allowEmpty.apps) { emptyWarn.apps = true; cloudOk.apps = true; store.ready = true; store.mode = 'cloud'; render(); return; }
+      lastSig = sg; apps = nx; allowEmpty.apps = false; emptyWarn.apps = false;
+      store.ready = true; store.mode = 'cloud'; cloudOk.apps = true; afterCloudLoad(); render();
     }, function () { clearTimeout(timer); store.ready = true; store.mode = 'error'; render(); });
   } else {
-    loadLocal(); loadLocalV(); store.mode = 'local'; store.ready = true; render();
+    // Sem configuração: modo local, sempre com aviso visível. Com configuração mas sem a biblioteca: "offline", também com aviso.
+    if (!cfg && (lsGet(LOCAL_OK_KEY) !== '1' || cfgState.hadBefore)) {
+      var g = await gateSemNuvem();
+      if (g.demo) { startDemo(); setupExport(); setupCalendar(); return; }
+    }
+    store.mode = cfg ? 'offline' : 'local';
+    loadLocal(); loadLocalV(); store.ready = true; refreshLegacy(); render();
   }
   setupExport();
   setupCalendar();

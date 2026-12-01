@@ -204,6 +204,12 @@ a { color: inherit; }
 .empty-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .state { border-top: 1px solid var(--line2); padding: 32px 0; color: var(--muted); }
 .sync { margin-top: 72px; color: var(--faint); font-size: 13px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.backup-bar { margin-top: 56px; padding: 18px 0 0; border-top: 1px solid var(--line2); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.backup-bar .backup-copy { flex: 1 1 360px; min-width: 0; }
+.backup-bar strong { display: block; color: var(--fg); font-size: 14px; font-weight: 600; }
+.backup-bar p { margin: 3px 0 0; color: var(--muted); font-size: 13px; max-width: 68ch; }
+.backup-bar .backup-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.backup-bar .backup-main { border-color: var(--fg); color: var(--fg); }
 
 /* Janelas */
 .ov { position: fixed; inset: 0; background: rgba(0, 0, 0, .82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); display: flex; align-items: flex-start; justify-content: center; overflow-y: auto; z-index: 50;
@@ -472,7 +478,19 @@ textarea.field.mono-box { font-family: ui-monospace, 'SF Mono', Menlo, Consolas,
         <div class="chips" id="vchips" role="group" aria-label="Filtrar vagas"></div>
         <div id="vagas-list"></div>
       </section>
-      <div class="sync"><span id="sync"></span><button class="btn small ghost" id="btn-export" type="button" hidden>Exportar backup (.json)</button><button class="btn small ghost" id="btn-import" type="button" hidden>Importar backup (.json)</button><input type="file" id="bk-file" accept=".json,application/json" hidden><button class="btn small ghost" id="btn-restore" type="button" hidden>Restaurar cópia de segurança</button></div>
+      <div class="sync"><span id="sync"></span></div>
+      <section class="backup-bar" aria-labelledby="backup-title">
+        <div class="backup-copy">
+          <strong id="backup-title">Segurança das suas candidaturas</strong>
+          <p>Todas as candidaturas ficam juntas na aba “Candidaturas”. As cópias de segurança são apenas versões de proteção, usadas para recuperar algo apagado ou alterado.</p>
+        </div>
+        <div class="backup-actions">
+          <button class="btn small backup-main" id="btn-restore" type="button" hidden>Ver cópias e restaurar</button>
+          <button class="btn small ghost" id="btn-export" type="button" hidden>Exportar arquivo</button>
+          <button class="btn small ghost" id="btn-import" type="button" hidden>Importar arquivo</button>
+          <input type="file" id="bk-file" accept=".json,application/json" hidden>
+        </div>
+      </section>
     </main>
   </div>
 </div>

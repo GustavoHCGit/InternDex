@@ -95,6 +95,17 @@ class LocalSecurityTests(unittest.TestCase):
         self.assertIn("return /^https?:$/.test(x.protocol)", self.index)
         self.assertIn('target="_blank" rel="noopener"', self.index)
 
+    def test_search_prompt_omits_saved_items_and_prioritizes_recent_openings(self):
+        self.assertNotIn("function trechoJaTenho", self.index)
+        self.assertNotIn("Já no meu painel (NÃO traga estas de novo)", self.index)
+        prompt = self.index.split("function promptVagasBase() {", 1)[1].split("\n}", 1)[0]
+        self.assertNotIn("trechoJaTenho", prompt)
+        self.assertNotIn("NÃO repita o que já está no meu painel", prompt)
+        self.assertIn("oportunidades abertas agora", prompt)
+        self.assertIn("publicados ou atualizados recentemente", prompt)
+        self.assertIn("amplie a busca para outras empresas", prompt)
+        self.assertIn("trechoBusca(f)", prompt)
+
 
 class LiveSecurityTests(unittest.TestCase):
     @classmethod
@@ -123,6 +134,14 @@ class LiveSecurityTests(unittest.TestCase):
         page = body.decode("utf-8", errors="replace")
         self.assertIn("somente ao administrador", page)
         self.assertNotIn('id="comments"', page)
+
+    def test_published_search_prompt_omits_saved_items_and_targets_recent_openings(self):
+        self.assertNotIn("function trechoJaTenho", self.index)
+        prompt = self.index.split("function promptVagasBase() {", 1)[1].split("\n}", 1)[0]
+        self.assertNotIn("trechoJaTenho", prompt)
+        self.assertNotIn("NÃO repita o que já está no meu painel", prompt)
+        self.assertIn("publicados ou atualizados recentemente", prompt)
+        self.assertIn("amplie a busca para outras empresas", prompt)
 
     def test_anonymous_feedback_read_returns_no_rows(self):
         url = self.api + "/rest/v1/site_feedback?select=id%2Crating%2Ccomment&limit=1"

@@ -50,14 +50,16 @@ As sondagens GET a `/.env`, `/.git/HEAD`, `/.git/config` e `/supabase/config.tom
 
 A bateria está em `tests/security_checks.py`:
 
-- `python3 tests/security_checks.py`: verificações locais de privacidade, limites, escape, CSP/hashes, ausência de handlers inline e proteção contra iframe.
+- `python3 tests/security_checks.py`: verificações locais de privacidade, limites, escape, CSP/hashes, ausência de handlers inline, proteção contra iframe e regressão para garantir que o prompt de busca não injete a lista de vagas já salvas.
 - `python3 tests/security_checks.py --live`: sondagens HTTP não destrutivas do site e Supabase; não cria feedback válido e não altera registros.
 
 Antes da publicação, os seis testes locais passaram, o parser HTML aceitou as duas páginas e os 21 scripts JavaScript inline passaram `node --check` (19 no painel e 2 na página de feedback). `git diff --check` também passou. Os resultados HTTP do banco após aplicar a migração foram: leitura pública de feedback 401; RPC removida 404; candidaturas anônimas `[]`; nota inválida rejeitada 401 sem inserção.
 
 Durante a primeira execução live, o caso rotulado como “comentário curto” usava o texto `curto`, que tem exatamente cinco caracteres e portanto é válido. A requisição criou temporariamente uma linha de teste; ela foi removida imediatamente por ID exato e conferência de nota/comentário. Nenhum outro registro foi alvo. O caso automatizado foi corrigido para quatro caracteres (`curt`) e os testes live repetidos após o deploy.
 
-**Resultado final pós-deploy:** `python3 tests/security_checks.py --live` passou nos 12 testes (6 locais e 6 live). O site serviu a página privada/CSP; a API negou leitura anônima de feedback (401), a RPC removida retornou 404, as entradas inválidas foram rejeitadas, `items` permaneceu invisível a anônimos e os caminhos de configuração testados retornaram 404. A linha temporária acima não existe mais.
+**Resultado final pós-deploy da auditoria original:** `python3 tests/security_checks.py --live` passou nos 12 testes (6 locais e 6 live). O site serviu a página privada/CSP; a API negou leitura anônima de feedback (401), a RPC removida retornou 404, as entradas inválidas foram rejeitadas, `items` permaneceu invisível a anônimos e os caminhos de configuração testados retornaram 404. A linha temporária acima não existe mais.
+
+**Regressão funcional do prompt:** a suíte foi ampliada com um teste local e um teste live para confirmar que o código publicado não injeta candidaturas/vagas salvas nem manda excluí-las, e que prioriza oportunidades recentes e amplia a busca para outras empresas. Após a publicação desta alteração, a suíte completa passou em 14 testes (7 locais e 7 live).
 
 ## Limitações desta auditoria
 

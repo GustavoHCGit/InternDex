@@ -6,7 +6,7 @@
 
 ## Escopo e método
 
-Foram revisados os arquivos `index.html` e `feedback.html`, as políticas RLS de `public.items` e `public.site_feedback`, a RPC de resumo de feedback e respostas HTTP públicas. Foram consultados caminhos públicos típicos de configuração, conferido o comportamento anônimo do PostgREST e enviados apenas payloads inválidos que o banco rejeitou. Nenhum feedback válido foi criado, nenhuma linha foi apagada e não foram usados força bruta, DoS, teste de carga, credenciais de terceiros ou tentativas de acesso a contas de usuários.
+Foram revisados os arquivos `index.html` e `feedback.html`, as políticas RLS de `public.items` e `public.site_feedback`, a RPC de resumo de feedback e respostas HTTP públicas. Foram consultados caminhos públicos típicos de configuração, conferido o comportamento anônimo do PostgREST e enviados payloads inválidos. Não foram usados força bruta, DoS, teste de carga, credenciais de terceiros ou tentativas de acesso a contas de usuários.
 
 ## Achados e ações
 
@@ -54,6 +54,10 @@ A bateria está em `tests/security_checks.py`:
 - `python3 tests/security_checks.py --live`: sondagens HTTP não destrutivas do site e Supabase; não cria feedback válido e não altera registros.
 
 Antes da publicação, os seis testes locais passaram, o parser HTML aceitou as duas páginas e os 21 scripts JavaScript inline passaram `node --check` (19 no painel e 2 na página de feedback). `git diff --check` também passou. Os resultados HTTP do banco após aplicar a migração foram: leitura pública de feedback 401; RPC removida 404; candidaturas anônimas `[]`; nota inválida rejeitada 401 sem inserção.
+
+Durante a primeira execução live, o caso rotulado como “comentário curto” usava o texto `curto`, que tem exatamente cinco caracteres e portanto é válido. A requisição criou temporariamente uma linha de teste; ela foi removida imediatamente por ID exato e conferência de nota/comentário. Nenhum outro registro foi alvo. O caso automatizado foi corrigido para quatro caracteres (`curt`) e os testes live repetidos após o deploy.
+
+**Resultado final pós-deploy:** `python3 tests/security_checks.py --live` passou nos 12 testes (6 locais e 6 live). O site serviu a página privada/CSP; a API negou leitura anônima de feedback (401), a RPC removida retornou 404, as entradas inválidas foram rejeitadas, `items` permaneceu invisível a anônimos e os caminhos de configuração testados retornaram 404. A linha temporária acima não existe mais.
 
 ## Limitações desta auditoria
 

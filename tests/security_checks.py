@@ -138,10 +138,10 @@ class LiveSecurityTests(unittest.TestCase):
         )
         self.assertIn(status, (401, 403, 404), f"RPC antiga continua acessível: HTTP {status}")
 
-    def test_database_rejects_invalid_anonymous_rating_without_creating_a_row(self):
+    def test_database_rejects_invalid_anonymous_inputs_without_creating_rows(self):
         cases = [
             ({"rating": 6, "comment": "Teste de validação inválida"}, "nota fora de 1–5"),
-            ({"rating": 4, "comment": "curto"}, "comentário curto"),
+            ({"rating": 4, "comment": "curt"}, "comentário curto"),
             ({"rating": 4, "comment": "x" * 601}, "comentário longo"),
         ]
         for payload, label in cases:

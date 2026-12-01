@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Avalie o Radar de Estágios</title>
+  <meta name="description" content="Conte o que achou do Radar de Estágios e avalie sua experiência de 1 a 5 estrelas.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/png" sizes="512x512" href="/InternDex/assets/radar-de-estagios-icone.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Instrument+Serif:ital@0;1&display=swap">
+  <style>
+    :root { color-scheme: dark; --bg:#000; --fg:#f2f2f2; --muted:#999; --line:#292929; --panel:#0c0c0c; --red:#ff4545; --gold:#ffc857; --sans:'Geist','Inter',system-ui,-apple-system,'Segoe UI',sans-serif; --serif:'Instrument Serif','Times New Roman',serif; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; background:var(--bg); color:var(--fg); font:400 15px/1.55 var(--sans); -webkit-font-smoothing:antialiased; padding:24px max(20px,env(safe-area-inset-right)) 48px max(20px,env(safe-area-inset-left)); }
+    a { color:inherit; }
+    .wrap { max-width:980px; margin:0 auto; }
+    .nav { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:8px 0 54px; }
+    .brand { display:flex; align-items:center; gap:12px; text-decoration:none; font-weight:600; }
+    .brand img { width:42px; height:42px; border-radius:11px; }
+    .back { color:var(--muted); text-decoration:none; font-size:14px; }
+    .back:hover { color:var(--fg); }
+    .intro { max-width:680px; margin-bottom:36px; }
+    .eyebrow { color:var(--red); letter-spacing:.13em; text-transform:uppercase; font-size:12px; margin:0 0 12px; }
+    h1,h2 { font-family:var(--serif); font-weight:400; }
+    h1 { font-size:clamp(44px,8vw,76px); line-height:.98; letter-spacing:-.025em; margin:0; }
+    .intro p:last-child { color:var(--muted); max-width:58ch; margin:18px 0 0; }
+    .layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(280px,.8fr); gap:24px; align-items:start; }
+    .panel { background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:clamp(20px,4vw,30px); }
+    h2 { font-size:30px; line-height:1.1; margin:0 0 20px; }
+    label { display:block; color:var(--muted); font-size:13px; margin-bottom:10px; }
+    .stars { display:flex; gap:6px; margin:0 0 24px; }
+    .star { border:0; background:transparent; color:#555; font-size:40px; line-height:1; padding:2px; cursor:pointer; transition:color .15s,transform .15s; }
+    .star:hover { transform:translateY(-2px); }
+    .star.on { color:var(--gold); }
+    .star:focus-visible,button:focus-visible,a:focus-visible,textarea:focus-visible { outline:2px solid var(--fg); outline-offset:3px; }
+    textarea { width:100%; min-height:140px; resize:vertical; background:#080808; border:1px solid #333; border-radius:12px; color:var(--fg); font:inherit; padding:13px 14px; }
+    textarea::placeholder { color:#777; }
+    .hint { color:#8b8b8b; font-size:12px; margin:8px 0 18px; }
+    .submit { width:100%; border:0; border-radius:999px; background:var(--fg); color:#050505; font:600 14px var(--sans); padding:12px 20px; min-height:46px; cursor:pointer; }
+    .submit:hover { background:#fff; }
+    .submit:disabled { opacity:.55; cursor:wait; }
+    .status { min-height:22px; color:#b4b4b4; font-size:13px; margin:12px 0 0; }
+    .summary { display:flex; align-items:center; gap:18px; padding:4px 0 22px; border-bottom:1px solid var(--line); }
+    .avg { font:400 64px/.95 var(--serif); }
+    .summary-stars { color:var(--gold); font-size:21px; letter-spacing:2px; }
+    .total { color:var(--muted); font-size:13px; margin-top:3px; }
+    .comments { list-style:none; padding:0; margin:0; }
+    .comments li { padding:17px 0; border-bottom:1px solid var(--line); }
+    .comments li:last-child { border-bottom:0; padding-bottom:0; }
+    .comment-head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:7px; }
+    .comment-stars { color:var(--gold); letter-spacing:1px; font-size:14px; }
+    time { color:#777; font-size:12px; }
+    .comment-text { margin:0; color:#dedede; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .empty { color:var(--muted); font-size:14px; padding-top:18px; }
+    .privacy { color:#777; font-size:12px; margin:24px 0 0; }
+    @media (max-width:720px) { body { padding-top:14px; } .nav { padding-bottom:40px; } .layout { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav" aria-label="Navegação">
+      <a class="brand" href="/InternDex/"><img src="/InternDex/assets/radar-de-estagios-icone.png" alt=""><span>Radar de Estágios</span></a>
+      <a class="back" href="/InternDex/">Voltar ao site ↗</a>
+    </nav>
+    <header class="intro">
+      <p class="eyebrow">Sua opinião ajuda</p>
+      <h1>Como foi sua experiência?</h1>
+      <p>Deixe uma nota e conte o que funcionou bem ou o que podemos melhorar. Seu comentário ficará visível para outras pessoas.</p>
+    </header>
+    <main class="layout">
+      <section class="panel" aria-labelledby="form-title">
+        <h2 id="form-title">Sua avaliação</h2>
+        <form id="feedback-form">
+          <label id="rating-label">Escolha de 1 a 5 estrelas</label>
+          <div class="stars" role="group" aria-labelledby="rating-label" id="star-picker">
+            <button class="star" type="button" data-rating="1" aria-label="1 estrela" aria-pressed="false">★</button>
+            <button class="star" type="button" data-rating="2" aria-label="2 estrelas" aria-pressed="false">★</button>
+            <button class="star" type="button" data-rating="3" aria-label="3 estrelas" aria-pressed="false">★</button>
+            <button class="star" type="button" data-rating="4" aria-label="4 estrelas" aria-pressed="false">★</button>
+            <button class="star" type="button" data-rating="5" aria-label="5 estrelas" aria-pressed="false">★</button>
+          </div>
+          <label for="comment">O que você achou do site?</label>
+          <textarea id="comment" maxlength="600" minlength="5" required placeholder="Conte um pouco sobre sua experiência…"></textarea>
+          <p class="hint">De 5 a 600 caracteres. Não inclua dados pessoais ou informações confidenciais.</p>
+          <button class="submit" id="submit" type="submit">Enviar avaliação</button>
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+        </form>
+        <p class="privacy">A avaliação é pública e anônima. Não pedimos nome nem e-mail.</p>
+      </section>
+      <section class="panel" aria-labelledby="reviews-title">
+        <h2 id="reviews-title">O que as pessoas acharam</h2>
+        <div class="summary" aria-live="polite">
+          <div class="avg" id="average">—</div>
+          <div><div class="summary-stars" id="average-stars" aria-label="Sem avaliações">☆☆☆☆☆</div><div class="total" id="total">Carregando avaliações…</div></div>
+        </div>
+        <ul class="comments" id="comments" aria-live="polite"></ul>
+        <p class="empty" id="empty" hidden>Ainda não há comentários. Seja a primeira pessoa a avaliar!</p>
+      </section>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script>
+    'use strict';
+    const client = window.supabase.createClient('https://ypoynxcspxcojuijbamb.supabase.co', 'sb_publishable_qpfWYYU3-W8C-WFWAmxn3g_8zzdDj3i');
+    const buttons = Array.from(document.querySelectorAll('.star'));
+    const form = document.getElementById('feedback-form');
+    const status = document.getElementById('status');
+    let rating = 0;
+
+    function paintStars(value) {
+      buttons.forEach((button) => {
+        const on = Number(button.dataset.rating) <= value;
+        button.classList.toggle('on', on);
+        button.setAttribute('aria-pressed', String(Number(button.dataset.rating) === value));
+      });
+    }
+    buttons.forEach((button) => button.addEventListener('click', () => {
+      rating = Number(button.dataset.rating);
+      paintStars(rating);
+      status.textContent = rating + (rating === 1 ? ' estrela selecionada.' : ' estrelas selecionadas.');
+    }));
+
+    function safeText(node, value) { node.textContent = value == null ? '' : String(value); }
+    function starsText(value) { return '★'.repeat(value) + '☆'.repeat(5 - value); }
+    function formatDate(value) {
+      return new Intl.DateTimeFormat('pt-BR', { day:'2-digit', month:'short', year:'numeric' }).format(new Date(value));
+    }
+    async function refresh() {
+      const [summaryResult, listResult] = await Promise.all([
+        client.rpc('get_site_feedback_summary'),
+        client.from('site_feedback').select('id,rating,comment,created_at').order('created_at', { ascending:false }).limit(40)
+      ]);
+      if (summaryResult.error || listResult.error) throw (summaryResult.error || listResult.error);
+      const summary = Array.isArray(summaryResult.data) ? summaryResult.data[0] : summaryResult.data;
+      const count = Number(summary && summary.total || 0);
+      const average = Number(summary && summary.average || 0);
+      safeText(document.getElementById('average'), count ? average.toFixed(1).replace('.', ',') : '—');
+      safeText(document.getElementById('average-stars'), count ? starsText(Math.round(average)) : '☆☆☆☆☆');
+      document.getElementById('average-stars').setAttribute('aria-label', count ? 'Média de ' + average.toFixed(1).replace('.', ',') + ' de 5 estrelas' : 'Sem avaliações');
+      safeText(document.getElementById('total'), count + (count === 1 ? ' avaliação' : ' avaliações'));
+      const list = document.getElementById('comments');
+      list.replaceChildren();
+      listResult.data.forEach((item) => {
+        const li = document.createElement('li');
+        const head = document.createElement('div'); head.className = 'comment-head';
+        const stars = document.createElement('span'); stars.className = 'comment-stars'; stars.textContent = starsText(Number(item.rating)); stars.setAttribute('aria-label', item.rating + ' de 5 estrelas');
+        const date = document.createElement('time'); date.dateTime = item.created_at; date.textContent = formatDate(item.created_at);
+        const text = document.createElement('p'); text.className = 'comment-text'; safeText(text, item.comment);
+        head.append(stars, date); li.append(head, text); list.append(li);
+      });
+      document.getElementById('empty').hidden = listResult.data.length > 0;
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const comment = document.getElementById('comment').value.trim();
+      if (!rating) { status.textContent = 'Escolha uma nota de 1 a 5 estrelas.'; return; }
+      if (comment.length < 5 || comment.length > 600) { status.textContent = 'O comentário precisa ter entre 5 e 600 caracteres.'; return; }
+      const lastSent = Number(localStorage.getItem('radar-feedback-last-sent') || 0);
+      if (Date.now() - lastSent < 60000) { status.textContent = 'Aguarde um minuto antes de enviar outra avaliação neste aparelho.'; return; }
+      const submit = document.getElementById('submit'); submit.disabled = true;
+      status.textContent = 'Enviando sua avaliação…';
+      try {
+        const { error } = await client.from('site_feedback').insert({ rating, comment });
+        if (error) throw error;
+        localStorage.setItem('radar-feedback-last-sent', String(Date.now()));
+        form.reset(); rating = 0; paintStars(0);
+        status.textContent = 'Obrigado! Sua avaliação foi publicada.';
+        await refresh();
+      } catch (error) {
+        console.error(error);
+        status.textContent = 'Não foi possível enviar agora. Tente novamente mais tarde.';
+      } finally { submit.disabled = false; }
+    });
+
+    refresh().catch((error) => {
+      console.error(error);
+      safeText(document.getElementById('total'), 'Não foi possível carregar as avaliações.');
+      document.getElementById('empty').hidden = false;
+      safeText(document.getElementById('empty'), 'As avaliações não carregaram agora. Tente atualizar a página.');
+    });
+  </script>
+</body>
+</html>

@@ -360,7 +360,11 @@ input[type=checkbox] { accent-color: var(--red); }
 .ct .mono-av { grid-row: span 2; }
 .card h3 { font-size: 28px; }
 .card .vaga { margin: 2px 0 0; }
-.mono-av { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-family: var(--serif); font-size: 26px; line-height: 1; color: hsl(var(--h) 90% 80%); background: hsl(var(--h) 60% 50% / .15); border: 1px solid hsl(var(--h) 60% 60% / .3); }
+.mono-av { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; position: relative; overflow: hidden; font-family: var(--serif); font-size: 26px; line-height: 1; color: hsl(var(--h) 90% 80%); background: hsl(var(--h) 60% 50% / .15); border: 1px solid hsl(var(--h) 60% 60% / .3); }
+.mono-av img { width: 100%; height: 100%; padding: 8px; object-fit: contain; background: rgba(255,255,255,.96); border-radius: inherit; }
+.mono-av .mono-letter { position: absolute; inset: 0; display: grid; place-items: center; }
+.mono-av img + .mono-letter { display: none; }
+.mono-av img[hidden] + .mono-letter { display: grid; }
 .next { background: rgba(255,255,255,.035); border-radius: 0 14px 14px 0; padding: 12px 14px; }
 .next.t-bad small::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 7px; vertical-align: 1px; border-radius: 50%; background: var(--bad); animation: pulse 1.8s infinite; }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,122,122,.6); } 100% { box-shadow: 0 0 0 8px rgba(255,122,122,0); } }
@@ -748,6 +752,10 @@ function clean(a) { return JSON.parse(JSON.stringify(a)); }
 function saveApp(a) {
   pushBackup();
   var i = apps.findIndex(function (x) { return x.id === a.id; });
+  if (i < 0) {
+    var duplicate = apps.find(function (x) { return sameApplication(x, a); });
+    if (duplicate) { a = mergeItem(duplicate, a, true); a.id = duplicate.id; i = apps.indexOf(duplicate); toast('Essa candidatura já existia; atualizei a existente em vez de duplicar.'); }
+  }
   if (i >= 0) apps[i] = a; else apps.push(a);
   render();
   if (store.col) return enqueue(function () { return store.col.doc(a.id).set(clean(a)); });
@@ -961,7 +969,7 @@ function cardHTML(a) {
   }
 
   return '<article class="card' + (closed ? ' closed' : '') + '" data-tone="' + st.tone + '">' +
-    '<div class="card-head"><div class="ct">' + monoAv(a.empresa) + '<h3 class="open" data-open="' + esc(a.id) + '" title="Abrir para editar">' + esc(a.empresa) + '</h3><p class="vaga">' + esc(a.vaga || 'Sem nome de vaga') + '</p></div>' + head + '</div>' +
+    '<div class="card-head"><div class="ct">' + monoAv(a) + '<h3 class="open" data-open="' + esc(a.id) + '" title="Abrir para editar">' + esc(a.empresa) + '</h3><p class="vaga">' + esc(a.vaga || 'Sem nome de vaga') + '</p></div>' + head + '</div>' +
     next + pay + steps + foot + '</article>';
 }
 
@@ -1135,11 +1143,30 @@ function norm(o) {
     bolsaFonte: String(pick(o, ['bolsaFonte', 'fonteBolsa'])).trim(),
     beneficios: String(pick(o, ['beneficios', 'benefícios'])).trim(),
     notas: String(pick(o, ['notas', 'observacoes'])).trim(),
+    logo: String(pick(o, ['logo', 'logoUrl', 'logoEmpresa'])).trim(),
     id: o.id ? String(o.id) : '', criadoEm: o.criadoEm
   };
 }
-function keyOf(a) { return (String(a.empresa).toLowerCase() + '|' + String(a.vaga).toLowerCase()); }
-function sameLink(a, b) { return a && b && a.replace(/\/+$/, '').toLowerCase() === b.replace(/\/+$/, '').toLowerCase(); }
+function canonText(v) {
+  return String(v || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' e ').replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+function keyOf(a) { return canonText(a.empresa) + '|' + canonText(a.vaga); }
+function sameLink(a, b) {
+  if (!a || !b) return false;
+  try {
+    var ua = new URL(/^https?:\/\//i.test(a) ? a : 'https://' + a);
+    var ub = new URL(/^https?:\/\//i.test(b) ? b : 'https://' + b);
+    return ua.hostname.toLowerCase().replace(/^www\./, '') === ub.hostname.toLowerCase().replace(/^www\./, '') && ua.pathname.replace(/\/+$/, '') === ub.pathname.replace(/\/+$/, '');
+  } catch (e) { return String(a).replace(/[?#].*$/, '').replace(/\/+$/, '').toLowerCase() === String(b).replace(/[?#].*$/, '').replace(/\/+$/, '').toLowerCase(); }
+}
+function sameApplication(a, b) {
+  if (!a || !b) return false;
+  if (a.id && b.id && a.id === b.id) return true;
+  if (sameLink(a.link, b.link)) return true;
+  if (canonText(a.empresa) !== canonText(b.empresa)) return false;
+  var av = canonText(a.vaga), bv = canonText(b.vaga);
+  return !av || !bv ? true : av === bv;
+}
 
 function importText(text) {
   var all = extractAll(text);
@@ -1148,10 +1175,10 @@ function importText(text) {
   if (!items.length && !vitems.length) throw new Error('Nenhuma candidatura com nome de empresa foi encontrada.');
   var added = 0, updated = 0;
   items.forEach(function (n) {
-    var ex = apps.find(function (a) { return (n.id && a.id === n.id) || sameLink(a.link, n.link) || keyOf(a) === keyOf(n) || (!n.vaga && a.empresa.toLowerCase() === n.empresa.toLowerCase()); });
+    var ex = apps.find(function (a) { return sameApplication(a, n); });
     if (!ex) {
       saveApp({ id: n.id || newId(), criadoEm: n.criadoEm || Date.now(), empresa: n.empresa, vaga: n.vaga, link: n.link, status: n.status || 'inscrito',
-        prazoInscricao: n.prazoInscricao, etapas: n.etapas, notas: n.notas,
+        prazoInscricao: n.prazoInscricao, etapas: n.etapas, notas: n.notas, logo: n.logo,
         bolsaMensal: n.bolsaMensal, bolsaFonte: n.bolsaFonte, beneficios: n.beneficios });
       added++;
     } else {
@@ -1162,6 +1189,7 @@ function importText(text) {
       if (n.prazoInscricao) m.prazoInscricao = n.prazoInscricao;
       if (n.bolsaMensal) { m.bolsaMensal = n.bolsaMensal; m.bolsaFonte = n.bolsaFonte; }
       if (n.beneficios) m.beneficios = n.beneficios;
+      if (n.logo) m.logo = n.logo;
       m.etapas = m.etapas || [];
       n.etapas.forEach(function (e) {
         var t = m.etapas.find(function (x) { return x.nome.toLowerCase() === e.nome.toLowerCase(); });
@@ -1869,10 +1897,25 @@ $('#mn-import').addEventListener('click', function () {
 <script>
 // Radar de Estágios · monograma, carregamento do Supabase, trava de rolagem e foco nas janelas
 'use strict';
-function monoAv(n) {
-  var s = String(n || '?').trim(), h = 0, i;
+function monoAv(a) {
+  var s = String(a && a.empresa || a || '?').trim(), h = 0, i, logo = logoFor(a);
   for (i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
-  return '<span class="mono-av" style="--h:' + (h % 360) + '" aria-hidden="true">' + esc((s.charAt(0) || '?').toUpperCase()) + '</span>';
+  var letter = esc((s.charAt(0) || '?').toUpperCase());
+  return '<span class="mono-av" style="--h:' + (h % 360) + '" aria-label="' + esc(s) + '">' +
+    (logo ? '<img src="' + esc(logo) + '" alt="" onerror="this.hidden=true">' : '') +
+    '<span class="mono-letter">' + letter + '</span></span>';
+}
+function logoFor(a) {
+  if (!a || typeof a !== 'object') return '';
+  var direct = safeUrl(a.logo || a.logoUrl || a.logoEmpresa);
+  if (direct) return direct;
+  var raw = safeUrl(a.link);
+  if (!raw) return '';
+  try {
+    var host = new URL(raw).hostname.toLowerCase().replace(/^www\./, '');
+    if (!host || /(^|\.)(gupy|vagas|linkedin|indeed|glassdoor|ciee|infojobs|catho)\./i.test(host)) return '';
+    return 'https://www.google.com/s2/favicons?domain=' + encodeURIComponent(host) + '&sz=128';
+  } catch (e) { return ''; }
 }
 function loadSupabase() {
   return new Promise(function (ok) {
@@ -2017,7 +2060,7 @@ function fixApp(o, i) {
   var n = norm(o), a = clean(o);
   a.empresa = n.empresa; a.vaga = n.vaga; a.link = n.link; a.status = n.status || 'inscrito';
   a.prazoInscricao = n.prazoInscricao; a.etapas = n.etapas;
-  a.bolsaMensal = n.bolsaMensal; a.bolsaFonte = n.bolsaFonte; a.beneficios = n.beneficios; a.notas = n.notas;
+  a.bolsaMensal = n.bolsaMensal; a.bolsaFonte = n.bolsaFonte; a.beneficios = n.beneficios; a.notas = n.notas; a.logo = n.logo;
   a.id = n.id || 'rec-' + hash36(keyOf(a) + '|' + a.link);
   a.criadoEm = fixDate(o, i);
   return a;
@@ -2030,10 +2073,7 @@ function fixVaga(o, i) {
   return v;
 }
 function looseSame(x, y) {
-  if (x.id && y.id && x.id === y.id) return true;
-  if (String(x.empresa || '').toLowerCase() !== String(y.empresa || '').toLowerCase()) return false;
-  if (x.link && y.link && sameLink(String(x.link), String(y.link))) return true;
-  return !!(x.vaga && y.vaga && String(x.vaga).toLowerCase() === String(y.vaga).toLowerCase());
+  return sameApplication(x, y);
 }
 function isEmptyVal(v) { return v == null || v === '' || (Array.isArray(v) && !v.length); }
 function mergeItem(ex, inc, incomingWins) {
@@ -2064,7 +2104,7 @@ function mergeList(kind, items, opts) {
   var arr = kind === 'apps' ? apps : vagas, save = kind === 'apps' ? saveApp : saveVaga, r = { added: 0, updated: 0, same: 0 };
   items.forEach(function (it) {
     var ex = arr.find(function (x) { return x.id === it.id; });
-    if (!ex && opts.loose) ex = arr.find(function (x) { return looseSame(x, it); });
+    if (!ex && opts.exact !== true) ex = arr.find(function (x) { return looseSame(x, it); });
     if (!ex) { save(clean(it)); r.added++; return; }
     var m = mergeItem(ex, it, opts.incomingWins);
     if (JSON.stringify(m) !== JSON.stringify(ex)) { save(m); r.updated++; } else r.same++;

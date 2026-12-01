@@ -210,6 +210,10 @@ a { color: inherit; }
 .backup-bar p { margin: 3px 0 0; color: var(--muted); font-size: 13px; max-width: 68ch; }
 .backup-bar .backup-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
 .backup-bar .backup-main { border-color: var(--fg); color: var(--fg); }
+.top-actions .backup-action { border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.06); color: var(--fg); }
+.top-actions .backup-action:hover { border-color: var(--fg); background: rgba(255,255,255,.12); }
+.top-actions .backup-main { background: linear-gradient(180deg, #ff6262, #ff4545); border-color: #ff4545; color: #000; font-weight: 600; box-shadow: 0 10px 26px -12px rgba(255,69,69,.9); }
+.top-actions .backup-main:hover { background: linear-gradient(180deg, #ff7878, #ff5656); border-color: #ff6a6a; }
 
 /* Janelas */
 .ov { position: fixed; inset: 0; background: rgba(0, 0, 0, .82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); display: flex; align-items: flex-start; justify-content: center; overflow-y: auto; z-index: 50;
@@ -425,6 +429,10 @@ textarea.field.mono-box { font-family: ui-monospace, 'SF Mono', Menlo, Consolas,
         <button class="btn" id="btn-manus" type="button"><span class="mlogo sm" aria-hidden="true"></span>Atualizar com a Manus</button>
         <button class="btn primary" id="btn-new" type="button">+ Nova candidatura</button>
         <a class="btn" id="gm-top" href="https://mail.google.com/" target="_blank" rel="noopener">Abrir Gmail ↗</a>
+        <button class="btn backup-action backup-main" id="btn-restore" type="button" hidden>Cópias de segurança</button>
+        <button class="btn backup-action" id="btn-export" type="button" hidden>Exportar arquivo</button>
+        <button class="btn backup-action" id="btn-import" type="button" hidden>Importar arquivo</button>
+        <input type="file" id="bk-file" accept=".json,application/json" hidden>
         <button class="btn ghost" id="btn-out" type="button" hidden>Sair</button>
       </div>
     </div>
@@ -483,12 +491,6 @@ textarea.field.mono-box { font-family: ui-monospace, 'SF Mono', Menlo, Consolas,
         <div class="backup-copy">
           <strong id="backup-title">Segurança das suas candidaturas</strong>
           <p>Todas as candidaturas ficam juntas na aba “Candidaturas”. As cópias de segurança são apenas versões de proteção, usadas para recuperar algo apagado ou alterado.</p>
-        </div>
-        <div class="backup-actions">
-          <button class="btn small backup-main" id="btn-restore" type="button" hidden>Ver cópias e restaurar</button>
-          <button class="btn small ghost" id="btn-export" type="button" hidden>Exportar arquivo</button>
-          <button class="btn small ghost" id="btn-import" type="button" hidden>Importar arquivo</button>
-          <input type="file" id="bk-file" accept=".json,application/json" hidden>
         </div>
       </section>
     </main>
@@ -2269,7 +2271,7 @@ function setupBackupTools() {
 function updateBackupButtons() {
   var r = $('#btn-restore'); if (!r) return;
   if (bkCount < 0) bkCount = readBackups().length;
-  r.hidden = store.mode === 'demo' || !bkCount;
+  r.hidden = store.mode === 'demo';
 }
 
 /* ---------- Avisos no topo e e-mail da conta ---------- */

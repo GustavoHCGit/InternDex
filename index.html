@@ -1048,7 +1048,7 @@ function saveEditor() {
 // Radar de Estágios · prompts da Manus e importação de JSON
 'use strict';
 
-var JSON_EX = '{\n  "empresa": "Nome da empresa",\n  "vaga": "Nome do programa ou da vaga",\n  "link": "URL da candidatura",\n  "status": "inscrito",\n  "prazoInscricao": "AAAA-MM-DD",\n  "etapas": [\n    { "nome": "Teste online", "data": "AAAA-MM-DD", "prazo": "AAAA-MM-DD" },\n    { "nome": "Entrevista", "data": "AAAA-MM-DD", "prazo": "" }\n  ],\n  "bolsaMensal": "R$ 0.000",\n  "bolsaFonte": "página da vaga, ou estimativa com o nome do site consultado",\n  "beneficios": "VR, VT, plano de saúde etc.",\n  "notas": "Documentos exigidos e observações importantes"\n}';
+var JSON_EX = '{\n  "empresa": "Nome da empresa",\n  "vaga": "Nome do programa ou da vaga",\n  "link": "URL da candidatura",\n  "logo": "URL PNG oficial da empresa, se encontrada; caso contrário, deixe vazio",\n  "status": "inscrito",\n  "prazoInscricao": "AAAA-MM-DD",\n  "etapas": [\n    { "nome": "Teste online", "data": "AAAA-MM-DD", "prazo": "AAAA-MM-DD" },\n    { "nome": "Entrevista", "data": "AAAA-MM-DD", "prazo": "" }\n  ],\n  "bolsaMensal": "R$ 0.000",\n  "bolsaFonte": "página da vaga, ou estimativa com o nome do site consultado",\n  "beneficios": "VR, VT, plano de saúde etc.",\n  "notas": "Documentos exigidos e observações importantes"\n}';
 
 function prompt1Base() {
   return 'Você é meu assistente de organização de candidaturas de estágio. Toda vez que eu te enviar o link de uma candidatura, faça exatamente isto:\n\n' +
@@ -1064,7 +1064,8 @@ function prompt1Base() {
     '4. Escreva todas as datas no formato AAAA-MM-DD. Se a página não informar o ano, use o próximo ano em que aquela data ainda não passou. Se a data for apenas um mês ou um período, deixe o campo como "" e escreva o período em "notas".\n\n' +
     '5. Não invente nada. Se uma informação não estiver na página, deixe o campo como "" e anote em "notas" o que faltou. A única exceção é a bolsa: se a página não informar o valor, pesquise na web quanto essa empresa costuma pagar de bolsa-auxílio a estagiários nessa área e cidade (por exemplo em Glassdoor, Vagas.com, Catho, LinkedIn e relatos recentes de estagiários). Se encontrar, preencha "bolsaMensal" com o valor ou a faixa mais comum e escreva em "bolsaFonte" que é uma estimativa, de qual site veio e o ano da informação. Se a página informar o valor, escreva "página da vaga" em "bolsaFonte". Se não achar nada confiável, deixe "bolsaMensal" como "" e diga isso em "notas".\n\n' +
     '6. Use "status": "inscrito" quando eu disser que já me candidatei e "interessado" quando eu disser que ainda vou me candidatar.\n\n' +
-    '7. Monte um bloco de código JSON válido neste formato:\n\n' + JSON_EX + '\n\n' +
+    '7. Sobre o logo: se encontrar uma URL direta e oficial de imagem PNG da empresa, preencha "logo"; não invente URLs. Se não encontrar, deixe vazio: o painel tenta gerar o ícone automaticamente pelo domínio oficial do link e usa a primeira letra como fallback.\n\n' +
+    '8. Monte um bloco de código JSON válido neste formato:\n\n' + JSON_EX + '\n\n' +
     '';
 }
 function prompt2Base() {
@@ -1428,7 +1429,7 @@ function promptVagasBase() {
   if (ja) regras.push('NÃO repita o que já está no meu painel. A lista "Já no meu painel" acima traz as vagas em que eu já me candidatei ou que já salvei. Antes de montar o JSON, compare cada vaga encontrada com essa lista, pela empresa e o nome do programa ou pelo link (ignorando tudo depois do "?"), e descarte as que baterem, mesmo que o título esteja escrito de outro jeito. Se a mesma empresa tiver outro programa ou outra vaga aberta que NÃO está na lista, essa pode entrar.');
   regras.push(
     'Inclua somente vagas com inscrições abertas hoje. Se a data limite já passou ou a página diz encerrado, ignore.',
-    'Abra a página de cada vaga e extraia: empresa; nome do programa ou da vaga; local ou modalidade; link direto da vaga ou da inscrição (não o link de uma busca); data final das inscrições; bolsa-auxílio mensal; benefícios; e os requisitos obrigatórios (curso, semestre ou ano de formatura, idiomas, disponibilidade de horas, etc.), em texto curto.',
+    'Abra a página de cada vaga e extraia: empresa; nome do programa ou da vaga; local ou modalidade; link direto da vaga ou da inscrição (não o link de uma busca); data final das inscrições; bolsa-auxílio mensal; benefícios; e os requisitos obrigatórios (curso, semestre ou ano de formatura, idiomas, disponibilidade de horas, etc.), em texto curto. Se encontrar uma URL direta e oficial de logo PNG da empresa, inclua também o campo "logo"; se não encontrar, deixe-o vazio, pois o painel tenta gerar o ícone automaticamente pelo domínio oficial do link.',
     'Datas no formato AAAA-MM-DD. Se a página não informar a data limite, deixe "" e não invente.',
     'Bolsa: se a página não informar, pesquise quanto a empresa costuma pagar a estagiários nessa área e cidade (Glassdoor, Vagas.com, Catho, LinkedIn, relatos recentes). Preencha "bolsaMensal" com o valor ou faixa mais comum e escreva em "bolsaFonte" que é estimativa, o site e o ano. Se a página informar, escreva "página da vaga". Se não achar nada confiável, deixe "".',
     'Não repita vagas dentro do próprio resultado e não invente nenhuma informação. Traga no máximo ' + qtd + ' vagas, começando pelas que fecham primeiro.',

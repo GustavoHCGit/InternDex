@@ -50,7 +50,7 @@ As sondagens GET a `/.env`, `/.git/HEAD`, `/.git/config` e `/supabase/config.tom
 
 A bateria está em `tests/security_checks.py`:
 
-- `python3 tests/security_checks.py`: verificações locais de privacidade, limites, escape, CSP/hashes, ausência de handlers inline, proteção contra iframe e regressão para garantir que o prompt não mencione candidaturas, vagas salvas ou o painel.
+- `python3 tests/security_checks.py`: verificações locais de privacidade, limites, escape, CSP/hashes, ausência de handlers inline, proteção contra iframe, regressão do prompt e fumaça da marcação/filtro de favoritas.
 - `python3 tests/security_checks.py --live`: sondagens HTTP não destrutivas do site e Supabase; não cria feedback válido e não altera registros.
 
 Antes da publicação, os seis testes locais passaram, o parser HTML aceitou as duas páginas e os 21 scripts JavaScript inline passaram `node --check` (19 no painel e 2 na página de feedback). `git diff --check` também passou. Os resultados HTTP do banco após aplicar a migração foram: leitura pública de feedback 401; RPC removida 404; candidaturas anônimas `[]`; nota inválida rejeitada 401 sem inserção.
@@ -60,6 +60,8 @@ Durante a primeira execução live, o caso rotulado como “comentário curto”
 **Resultado final pós-deploy da auditoria original:** `python3 tests/security_checks.py --live` passou nos 12 testes (6 locais e 6 live). O site serviu a página privada/CSP; a API negou leitura anônima de feedback (401), a RPC removida retornou 404, as entradas inválidas foram rejeitadas, `items` permaneceu invisível a anônimos e os caminhos de configuração testados retornaram 404. A linha temporária acima não existe mais.
 
 **Regressão funcional do prompt:** a suíte foi ampliada com um teste local e um teste live para confirmar que o prompt gerado não contém lista nem referência a candidaturas, vagas salvas ou ao painel, preserva os filtros de perfil e prioriza oportunidades recentes em uma busca ampla. Após a publicação desta alteração, a suíte completa passou em 14 testes (7 locais e 7 live).
+
+**Favoritas:** foram adicionados testes locais e live para a estrela por candidatura, filtro “Favoritas” e uso do fluxo existente de persistência local e na coleção de candidaturas da conta. A validação completa após a publicação passou em 16 testes (8 locais e 8 live).
 
 ## Limitações desta auditoria
 

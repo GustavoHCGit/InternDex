@@ -6,7 +6,7 @@ Painel pessoal para organizar a busca por estágio: candidaturas, prazos, etapas
 Durante a busca pelo primeiro estágio, as informações ficavam espalhadas entre e-mails, abas abertas e anotações: prazo de inscrição, data do teste online, entrevista, bolsa, benefícios. Criei o Radar para ver tudo isso em uma única tela e não perder nenhum prazo.
 
 ## O que ele faz
-- **Candidaturas:** registra empresa, vaga, link, bolsa e benefícios, com status (Interessado, Inscrito, Em andamento, Aprovado, Reprovado ou Desistiu).
+- **Candidaturas:** registra empresa, vaga, link, bolsa e benefícios, com status (Interessado, Inscrito, Em andamento, Aprovado, Reprovado ou Desistiu); permite marcar com estrela e filtrar as favoritas.
 - **Etapas e prazos:** cada candidatura tem suas etapas (teste, entrevista, case…) com data e prazo, e o painel mostra a próxima etapa e quantos dias faltam.
 - **Próximos prazos:** lista lateral ordenada por data, com destaque em vermelho e amarelo para o que está perto de vencer.
 - **Vagas abertas:** área separada para guardar vagas encontradas, antes de virarem candidaturas.

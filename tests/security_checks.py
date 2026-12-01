@@ -108,6 +108,16 @@ class LocalSecurityTests(unittest.TestCase):
         self.assertIn("amplie a busca para outras empresas", prompt)
         self.assertIn("trechoBusca(f)", prompt)
 
+    def test_favorites_are_individual_persisted_and_filterable(self):
+        self.assertIn('data-favorite="', self.index)
+        self.assertIn("changed.favorita = item.favorita !== true", self.index)
+        self.assertIn("saveApp(changed)", self.index)
+        self.assertIn("localStorage.setItem(LS_KEY, JSON.stringify(apps))", self.index)
+        self.assertIn("store.col.doc(a.id).set(clean(a))", self.index)
+        self.assertIn("a.favorita === true", self.index)
+        self.assertIn("{ id: 'favoritas', label: 'Favoritas' }", self.index)
+        self.assertIn("ui.filter === 'favoritas'", self.index)
+
 
 class LiveSecurityTests(unittest.TestCase):
     @classmethod
@@ -146,6 +156,12 @@ class LiveSecurityTests(unittest.TestCase):
         self.assertNotIn("salva", prompt.lower())
         self.assertIn("publicados ou atualizados recentemente", prompt)
         self.assertIn("amplie a busca para outras empresas", prompt)
+
+    def test_published_dashboard_includes_personal_favorites(self):
+        self.assertIn('data-favorite="', self.index)
+        self.assertIn("Favoritas", self.index)
+        self.assertIn("saveApp(changed)", self.index)
+        self.assertIn("store.col.doc(a.id).set(clean(a))", self.index)
 
     def test_anonymous_feedback_read_returns_no_rows(self):
         url = self.api + "/rest/v1/site_feedback?select=id%2Crating%2Ccomment&limit=1"

@@ -3,9 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Avalie o Radar de Estágios</title>
-  <meta name="description" content="Conte o que achou do Radar de Estágios e avalie sua experiência de 1 a 5 estrelas.">
-  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Envie uma avaliação privada do Radar de Estágios ao administrador do site.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-VH6xqpvlHo6v97M1n4wmDjp109RZCgunN4diIkLBaXs=' 'sha256-8S/kKlmhbKXcODi2ME4rrzKsigdQu3AzUF6bxO9DD54='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://ypoynxcspxcojuijbamb.supabase.co wss://ypoynxcspxcojuijbamb.supabase.co; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+  <title>Avaliação privada · Radar de Estágios</title>
   <link rel="icon" type="image/png" sizes="512x512" href="/InternDex/assets/radar-de-estagios-icone.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,21 +44,13 @@
     .submit:hover { background:#fff; }
     .submit:disabled { opacity:.55; cursor:wait; }
     .status { min-height:22px; color:#b4b4b4; font-size:13px; margin:12px 0 0; }
-    .summary { display:flex; align-items:center; gap:18px; padding:4px 0 22px; border-bottom:1px solid var(--line); }
-    .avg { font:400 64px/.95 var(--serif); }
-    .summary-stars { color:var(--gold); font-size:21px; letter-spacing:2px; }
-    .total { color:var(--muted); font-size:13px; margin-top:3px; }
-    .comments { list-style:none; padding:0; margin:0; }
-    .comments li { padding:17px 0; border-bottom:1px solid var(--line); }
-    .comments li:last-child { border-bottom:0; padding-bottom:0; }
-    .comment-head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:7px; }
-    .comment-stars { color:var(--gold); letter-spacing:1px; font-size:14px; }
-    time { color:#777; font-size:12px; }
-    .comment-text { margin:0; color:#dedede; white-space:pre-wrap; overflow-wrap:anywhere; }
-    .empty { color:var(--muted); font-size:14px; padding-top:18px; }
     .privacy { color:#777; font-size:12px; margin:24px 0 0; }
+    .lock { display:grid; place-items:center; width:48px; height:48px; border:1px solid var(--line); border-radius:50%; color:var(--gold); font-size:21px; margin-bottom:20px; }
+    .private-copy { color:var(--muted); margin:0 0 16px; }
+    .private-copy:last-child { margin-bottom:0; }
     @media (max-width:720px) { body { padding-top:14px; } .nav { padding-bottom:40px; } .layout { grid-template-columns:1fr; } }
   </style>
+  <script>if (window.self !== window.top) window.top.location = window.self.location;</script>
 </head>
 <body>
   <div class="wrap">
@@ -67,7 +61,7 @@
     <header class="intro">
       <p class="eyebrow">Sua opinião ajuda</p>
       <h1>Como foi sua experiência?</h1>
-      <p>Deixe uma nota e conte o que funcionou bem ou o que podemos melhorar. Seu comentário ficará visível para outras pessoas.</p>
+      <p>Deixe uma nota e conte o que funcionou bem ou o que podemos melhorar. Sua avaliação é enviada somente ao administrador e não aparece para outros visitantes.</p>
     </header>
     <main class="layout">
       <section class="panel" aria-labelledby="form-title">
@@ -87,17 +81,14 @@
           <button class="submit" id="submit" type="submit">Enviar avaliação</button>
           <p class="status" id="status" role="status" aria-live="polite"></p>
         </form>
-        <p class="privacy">A avaliação é pública e anônima. Não pedimos nome nem e-mail.</p>
+        <p class="privacy">O formulário não pede seu nome nem e-mail.</p>
       </section>
-      <section class="panel" aria-labelledby="reviews-title">
-        <h2 id="reviews-title">O que as pessoas acharam</h2>
-        <div class="summary" aria-live="polite">
-          <div class="avg" id="average">—</div>
-          <div><div class="summary-stars" id="average-stars" aria-label="Sem avaliações">☆☆☆☆☆</div><div class="total" id="total">Carregando avaliações…</div></div>
-        </div>
-        <ul class="comments" id="comments" aria-live="polite"></ul>
-        <p class="empty" id="empty" hidden>Ainda não há comentários. Seja a primeira pessoa a avaliar!</p>
-      </section>
+      <aside class="panel" aria-labelledby="private-title">
+        <div class="lock" aria-hidden="true">●</div>
+        <h2 id="private-title">Privado para o administrador</h2>
+        <p class="private-copy">As notas e os comentários ficam armazenados no banco de dados do site e não são listados nesta página nem disponibilizados para outros visitantes.</p>
+        <p class="private-copy">O administrador pode consultar os envios autenticando-se no painel do projeto Supabase, na tabela <code>site_feedback</code>.</p>
+      </aside>
     </main>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -122,64 +113,22 @@
       status.textContent = rating + (rating === 1 ? ' estrela selecionada.' : ' estrelas selecionadas.');
     }));
 
-    function safeText(node, value) { node.textContent = value == null ? '' : String(value); }
-    function starsText(value) { return '★'.repeat(value) + '☆'.repeat(5 - value); }
-    function formatDate(value) {
-      return new Intl.DateTimeFormat('pt-BR', { day:'2-digit', month:'short', year:'numeric' }).format(new Date(value));
-    }
-    async function refresh() {
-      const [summaryResult, listResult] = await Promise.all([
-        client.rpc('get_site_feedback_summary'),
-        client.from('site_feedback').select('id,rating,comment,created_at').order('created_at', { ascending:false }).limit(40)
-      ]);
-      if (summaryResult.error || listResult.error) throw (summaryResult.error || listResult.error);
-      const summary = Array.isArray(summaryResult.data) ? summaryResult.data[0] : summaryResult.data;
-      const count = Number(summary && summary.total || 0);
-      const average = Number(summary && summary.average || 0);
-      safeText(document.getElementById('average'), count ? average.toFixed(1).replace('.', ',') : '—');
-      safeText(document.getElementById('average-stars'), count ? starsText(Math.round(average)) : '☆☆☆☆☆');
-      document.getElementById('average-stars').setAttribute('aria-label', count ? 'Média de ' + average.toFixed(1).replace('.', ',') + ' de 5 estrelas' : 'Sem avaliações');
-      safeText(document.getElementById('total'), count + (count === 1 ? ' avaliação' : ' avaliações'));
-      const list = document.getElementById('comments');
-      list.replaceChildren();
-      listResult.data.forEach((item) => {
-        const li = document.createElement('li');
-        const head = document.createElement('div'); head.className = 'comment-head';
-        const stars = document.createElement('span'); stars.className = 'comment-stars'; stars.textContent = starsText(Number(item.rating)); stars.setAttribute('aria-label', item.rating + ' de 5 estrelas');
-        const date = document.createElement('time'); date.dateTime = item.created_at; date.textContent = formatDate(item.created_at);
-        const text = document.createElement('p'); text.className = 'comment-text'; safeText(text, item.comment);
-        head.append(stars, date); li.append(head, text); list.append(li);
-      });
-      document.getElementById('empty').hidden = listResult.data.length > 0;
-    }
-
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       const comment = document.getElementById('comment').value.trim();
-      if (!rating) { status.textContent = 'Escolha uma nota de 1 a 5 estrelas.'; return; }
+      if (!Number.isInteger(rating) || rating < 1 || rating > 5) { status.textContent = 'Escolha uma nota de 1 a 5 estrelas.'; return; }
       if (comment.length < 5 || comment.length > 600) { status.textContent = 'O comentário precisa ter entre 5 e 600 caracteres.'; return; }
-      const lastSent = Number(localStorage.getItem('radar-feedback-last-sent') || 0);
-      if (Date.now() - lastSent < 60000) { status.textContent = 'Aguarde um minuto antes de enviar outra avaliação neste aparelho.'; return; }
       const submit = document.getElementById('submit'); submit.disabled = true;
       status.textContent = 'Enviando sua avaliação…';
       try {
         const { error } = await client.from('site_feedback').insert({ rating, comment });
         if (error) throw error;
-        localStorage.setItem('radar-feedback-last-sent', String(Date.now()));
         form.reset(); rating = 0; paintStars(0);
-        status.textContent = 'Obrigado! Sua avaliação foi publicada.';
-        await refresh();
+        status.textContent = 'Obrigado! Seu feedback foi enviado somente ao administrador.';
       } catch (error) {
         console.error(error);
         status.textContent = 'Não foi possível enviar agora. Tente novamente mais tarde.';
       } finally { submit.disabled = false; }
-    });
-
-    refresh().catch((error) => {
-      console.error(error);
-      safeText(document.getElementById('total'), 'Não foi possível carregar as avaliações.');
-      document.getElementById('empty').hidden = false;
-      safeText(document.getElementById('empty'), 'As avaliações não carregaram agora. Tente atualizar a página.');
     });
   </script>
 </body>

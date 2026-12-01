@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-qi9U5V+Phz/1asL03lfVyQOk8VHkV2sDneCWaAMcsKk=' 'sha256-VH6xqpvlHo6v97M1n4wmDjp109RZCgunN4diIkLBaXs=' 'sha256-KAVPJp4As4ckfOzQfwSNHxGeYQo6Tc8OPrU882QyFVs=' 'sha256-BrUMKxE7VtsLUz+a+JF1o20XjYXO7oCNV73Ydh24gTI=' 'sha256-5QnB0KUPaicm+rMN9dVb8mUC0QPF0kB3oM91Iu9KBw0=' 'sha256-AvaL8fzwNSmnn5p21/ZkcDdI3zpe/vuLXr2nOSDX9tM=' 'sha256-epkMhJY95HBJQ04RkGm6HNQjOm9Q3p7YIWVXl4DcMF0=' 'sha256-V9WDWSChszI8wnQVy3rWN8LgOfhSsX1B1bJpryuHmyM=' 'sha256-ZZxDMrjOtRh9GXCR+TWGQSMQzEHj/S78Sna5bR5NuPs=' 'sha256-Fmx4+03SG9eh48+hMSZR+/noO73ZaNJ3+Yeyj1ustik=' 'sha256-kFBGgwTSLcTKCHRUPErmbhDteAYGOHVZE6Ji7iIDzew=' 'sha256-KPLiWxBHeNQFlMe/ibvH8A5q20d81fPGgC7RjCI4NnU=' 'sha256-ribfw+bXtPIIYkuzm4vMiVg1tJ2ADy4ccKLerTUkpe8=' 'sha256-1GbTR7XmfY94r8CA6wn5D6E+8xeFu27JfGVvmRo+FbY=' 'sha256-SS6fQ3L7ZasH/CzwFZO6swgduIuYP1ZfHOyz1QDEVeA=' 'sha256-fl0/AhxFs7xk3p3yCc7bPllGyFuibqzXRnc0utoDDJ8=' 'sha256-b13Ih0bQQPUMnPD9ViZmtfDhYbweXqYpUCicfpjLDxM=' 'sha256-Y55Swc9ZGuyByoDC70JWA5GGqIl5/znRCdIFeH1LQ3I=' 'sha256-fmstxfOxyvwJit4pJMQ8qr15xxQ3+Rk+l+f4CtC9Hdk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://ypoynxcspxcojuijbamb.supabase.co wss://ypoynxcspxcojuijbamb.supabase.co; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
 <!-- ============================================================================
      NÃO APAGAR AO ATUALIZAR
      Configuração da nuvem (Supabase). Ao trocar este arquivo por uma versão nova,
@@ -36,6 +37,8 @@ window.RADAR_CONFIG = {
 <meta name="twitter:title" content="Radar de Estágios">
 <meta name="twitter:description" content="Painel pessoal para acompanhar candidaturas, prazos e vagas de estágio.">
 <meta name="twitter:image" content="https://gustavohcgit.github.io/InternDex/assets/radar-de-estagios-icone.png">
+<meta name="referrer" content="no-referrer">
+<script>if (window.self !== window.top) window.top.location = window.self.location;</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Instrument+Serif:ital@0;1&display=swap">
@@ -1923,12 +1926,16 @@ $('#mn-import').addEventListener('click', function () {
 <script>
 // Radar de Estágios · monograma, carregamento do Supabase, trava de rolagem e foco nas janelas
 'use strict';
+document.addEventListener('error', function (event) {
+  var target = event.target;
+  if (target && target.matches && target.matches('.mono-av img')) target.hidden = true;
+}, true);
 function monoAv(a) {
   var s = String(a && a.empresa || a || '?').trim(), h = 0, i, logo = logoFor(a);
   for (i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
   var letter = esc((s.charAt(0) || '?').toUpperCase());
   return '<span class="mono-av" style="--h:' + (h % 360) + '" aria-label="' + esc(s) + '">' +
-    (logo ? '<img src="' + esc(logo) + '" alt="" onerror="this.hidden=true">' : '') +
+    (logo ? '<img src="' + esc(logo) + '" alt="">' : '') +
     '<span class="mono-letter">' + letter + '</span></span>';
 }
 function logoFor(a) {

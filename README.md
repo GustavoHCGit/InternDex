@@ -15,6 +15,7 @@ Durante a busca pelo primeiro estágio, as informações ficavam espalhadas entr
 - **Integração com a Manus:** prompts prontos para a Manus ler a vaga, ou os e-mails, e importar tudo para o painel.
 - **Backup:** exporta e importa os dados em JSON.
 - **Conta com login:** os dados ficam salvos na nuvem e acessíveis de qualquer navegador. Sem login configurado, o site funciona em modo local, salvando só no navegador.
+- **Feedback privado:** visitantes podem enviar nota e comentário; somente o administrador do projeto Supabase pode consultar os registros.
 
 ## Como funciona a integração com a Manus
 1. Na Manus, o navegador do usuário é liberado para ela usar, então ela abre o painel já logada.
@@ -22,8 +23,8 @@ Durante a busca pelo primeiro estágio, as informações ficavam espalhadas entr
 3. A cada vaga, basta mandar o link. A Manus lê a página, extrai empresa, etapas, prazos e bolsa, abre o painel e importa a candidatura.
 
 ## Tecnologias
-- HTML, CSS e JavaScript puro, em um único arquivo (`index.html`), sem build e sem frameworks
-- [Supabase](https://supabase.com) para login (e-mail e senha) e banco de dados PostgreSQL, com Row Level Security: cada conta só enxerga as próprias linhas
+- HTML, CSS e JavaScript puro, sem build e sem frameworks
+- [Supabase](https://supabase.com) para login e PostgreSQL; RLS isola as linhas de `items` por usuário
 - GitHub Pages para a hospedagem
 - Fontes Instrument Serif e Geist, via Google Fonts
 - Design dark minimalista, responsivo para computador e celular
@@ -49,18 +50,40 @@ create policy "own rows" on public.items for all
   using (auth.uid() = user_id) with check (auth.uid() = user_id);
 ```
 
-3. Em **Project Settings → API**, copie a **Project URL** e a chave **anon public**.
-4. No `index.html`, procure `RADAR_CONFIG` e preencha `supabaseUrl` e `supabaseKey`. A chave anon pode ficar no código, porque a proteção dos dados vem da regra acima. Nunca use a chave `service_role`.
+3. Em **Project Settings → API**, copie a **Project URL** e a chave publicável (`anon`).
+4. No `index.html`, procure `RADAR_CONFIG` e preencha `supabaseUrl` e `supabaseKey`. A chave publicável pode ficar no código, porque a proteção dos dados vem das políticas RLS. Nunca use a chave `service_role`.
 
 ### 2. Proteger o acesso
 - Em **Authentication → Sign In / Providers → Email**, é possível desligar "Confirm email" para entrar na hora.
 - Depois de criar a sua conta, desative **Allow new users to sign up**, para que ninguém mais crie conta no seu site.
 
-### 3. Publicar
-Suba o `index.html` na raiz do repositório e ative o **GitHub Pages** (Settings → Pages → branch `main`, pasta `/root`).
+### 3. Feedback privado
+Os visitantes ainda podem enviar uma nota e um comentário pelo link **Feedback**, mas a página não lista nem agrega avaliações. A política RLS de `site_feedback` permite `INSERT` validado, sem leitura pública; a leitura foi revogada para `anon` e `authenticated`, e a RPC pública de resumo foi removida. Para ver os envios, entre no painel do projeto Supabase e abra **Table Editor → site_feedback**. Só quem tiver permissão administrativa no projeto Supabase poderá consultar os registros. O formulário não coleta nome/e-mail e não envia notificações por e-mail. O controle de abuso é limitado: a validação de nota/tamanho é aplicada no banco, mas não há CAPTCHA nem rate limit robusto no servidor.
+
+## Auditoria e testes de segurança
+A bateria `tests/security_checks.py` contém verificações locais e testes HTTP não destrutivos. Execute a partir da raiz do repositório:
+
+```sh
+python3 tests/security_checks.py
+python3 tests/security_checks.py --live
+```
+
+`--live` consulta o site e o Supabase usando apenas a chave publicável; verifica bloqueio de leitura anônima, rejeição de uma nota inválida, isolamento anônimo da tabela de candidaturas, cabeçalhos/políticas presentes e caminhos sensíveis comuns. Não envia feedback válido, não altera registros e não realiza força bruta nem testes de carga. O código-fonte público do site não contém a chave `service_role`.
+
+O escopo, achados e riscos residuais estão registrados em [SECURITY_AUDIT.md](SECURITY_AUDIT.md).
+
+GitHub Pages fornece HSTS, mas não permite configurar vários cabeçalhos HTTP como CSP e X-Frame-Options por arquivo. A CSP compatível e a proteção contra iframe foram adicionadas no HTML; a proteção por cabeçalho `frame-ancestors`/`X-Frame-Options` continua dependendo de uma hospedagem que permita configurar esses cabeçalhos.
+
+### 4. Publicar
+Suba os arquivos do repositório para a branch `main` e ative o **GitHub Pages** (Settings → Pages → branch `main`, pasta `/root`).
 
 ## Estrutura
 ```
-index.html   # o site inteiro (HTML, CSS e JavaScript)
-README.md    # este arquivo
+index.html                                      # painel, login e dados pessoais
+feedback.html                                   # envio privado de feedback
+supabase/migrations/20261201_make_site_feedback_private.sql
+                                                # migração que revoga leituras públicas
+tests/security_checks.py                        # bateria automatizada local e HTTP
+SECURITY_AUDIT.md                               # achados, correções e riscos residuais
+README.md                                       # esta documentação
 ```

@@ -1,0 +1,180 @@
+#!/usr/bin/env python3
+"""Checks locais e, com --live, verificações HTTP não destrutivas do Radar de Estágios."""
+from __future__ import annotations
+
+import argparse
+import base64
+import hashlib
+import json
+import re
+import unittest
+from pathlib import Path
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE_URL = "https://gustavohcgit.github.io/InternDex"
+LIVE = False
+
+
+def inline_scripts(source: str) -> list[str]:
+    found = []
+    for attrs, body in re.findall(r"<script\b([^>]*)>(.*?)</script\s*>", source, re.I | re.S):
+        if not re.search(r"\bsrc\s*=", attrs, re.I) and body.strip():
+            found.append(body)
+    return found
+
+
+def csp_content(source: str) -> str:
+    match = re.search(
+        r'<meta\s+http-equiv="Content-Security-Policy"\s+content="([^"]+)',
+        source,
+        re.I,
+    )
+    if not match:
+        raise AssertionError("Meta CSP ausente")
+    return match.group(1)
+
+
+def request(url: str, method: str = "GET", headers: dict[str, str] | None = None, body: bytes | None = None):
+    req = Request(url, data=body, method=method, headers=headers or {})
+    try:
+        with urlopen(req, timeout=20) as response:
+            return response.status, response.read(), dict(response.headers.items())
+    except HTTPError as error:
+        return error.code, error.read(), dict(error.headers.items())
+
+
+class LocalSecurityTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.index = (ROOT / "index.html").read_text(encoding="utf-8")
+        cls.feedback = (ROOT / "feedback.html").read_text(encoding="utf-8")
+
+    def test_both_pages_have_restrictive_csp_and_no_referrer(self):
+        for page in (self.index, self.feedback):
+            policy = csp_content(page)
+            self.assertIn("default-src 'self'", policy)
+            self.assertIn("object-src 'none'", policy)
+            self.assertIn("base-uri 'self'", policy)
+            self.assertNotIn("'unsafe-inline'", re.search(r"script-src[^;]*", policy).group(0))
+            self.assertRegex(page, r'<meta\s+name=["\']referrer["\']\s+content=["\']no-referrer')
+            script_directive = re.search(r"script-src\s+([^;]+)", policy).group(1)
+            for script in inline_scripts(page):
+                digest = base64.b64encode(hashlib.sha256(script.encode("utf-8")).digest()).decode("ascii")
+                self.assertIn("'sha256-" + digest + "'", script_directive, "Hash CSP desatualizado para script inline")
+
+    def test_feedback_is_explicitly_private_and_contains_no_public_reviews(self):
+        self.assertIn("somente ao administrador", self.feedback)
+        self.assertIn("não aparece para outros visitantes", self.feedback)
+        self.assertNotIn('id="comments"', self.feedback)
+        self.assertNotIn('id="average"', self.feedback)
+        self.assertNotIn("get_site_feedback_summary", self.feedback)
+        self.assertNotRegex(self.feedback, r"client\.from\(['\"]site_feedback['\"]\)\.select")
+        self.assertIn("client.from('site_feedback').insert", self.feedback)
+
+    def test_feedback_input_is_bounded_and_not_rendered_as_html(self):
+        self.assertIn('maxlength="600"', self.feedback)
+        self.assertIn('minlength="5"', self.feedback)
+        self.assertIn("comment.length < 5 || comment.length > 600", self.feedback)
+        self.assertIn("rating < 1 || rating > 5", self.feedback)
+        self.assertNotRegex(self.feedback, r"\b(innerHTML|outerHTML|insertAdjacentHTML)\b")
+
+    def test_pages_have_best_effort_frame_busting(self):
+        for page in (self.index, self.feedback):
+            self.assertRegex(page, r"window\.self\s*!==\s*window\.top")
+
+    def test_pages_do_not_use_inline_event_handlers(self):
+        for page in (self.index, self.feedback):
+            self.assertNotRegex(page, r"<[^>]+\son[a-z]+\s*=")
+
+    def test_dashboard_escapes_user_fields_and_restricts_link_schemes(self):
+        self.assertIn("replace(/[&<>\"']/g", self.index)
+        self.assertIn("esc(a.empresa)", self.index)
+        self.assertIn("esc(a.vaga || 'Sem nome de vaga')", self.index)
+        self.assertIn("return /^https?:$/.test(x.protocol)", self.index)
+        self.assertIn('target="_blank" rel="noopener"', self.index)
+
+
+class LiveSecurityTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        if not LIVE:
+            raise unittest.SkipTest("Use --live para executar verificações HTTP no site e no Supabase")
+        status, body, _ = request(BASE_URL + "/")
+        if status != 200:
+            raise RuntimeError(f"Site indisponível: HTTP {status}")
+        cls.index = body.decode("utf-8", errors="replace")
+        key_match = re.search(r"supabaseKey\s*:\s*['\"]([^'\"]+)", cls.index)
+        url_match = re.search(r"supabaseUrl\s*:\s*['\"]([^'\"]+)", cls.index)
+        if not key_match or not url_match:
+            raise RuntimeError("Configuração pública do Supabase não encontrada no HTML publicado")
+        cls.api = url_match.group(1).rstrip("/")
+        cls.key = key_match.group(1)
+        cls.headers = {"apikey": cls.key, "Authorization": "Bearer " + cls.key}
+
+    def test_public_pages_and_security_meta_are_published(self):
+        status, _, headers = request(BASE_URL + "/")
+        self.assertEqual(status, 200, "/")
+        self.assertIn("max-age=", headers.get("Strict-Transport-Security", ""))
+        self.assertIn("object-src 'none'", csp_content(self.index))
+        status, body, _ = request(BASE_URL + "/feedback.html")
+        self.assertEqual(status, 200)
+        page = body.decode("utf-8", errors="replace")
+        self.assertIn("somente ao administrador", page)
+        self.assertNotIn('id="comments"', page)
+
+    def test_anonymous_feedback_read_returns_no_rows(self):
+        url = self.api + "/rest/v1/site_feedback?select=id%2Crating%2Ccomment&limit=1"
+        status, body, _ = request(url, headers=self.headers)
+        self.assertIn(status, (401, 403), f"Leitura pública não foi revogada: HTTP {status}, corpo={body[:200]!r}")
+
+    def test_removed_summary_rpc_is_not_public(self):
+        status, _, _ = request(
+            self.api + "/rest/v1/rpc/get_site_feedback_summary",
+            method="POST",
+            headers={**self.headers, "Content-Type": "application/json"},
+            body=b"{}",
+        )
+        self.assertIn(status, (401, 403, 404), f"RPC antiga continua acessível: HTTP {status}")
+
+    def test_database_rejects_invalid_anonymous_rating_without_creating_a_row(self):
+        cases = [
+            ({"rating": 6, "comment": "Teste de validação inválida"}, "nota fora de 1–5"),
+            ({"rating": 4, "comment": "curto"}, "comentário curto"),
+            ({"rating": 4, "comment": "x" * 601}, "comentário longo"),
+        ]
+        for payload, label in cases:
+            status, _, _ = request(
+                self.api + "/rest/v1/site_feedback",
+                method="POST",
+                headers={**self.headers, "Content-Type": "application/json", "Prefer": "return=minimal"},
+                body=json.dumps(payload).encode(),
+            )
+            self.assertIn(status, (400, 401, 403, 422), f"{label} não foi rejeitado: HTTP {status}")
+
+    def test_anonymous_cannot_read_application_items(self):
+        url = self.api + "/rest/v1/items?select=user_id&limit=1"
+        status, body, _ = request(url, headers=self.headers)
+        if status == 200:
+            self.assertEqual(json.loads(body or b"[]"), [], "Dados de candidaturas ficaram visíveis anonimamente")
+        else:
+            self.assertIn(status, (401, 403), f"Resposta inesperada ao tentar ler candidaturas: {status}")
+
+    def test_repository_and_config_paths_are_not_published(self):
+        for path in ("/.env", "/.git/config", "/supabase/config.toml", "/.github/workflows/deploy.yml"):
+            status, _, _ = request(BASE_URL + path)
+            self.assertEqual(status, 404, path)
+
+
+def main():
+    global LIVE
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--live", action="store_true", help="inclui sondagens HTTP sem força bruta ou carga")
+    args = parser.parse_args()
+    LIVE = args.live
+    unittest.main(argv=[__file__], verbosity=2)
+
+
+if __name__ == "__main__":
+    main()

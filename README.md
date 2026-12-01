@@ -12,7 +12,7 @@ Durante a busca pelo primeiro estágio, as informações ficavam espalhadas entr
 - **Vagas abertas:** área separada para guardar vagas encontradas, antes de virarem candidaturas.
 - **Busca e filtros:** busca por empresa ou vaga, filtro por status e ordenação por prazo.
 - **Atalhos do Gmail:** abrem as buscas por e-mails de processos seletivos, testes e confirmações de inscrição.
-- **Integração com a Manus:** prompts prontos para a Manus buscar oportunidades abertas e recentes sem enviar a lista de vagas já salva, ler vagas ou e-mails e importar dados para o painel.
+- **Integração com a Manus:** prompts prontos para a Manus buscar oportunidades abertas e recentes compatíveis com o perfil, ler vagas ou e-mails e importar dados para o painel.
 - **Backup:** exporta e importa os dados em JSON.
 - **Conta com login:** os dados ficam salvos na nuvem e acessíveis de qualquer navegador. Sem login configurado, o site funciona em modo local, salvando só no navegador.
 - **Feedback privado:** visitantes podem enviar nota e comentário; somente o administrador do projeto Supabase pode consultar os registros.

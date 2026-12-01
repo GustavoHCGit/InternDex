@@ -100,7 +100,9 @@ class LocalSecurityTests(unittest.TestCase):
         self.assertNotIn("Já no meu painel (NÃO traga estas de novo)", self.index)
         prompt = self.index.split("function promptVagasBase() {", 1)[1].split("\n}", 1)[0]
         self.assertNotIn("trechoJaTenho", prompt)
-        self.assertNotIn("NÃO repita o que já está no meu painel", prompt)
+        self.assertNotIn("painel", prompt.lower())
+        self.assertNotIn("candidaturas", prompt.lower())
+        self.assertNotIn("salva", prompt.lower())
         self.assertIn("oportunidades abertas agora", prompt)
         self.assertIn("publicados ou atualizados recentemente", prompt)
         self.assertIn("amplie a busca para outras empresas", prompt)
@@ -139,7 +141,9 @@ class LiveSecurityTests(unittest.TestCase):
         self.assertNotIn("function trechoJaTenho", self.index)
         prompt = self.index.split("function promptVagasBase() {", 1)[1].split("\n}", 1)[0]
         self.assertNotIn("trechoJaTenho", prompt)
-        self.assertNotIn("NÃO repita o que já está no meu painel", prompt)
+        self.assertNotIn("painel", prompt.lower())
+        self.assertNotIn("candidaturas", prompt.lower())
+        self.assertNotIn("salva", prompt.lower())
         self.assertIn("publicados ou atualizados recentemente", prompt)
         self.assertIn("amplie a busca para outras empresas", prompt)
 

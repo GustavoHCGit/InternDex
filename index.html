@@ -81,9 +81,12 @@ a { color: inherit; }
 /* Layout e componentes */
 /* Cabeçalho */
 .top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px 48px; margin-bottom: 88px; animation: enter 1s cubic-bezier(.2, .7, .2, 1) both; }
+.brand { flex: 1 1 720px; min-width: 0; }
 .brand h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(56px, 10vw, 118px); line-height: .92; letter-spacing: -.025em; margin: 0; text-wrap: balance; }
 .brand p#summary { margin: 24px 0 0; color: var(--muted); font-size: 16px; max-width: 44ch; }
-.top-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.top-actions { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 16px; margin-top: 32px; }
+.primary-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.account-actions { margin-left: auto; }
 @keyframes enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
 /* Botões */
@@ -223,11 +226,13 @@ a { color: inherit; }
 .backup-bar strong { display: block; color: var(--fg); font-size: 14px; font-weight: 600; }
 .backup-bar p { margin: 3px 0 0; color: var(--muted); font-size: 13px; max-width: 68ch; }
 .backup-bar .backup-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
-.backup-bar .backup-main { border-color: var(--fg); color: var(--fg); }
-.top-actions .backup-action { border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.06); color: var(--fg); }
-.top-actions .backup-action:hover { border-color: var(--fg); background: rgba(255,255,255,.12); }
-.top-actions .backup-main { background: linear-gradient(180deg, #ff6262, #ff4545); border-color: #ff4545; color: #000; font-weight: 600; box-shadow: 0 10px 26px -12px rgba(255,69,69,.9); }
-.top-actions .backup-main:hover { background: linear-gradient(180deg, #ff7878, #ff5656); border-color: #ff6a6a; }
+.backup-bar .backup-action { border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.06); color: var(--fg); }
+.backup-bar .backup-action:hover { border-color: var(--fg); background: rgba(255,255,255,.12); }
+.backup-bar .backup-main { background: linear-gradient(180deg, #ff6262, #ff4545); border-color: #ff4545; color: #000; font-weight: 600; box-shadow: 0 10px 26px -12px rgba(255,69,69,.9); }
+.backup-bar .backup-main:hover { background: linear-gradient(180deg, #ff7878, #ff5656); border-color: #ff6a6a; }
+.site-footer { margin-top: 36px; padding: 18px 0 8px; border-top: 1px solid var(--line); text-align: right; color: var(--muted); font-size: 13px; }
+.site-footer p { margin: 0; }
+.site-footer a { color: var(--fg); text-underline-offset: 4px; }
 
 /* Janelas */
 .ov { position: fixed; inset: 0; background: rgba(0, 0, 0, .82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); display: flex; align-items: flex-start; justify-content: center; overflow-y: auto; z-index: 50;
@@ -444,15 +449,13 @@ textarea.field.mono-box { font-family: ui-monospace, 'SF Mono', Menlo, Consolas,
       <p class="who" id="who" hidden></p>
       <p id="summary">Carregando suas candidaturas…</p>
       <div class="top-actions">
-        <button class="btn" id="btn-manus" type="button"><span class="mlogo sm" aria-hidden="true"></span>Atualizar com a Manus</button>
-        <button class="btn primary" id="btn-new" type="button">+ Nova candidatura</button>
-        <a class="btn" href="/InternDex/feedback.html">Avaliar o site</a>
-        <a class="btn" id="gm-top" href="https://mail.google.com/" target="_blank" rel="noopener">Abrir Gmail ↗</a>
-        <button class="btn backup-action backup-main" id="btn-restore" type="button" hidden>Cópias de segurança</button>
-        <button class="btn backup-action" id="btn-export" type="button" hidden>Exportar arquivo</button>
-        <button class="btn backup-action" id="btn-import" type="button" hidden>Importar arquivo</button>
-        <input type="file" id="bk-file" accept=".json,application/json" hidden>
-        <button class="btn ghost" id="btn-out" type="button" hidden>Sair</button>
+        <div class="primary-actions">
+          <button class="btn" id="btn-manus" type="button"><span class="mlogo sm" aria-hidden="true"></span>Atualizar com a Manus</button>
+          <button class="btn primary" id="btn-new" type="button">+ Nova candidatura</button>
+        </div>
+        <div class="account-actions">
+          <button class="btn ghost" id="btn-out" type="button" hidden>Sair</button>
+        </div>
       </div>
     </div>
     <figure class="art" aria-label="Radar com a silhueta de um dragão sobre um céu estrelado em pixel art">
@@ -511,9 +514,16 @@ textarea.field.mono-box { font-family: ui-monospace, 'SF Mono', Menlo, Consolas,
           <strong id="backup-title">Segurança das suas candidaturas</strong>
           <p>Todas as candidaturas ficam juntas na aba “Candidaturas”. As cópias de segurança são apenas versões de proteção, usadas para recuperar algo apagado ou alterado.</p>
         </div>
+        <div class="backup-actions" aria-label="Ferramentas de backup">
+          <button class="btn backup-action backup-main" id="btn-restore" type="button" hidden>Cópias de segurança</button>
+          <button class="btn backup-action" id="btn-export" type="button" hidden>Exportar arquivo</button>
+          <button class="btn backup-action" id="btn-import" type="button" hidden>Importar arquivo</button>
+          <input type="file" id="bk-file" accept=".json,application/json" hidden>
+        </div>
       </section>
     </main>
   </div>
+  <footer class="site-footer"><p>Tem uma sugestão? <a href="/InternDex/feedback.html">Deixe seu feedback →</a></p></footer>
 </div>
 
 <!-- Editor -->
@@ -882,7 +892,6 @@ function renderGmail() {
     ['Testes, cases e entrevistas', gmailSearch('(teste OR case OR entrevista OR dinâmica) newer_than:60d')],
     ['Confirmações de inscrição', gmailSearch('(inscrição OR candidatura) newer_than:30d')]
   ];
-  $('#gm-top').href = GMAIL + 'inbox';
   $('#gmail').innerHTML = links.map(function (l) {
     return '<a href="' + esc(l[1]) + '" target="_blank" rel="noopener"><span>' + esc(l[0]) + '</span><span>↗</span></a>';
   }).join('');

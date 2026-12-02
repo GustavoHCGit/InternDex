@@ -1,5 +1,7 @@
 # Radar de Estágios
 
+[**Acessar o site publicado →**](https://gustavohcgit.github.io/InternDex/)
+
 Painel pessoal para organizar a busca por estágio: candidaturas, prazos, etapas dos processos seletivos e vagas abertas, tudo em um só lugar. O site também conta com a ajuda da [Manus](https://manus.im), que lê o link de uma vaga e cadastra a candidatura no painel automaticamente.
 
 ## Por que criei

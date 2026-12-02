@@ -21,6 +21,7 @@ Durante a busca pelo primeiro estágio, as informações ficavam espalhadas entr
 1. Na Manus, o navegador do usuário é liberado para ela usar, então ela abre o painel já logada.
 2. O usuário copia o prompt do botão **Atualizar com a Manus** e cola na Manus uma vez. O prompt já leva o link do site.
 3. A cada vaga, basta mandar o link. A Manus lê a página, extrai empresa, etapas, prazos e bolsa, abre o painel e importa a candidatura.
+4. Para imagens, o JSON pode trazer `logo` com uma URL direta e oficial e `logoDominio` com o domínio oficial da empresa. Isso funciona mesmo quando a vaga está em Gupy, LinkedIn ou outro agregador. Se esses campos vierem vazios, o painel tenta o domínio do link, nomes de domínio derivados da empresa e, por fim, mostra a inicial da empresa.
 
 ## Tecnologias
 - HTML, CSS e JavaScript puro, sem build e sem frameworks

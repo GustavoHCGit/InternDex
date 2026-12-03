@@ -2,7 +2,7 @@
 
 [**Acessar o site publicado →**](https://gustavohcgit.github.io/InternDex/)
 
-Painel pessoal para organizar a busca por estágio: candidaturas, prazos, etapas dos processos seletivos e vagas abertas, tudo em um só lugar. O site também conta com a ajuda da [Manus](https://manus.im), que lê o link de uma vaga e cadastra a candidatura no painel automaticamente.
+Painel pessoal para organizar a busca por estágio: candidaturas, prazos, etapas dos processos seletivos e vagas abertas, tudo em um só lugar. O site também conta com a ajuda da [Manus](https://manus.im), por meio de prompts que orientam a leitura de uma vaga e a importação da candidatura no painel.
 
 ## Por que criei
 Durante a busca pelo primeiro estágio, as informações ficavam espalhadas entre e-mails, abas abertas e anotações: prazo de inscrição, data do teste online, entrevista, bolsa, benefícios. Criei o Radar para ver tudo isso em uma única tela e não perder nenhum prazo.
@@ -14,15 +14,15 @@ Durante a busca pelo primeiro estágio, as informações ficavam espalhadas entr
 - **Vagas abertas:** área separada para guardar vagas encontradas, antes de virarem candidaturas.
 - **Busca e filtros:** busca por empresa ou vaga, filtro por status e ordenação por prazo.
 - **Atalhos do Gmail:** abrem as buscas por e-mails de processos seletivos, testes e confirmações de inscrição. Cada candidatura usa o Gmail da conta do site por padrão, mas o botão **Escolher Gmail** permite selecionar outro endereço somente para aquela candidatura; o endereço alternativo fica salvo junto do item e pode ser removido deixando o campo vazio.
-- **Integração com a Manus:** prompts prontos para a Manus buscar oportunidades abertas e recentes compatíveis com o perfil, ler vagas ou e-mails e importar dados para o painel.
+- **Integração com a Manus:** prompts prontos para a Manus pesquisar oportunidades abertas e recentes compatíveis com o perfil, ler vagas ou e-mails e gerar dados para importação no painel. A leitura e a importação dependem do navegador e da execução do prompt na Manus; o site não rastreia vagas ou Gmail sozinho.
 - **Backup:** exporta e importa os dados em JSON.
-- **Conta com login:** os dados ficam salvos na nuvem e acessíveis de qualquer navegador. Sem login configurado, o site funciona em modo local, salvando só no navegador.
+- **Conta com login:** com o Supabase configurado e o login ativo, os dados ficam salvos na nuvem e acessíveis de qualquer navegador. Sem essa configuração, o site funciona em modo local, salvando só no navegador.
 - **Feedback privado:** visitantes podem enviar nota e comentário; somente o administrador do projeto Supabase pode consultar os registros.
 
 ## Como funciona a integração com a Manus
 1. Na Manus, o navegador do usuário é liberado para ela usar, então ela abre o painel já logada.
-2. O usuário copia o prompt do botão **Atualizar com a Manus** e cola na Manus uma vez. O prompt já leva o link do site.
-3. A cada vaga, basta mandar o link. A Manus lê a página, extrai empresa, etapas, prazos e bolsa, abre o painel e importa a candidatura.
+2. O usuário copia o prompt do botão **Organizar com a Manus** ou **Buscar vagas com a Manus** e cola na Manus. O prompt já leva o link do site.
+3. A cada vaga, basta mandar o link. A Manus lê a página, extrai empresa, etapas, prazos e bolsa e, com o navegador liberado, pode abrir o painel para importar a candidatura. Se não conseguir abrir o painel, ela pode devolver o JSON para importação manual.
 4. Para imagens, o JSON pode trazer `logo` com uma URL direta e oficial e `logoDominio` com o domínio oficial da empresa. Isso funciona mesmo quando a vaga está em Gupy, LinkedIn ou outro agregador. Se esses campos vierem vazios, o painel tenta o domínio do link, nomes de domínio derivados da empresa e, por fim, mostra a inicial da empresa.
 
 ## Tecnologias

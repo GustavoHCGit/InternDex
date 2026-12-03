@@ -630,6 +630,43 @@ body:has(#ov-login:not([hidden])) .guide-launcher { display: none; }
 @media (max-width: 600px) { .guide-launcher { width: 52px; height: 52px; } .guide-intro { gap: 12px; } .guide-book-mark { width: 58px; height: 58px; } .guide-step { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 14px; } .guide-step img, .guide-inline-art { width: 100%; max-height: none; } .guide-step h3 { font-size: 27px; } .guide-nav { align-items: stretch; flex-wrap: wrap; } .guide-nav .btn { flex: 1 1 120px; } .guide-nav-count { order: -1; flex-basis: 100%; text-align: center; } }
 @media (prefers-reduced-motion: reduce) { .guide-launcher:hover, .guide-launcher:focus-visible { transform: none; } }
 
+/* Navegação móvel: mantém a composição desktop e só ativa até 768px. */
+.mobile-bottom-nav, .mobile-drawer, .mobile-drawer-backdrop, .mobile-fab { display: none; }
+@media (max-width: 768px) {
+  body { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+  .mobile-bottom-nav { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; padding: 7px 8px max(7px, env(safe-area-inset-bottom, 0px)); border-top: 1px solid rgba(255,255,255,.12); background: rgba(10,10,10,.94); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+  .mobile-bottom-nav button { min-width: 0; min-height: 58px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 5px 3px; border: 0; border-radius: 12px; background: transparent; color: var(--muted); font: 500 10px/1.1 var(--sans); cursor: pointer; }
+  .mobile-bottom-nav button[aria-current="page"], .mobile-bottom-nav button:focus-visible { color: var(--red); background: rgba(255,69,69,.1); }
+  .mobile-bottom-nav svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .mobile-drawer-backdrop { position: fixed; z-index: 72; inset: 0; background: rgba(0,0,0,.62); }
+  .mobile-drawer { position: fixed; z-index: 73; top: 0; right: 0; bottom: 0; display: block; width: min(86vw, 360px); padding: max(20px, env(safe-area-inset-top, 0px)) 22px max(24px, env(safe-area-inset-bottom, 0px)); overflow-y: auto; border-left: 1px solid var(--line2); background: linear-gradient(180deg, #171313, #090909); box-shadow: -24px 0 70px rgba(0,0,0,.45); transform: translateX(102%); transition: transform .25s ease; }
+  .mobile-drawer:not([hidden]) { transform: translateX(0); }
+  .mobile-drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 24px; border-bottom: 1px solid var(--line2); }
+  .mobile-drawer-head h2 { margin: 0; font: 400 34px/1 var(--serif); }
+  .mobile-drawer-close { width: 44px; height: 44px; border: 1px solid var(--line2); border-radius: 50%; background: transparent; color: var(--fg); font-size: 28px; line-height: 1; cursor: pointer; }
+  .mobile-drawer-links { display: grid; gap: 4px; padding-top: 16px; }
+  .mobile-drawer-links button, .mobile-drawer-links a { min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 4px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--fg); text-decoration: none; text-align: left; font: 500 14px var(--sans); cursor: pointer; }
+  .mobile-drawer-links button span, .mobile-drawer-links a span { color: var(--muted); font-size: 18px; }
+  .mobile-drawer-links button:focus-visible, .mobile-drawer-links a:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+  .mobile-fab { position: fixed; z-index: 69; right: 18px; bottom: calc(82px + env(safe-area-inset-bottom, 0px)); display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid #ff7777; border-radius: 50%; background: var(--red); color: #000; box-shadow: 0 12px 28px rgba(255,69,69,.35); font: 400 31px/1 var(--sans); cursor: pointer; }
+  .mobile-fab:active { transform: scale(.95); }
+  #deadlines { display: flex; gap: 10px; overflow-x: auto; padding: 2px 2px 8px; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+  #deadlines::-webkit-scrollbar { display: none; }
+  #deadlines li, #deadlines li + li { flex: 0 0 min(78vw, 270px); scroll-snap-align: start; border: 1px solid var(--line2); border-radius: 16px; background: rgba(255,255,255,.035); }
+  #deadlines li button { width: 100%; min-height: 88px; padding: 12px; }
+  .chips { scroll-snap-type: x proximity; }
+  .chip { min-height: 40px; }
+  .card-foot .btn, .card-controls button, .status-select, .favorite-toggle, #et-add, .modal-foot .btn { min-height: 44px; }
+  .card-foot { gap: 8px; }
+  .modal:not(.lp) { position: relative; max-height: min(90dvh, 820px); overflow-y: auto; overscroll-behavior: contain; }
+  .modal:not(.lp)::before { content: ''; display: block; width: 42px; height: 4px; margin: -10px auto 18px; border-radius: 99px; background: var(--line2); }
+  .modal-foot { position: sticky; bottom: -1px; padding-top: 12px; background: linear-gradient(180deg, transparent, var(--surface) 22%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mobile-drawer { transition: none; }
+  .mobile-fab:active { transform: none; }
+}
+
 </style>
 </head>
 <body>
@@ -723,6 +760,35 @@ body:has(#ov-login:not([hidden])) .guide-launcher { display: none; }
   </div>
   <footer class="site-footer"><p>Tem uma sugestão? <a href="/InternDex/feedback.html">Deixe seu feedback →</a></p></footer>
 </div>
+
+<nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Navegação móvel">
+  <button type="button" data-mobile-nav="cand" aria-controls="cand-view" aria-current="page">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5.5h16v13H4zM8 9h8M8 13h5"/></svg><span>Candidaturas</span>
+  </button>
+  <button type="button" data-mobile-nav="vagas" aria-controls="vagas-view">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16v12H4zM8 6V4h8v2M8 11h8M8 15h4"/></svg><span>Vagas abertas</span>
+  </button>
+  <button type="button" data-mobile-nav="prazos" aria-controls="dl-title">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 9h16M8 13h3M8 16h5"/></svg><span>Prazos</span>
+  </button>
+  <button type="button" data-mobile-menu aria-controls="mobile-drawer" aria-expanded="false">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span>
+  </button>
+</nav>
+<div class="mobile-drawer-backdrop" data-mobile-close hidden></div>
+<aside class="mobile-drawer" id="mobile-drawer" aria-label="Menu móvel" aria-hidden="true" hidden>
+  <div class="mobile-drawer-head"><h2>Menu</h2><button class="mobile-drawer-close" type="button" data-mobile-close aria-label="Fechar menu">×</button></div>
+  <div class="mobile-drawer-links">
+    <button type="button" data-mobile-action="guide">Guia <span>↗</span></button>
+    <button type="button" data-mobile-action="gmail">Direto no Gmail <span>↗</span></button>
+    <button type="button" data-mobile-action="calendar">Exportar para o calendário <span>↓</span></button>
+    <button type="button" data-mobile-action="export">Exportar backup JSON <span>↓</span></button>
+    <button type="button" data-mobile-action="import">Importar backup JSON <span>↑</span></button>
+    <a href="/InternDex/feedback.html">Enviar feedback <span>↗</span></a>
+    <button type="button" data-mobile-action="logout" id="mobile-logout">Sair <span>↗</span></button>
+  </div>
+</aside>
+<button class="mobile-fab" id="mobile-fab" type="button" aria-label="Nova candidatura">+</button>
 
 <!-- Editor -->
 <div class="ov" id="ov-edit" hidden>
@@ -2756,6 +2822,7 @@ async function boot() {
 boot().catch(function (e) { store.ready = true; store.mode = 'error'; render(); toast('Erro ao iniciar: ' + (e && e.message ? e.message : e), true); });
 
 </script>
+<script src="mobile-nav.js"></script>
 
 
 </body></html>

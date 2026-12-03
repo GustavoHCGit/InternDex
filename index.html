@@ -626,7 +626,7 @@ body:has(#ov-login:not([hidden])) .guide-launcher { display: none; }
 .guide-step img, .guide-inline-art { display: block; order: -1; width: 100%; max-height: none; object-fit: contain; object-position: top center; border: 1px solid var(--line2); border-radius: 12px; background: #080808; }
 .guide-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; }
 .guide-nav-count { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
-.guide-modal { width: min(960px, 100%); }
+.guide-modal { width: min(1200px, calc(100vw - 32px)); }
 @media (max-width: 600px) { .guide-launcher { width: 52px; height: 52px; } .guide-intro { gap: 12px; } .guide-book-mark { width: 58px; height: 58px; } .guide-step { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 14px; } .guide-step img, .guide-inline-art { width: 100%; max-height: none; } .guide-step h3 { font-size: 27px; } .guide-nav { align-items: stretch; flex-wrap: wrap; } .guide-nav .btn { flex: 1 1 120px; } .guide-nav-count { order: -1; flex-basis: 100%; text-align: center; } }
 @media (prefers-reduced-motion: reduce) { .guide-launcher:hover, .guide-launcher:focus-visible { transform: none; } }
 

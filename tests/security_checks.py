@@ -93,20 +93,29 @@ class LocalSecurityTests(unittest.TestCase):
         self.assertIn("esc(a.empresa)", self.index)
         self.assertIn("esc(a.vaga || 'Sem nome de vaga')", self.index)
         self.assertIn("return /^https?:$/.test(x.protocol)", self.index)
-        self.assertIn('target="_blank" rel="noopener"', self.index)
+        self.assertIn('target="_blank" rel="noopener noreferrer"', self.index)
 
-    def test_search_prompt_omits_saved_items_and_prioritizes_recent_openings(self):
-        self.assertNotIn("function trechoJaTenho", self.index)
-        self.assertNotIn("Já no meu painel (NÃO traga estas de novo)", self.index)
+    def test_search_prompt_requires_history_and_prioritizes_recent_openings(self):
+        self.assertIn("radar-estagios-historico-manus.json", self.index)
+        self.assertIn("function historyPayload", self.index)
+        self.assertIn("id,data", self.index)
         prompt = self.index.split("function promptVagasBase() {", 1)[1].split("\n}", 1)[0]
-        self.assertNotIn("trechoJaTenho", prompt)
-        self.assertNotIn("painel", prompt.lower())
-        self.assertNotIn("candidaturas", prompt.lower())
-        self.assertNotIn("salva", prompt.lower())
-        self.assertIn("oportunidades abertas agora", prompt)
+        self.assertIn("leia integralmente o arquivo radar-estagios-historico-manus.json", prompt)
+        self.assertIn("retorne somente oportunidades novas", prompt.lower())
         self.assertIn("publicados ou atualizados recentemente", prompt)
         self.assertIn("amplie a busca para outras empresas", prompt)
         self.assertIn("trechoBusca(f)", prompt)
+        self.assertNotIn("sem depender dos resultados de buscas anteriores", prompt)
+
+    def test_history_export_has_required_shape_and_mode_guards(self):
+        self.assertIn("tipoArquivo: 'radar-estagios-historico-manus'", self.index)
+        self.assertIn("historyRecord(a, 'candidatura')", self.index)
+        self.assertIn("historyRecord(v, 'vaga_aberta')", self.index)
+        self.assertIn("radar-estagios-historico-manus.json", self.index)
+        self.assertIn("store.mode === 'demo'", self.index)
+        self.assertIn("store.mode === 'offline'", self.index)
+        self.assertIn("Nenhum arquivo foi gerado", self.index)
+
 
     def test_favorites_are_individual_persisted_and_filterable(self):
         self.assertIn('data-favorite="', self.index)
@@ -147,13 +156,10 @@ class LiveSecurityTests(unittest.TestCase):
         self.assertIn("somente ao administrador", page)
         self.assertNotIn('id="comments"', page)
 
-    def test_published_search_prompt_omits_saved_items_and_targets_recent_openings(self):
-        self.assertNotIn("function trechoJaTenho", self.index)
+    def test_published_search_prompt_requires_history_and_targets_recent_openings(self):
         prompt = self.index.split("function promptVagasBase() {", 1)[1].split("\n}", 1)[0]
-        self.assertNotIn("trechoJaTenho", prompt)
-        self.assertNotIn("painel", prompt.lower())
-        self.assertNotIn("candidaturas", prompt.lower())
-        self.assertNotIn("salva", prompt.lower())
+        self.assertIn("radar-estagios-historico-manus.json", prompt)
+        self.assertIn("retorne somente oportunidades novas", prompt.lower())
         self.assertIn("publicados ou atualizados recentemente", prompt)
         self.assertIn("amplie a busca para outras empresas", prompt)
 

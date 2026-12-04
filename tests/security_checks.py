@@ -107,6 +107,17 @@ class LocalSecurityTests(unittest.TestCase):
         self.assertIn("trechoBusca(f)", prompt)
         self.assertNotIn("sem depender dos resultados de buscas anteriores", prompt)
 
+    def test_search_prompt_uses_runtime_date_and_json_only_output(self):
+        prompt_fn = self.index.split("function promptVagasBase() {", 1)[1].split("\nfunction showVPrompt", 1)[0]
+        self.assertIn("America/Sao_Paulo", prompt_fn)
+        self.assertIn("data real do momento", prompt_fn)
+        self.assertIn("campo geradoEm", prompt_fn)
+        self.assertNotIn("var hoje =", prompt_fn)
+        self.assertNotIn("Hoje é ", prompt_fn)
+        self.assertIn("exclusivamente uma lista JSON válida", prompt_fn)
+        self.assertIn("retorne exatamente []", prompt_fn)
+        self.assertNotIn("diga isso em uma frase", prompt_fn)
+
     def test_history_export_has_required_shape_and_mode_guards(self):
         self.assertIn("tipoArquivo: 'radar-estagios-historico-manus'", self.index)
         self.assertIn("historyRecord(a, 'candidatura')", self.index)

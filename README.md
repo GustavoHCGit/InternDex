@@ -75,6 +75,12 @@ python3 tests/security_checks.py --live
 
 O escopo, achados e riscos residuais estão registrados em [SECURITY_AUDIT.md](SECURITY_AUDIT.md).
 
+## Currículo na busca
+O texto, o link e a opção de anexo do currículo ficam no armazenamento local do navegador (`radar-filtros-v1`), não no banco. TXT, MD e PDF são lidos localmente; PDFs usam a cópia local do PDF.js em `assets/vendor/pdfjs/`, sob a licença incluída nesse diretório. O arquivo PDF não é enviado para extração. O texto inserido no prompt é limitado a 12.000 caracteres e só é enviado à Manus quando o usuário copia o prompt. A opção de anexar o PDF na conversa da Manus continua disponível.
+
+## Imagens de vagas
+O JSON pode fornecer `dominio_empresa`, `logo_url` e `banner_url`; também são aceitos aliases antigos de domínio e logo. As URLs de logo/banner só são exibidas quando usam HTTPS. Sem logo verificada, o painel tenta o favicon do domínio via Google S2 e, se falhar, mostra uma inicial circular. O banner usa exclusivamente a URL OG da própria página da vaga, quando informada; sem ela, usa um gradiente local. A CSP permite imagens HTTPS para acomodar hosts oficiais variados. O favicon é servido pelo Google e fontes podem vir de Google Fonts; esses serviços e seus endereços podem mudar.
+
 GitHub Pages fornece HSTS, mas não permite configurar vários cabeçalhos HTTP como CSP e X-Frame-Options por arquivo. A CSP compatível e a proteção contra iframe foram adicionadas no HTML; a proteção por cabeçalho `frame-ancestors`/`X-Frame-Options` continua dependendo de uma hospedagem que permita configurar esses cabeçalhos.
 
 ### 4. Publicar
@@ -83,6 +89,9 @@ Suba os arquivos do repositório para a branch `main` e ative o **GitHub Pages**
 ## Estrutura
 ```
 index.html                                      # painel, login e dados pessoais
+i18n.js                                         # dicionários e alternância PT/EN
+resume.js                                       # leitura local de currículo TXT/MD/PDF
+assets/vendor/pdfjs/                            # PDF.js local e licença
 feedback.html                                   # envio privado de feedback
 supabase/migrations/20261201_make_site_feedback_private.sql
                                                 # migração que revoga leituras públicas

@@ -23,6 +23,8 @@
     .brand img { width:42px; height:42px; border-radius:11px; }
     .back { color:var(--muted); text-decoration:none; font-size:14px; }
     .back:hover { color:var(--fg); }
+    .lang-toggle { border:1px solid var(--line); border-radius:999px; background:transparent; color:var(--fg); padding:8px 12px; min-height:40px; font:600 12px var(--sans); cursor:pointer; }
+    .lang-toggle:hover { border-color:var(--red); }
     .intro { max-width:680px; margin-bottom:36px; }
     .eyebrow { color:var(--red); letter-spacing:.13em; text-transform:uppercase; font-size:12px; margin:0 0 12px; }
     h1,h2 { font-family:var(--serif); font-weight:400; }
@@ -56,7 +58,7 @@
   <div class="wrap">
     <nav class="nav" aria-label="Navegação">
       <a class="brand" href="/InternDex/"><img src="/InternDex/assets/radar-de-estagios-icone.png" alt=""><span>Radar de Estágios</span></a>
-      <a class="back" href="/InternDex/">Voltar ao site ↗</a>
+      <div style="display:flex;align-items:center;gap:10px"><button class="lang-toggle" type="button" data-language-toggle translate="no" aria-label="Mudar idioma">🌐 PT/EN</button><a class="back" href="/InternDex/">Voltar ao site ↗</a></div>
     </nav>
     <header class="intro">
       <p class="eyebrow">Sua opinião ajuda</p>
@@ -91,6 +93,7 @@
       </aside>
     </main>
   </div>
+  <script src="i18n.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" integrity="sha384-GFr3yTh5lJznCbZfpTtXnwboFsxqtTQoeTZCRHhE0579KrRmlCzen5AA8ohaB5ug" crossorigin="anonymous"></script>
   <script>
     'use strict';

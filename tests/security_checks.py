@@ -52,6 +52,7 @@ class LocalSecurityTests(unittest.TestCase):
         cls.index = (ROOT / "index.html").read_text(encoding="utf-8")
         cls.feedback = (ROOT / "feedback.html").read_text(encoding="utf-8")
         cls.i18n = (ROOT / "i18n.js").read_text(encoding="utf-8")
+        cls.source_catalog = json.loads((ROOT / "source-catalog.json").read_text(encoding="utf-8"))
 
     def test_i18n_dictionaries_are_paired_and_cover_static_interface(self):
         first = self.i18n.splitlines()[0]
@@ -148,6 +149,44 @@ class LocalSecurityTests(unittest.TestCase):
         self.assertIn("banner_url", self.i18n)
         self.assertIn("Keep every JSON key", self.i18n)
         self.assertIn("window.showPrompt", self.i18n)
+
+    def test_country_source_catalog_is_separate_suggested_and_bilingual(self):
+        countries = self.source_catalog["countries"]
+        self.assertEqual(set(countries), {"br", "us", "gb", "jp"})
+        for country in countries.values():
+            self.assertTrue(country["suggestion"])
+            self.assertIn("pt", country["label"])
+            self.assertIn("en", country["label"])
+            self.assertTrue(country["rules"]["pt"])
+            self.assertTrue(country["rules"]["en"])
+            self.assertTrue(all(source.get("suggestion") is True for source in country["sources"]))
+            self.assertTrue(all(source.get("url", "").startswith("https://") or source["id"] == "estagios" for source in country["sources"]))
+        us_ids = {source["id"] for source in countries["us"]["sources"]}
+        self.assertEqual(us_ids, {"greenhouse", "lever", "workday", "ashby", "linkedin", "indeed", "glassdoor", "ziprecruiter", "handshake", "wellfound", "dice", "usajobs"})
+
+    def test_country_rules_change_sources_without_repeating_loose_blocks(self):
+        self.assertIn("source-catalog.json", self.index)
+        self.assertIn("sourceCountryRule(f.pais,'pt')", self.index)
+        self.assertIn("sourceCountryRule?window.sourceCountryRule(f.pais,'en')", self.i18n)
+        self.assertIn("genericRules", self.source_catalog)
+        rules = [self.source_catalog["countries"][key]["rules"]["en"] for key in ("br", "us", "gb")]
+        self.assertEqual(len(set(rules)), 3)
+        self.assertIn("internship", rules[1])
+        self.assertIn("entry-level", rules[1])
+        self.assertIn("senior", rules[1])
+        self.assertEqual(self.index.count("Regra específica do país:"), 1)
+        self.assertEqual(self.i18n.count("Country-specific rule:"), 1)
+
+    def test_visa_authorization_fields_and_optional_legacy_json(self):
+        for field in ("vf-visto-patrocinio", "vf-autorizacao"):
+            self.assertIn('id="' + field + '"', self.index)
+        self.assertIn("vistoPatrocinio", self.index)
+        self.assertIn("autorizacaoPerfil", self.index)
+        self.assertIn("autorizacaoTrabalho", self.index)
+        self.assertIn("Older JSON imports may omit this optional key", self.i18n)
+        self.assertIn("Em importações antigas, aceite a ausência desta chave", self.index)
+        self.assertIn("registre exatamente o que a publicação disser", self.index)
+        self.assertIn("record exactly what the posting says", self.i18n)
 
     def test_both_pages_have_restrictive_csp_and_no_referrer(self):
         for page in (self.index, self.feedback):

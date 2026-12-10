@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "countries": {
+    "br": {
+      "label": {
+        "pt": "Brasil",
+        "en": "Brazil"
+      },
+      "suggestion": true,
+      "sources": [
+        {
+          "id": "gupy",
+          "pt": "Gupy",
+          "en": "Gupy",
+          "url": "https://portal.gupy.io/",
+          "suggestion": true
+        },
+        {
+          "id": "vagas",
+          "pt": "Vagas.com",
+          "en": "Vagas.com",
+          "url": "https://www.vagas.com.br/",
+          "suggestion": true
+        },
+        {
+          "id": "catho",
+          "pt": "Catho",
+          "en": "Catho",
+          "url": "https://www.catho.com.br/",
+          "suggestion": true
+        },
+        {
+          "id": "infojobs",
+          "pt": "InfoJobs",
+          "en": "InfoJobs",
+          "url": "https://www.infojobs.com.br/",
+          "suggestion": true
+        },
+        {
+          "id": "ciee",
+          "pt": "CIEE",
+          "en": "CIEE",
+          "url": "https://portal.ciee.org.br/",
+          "suggestion": true
+        },
+        {
+          "id": "iel",
+          "pt": "IEL",
+          "en": "IEL",
+          "url": "https://www.portaldaindustria.com.br/iel/",
+          "suggestion": true
+        },
+        {
+          "id": "estagios",
+          "pt": "Programas de estágio",
+          "en": "Internship programs",
+          "url": "",
+          "suggestion": true
+        }
+      ],
+      "rules": {
+        "pt": "Brasil: use termos locais e equivalentes do anúncio, como estágio, trainee, júnior, pleno e sênior. Para estágio, registre a temporada ou período (por exemplo, segundo semestre de 2027) e o prazo. Aceite remuneração por hora, mês ou ano exatamente como publicada; nunca converta nem estime. Priorize páginas oficiais com publicação ou atualização recente e avise sinais de vaga antiga ou repostada.",
+        "en": "Brazil: use local terms and the posting's equivalents, such as estágio, trainee, júnior, pleno, and sênior. For internships, record the season or period (for example, second semester of 2027) and deadline. Accept hourly, monthly, or annual compensation exactly as posted; never convert or estimate. Prioritize official pages with a recent publication or update and flag signs of an old or reposted job."
+      }
+    },
+    "us": {
+      "label": {
+        "pt": "Estados Unidos",
+        "en": "United States"
+      },
+      "suggestion": true,
+      "sources": [
+        {
+          "id": "greenhouse",
+          "pt": "Greenhouse (páginas de carreiras)",
+          "en": "Greenhouse (career pages)",
+          "url": "https://www.greenhouse.com/",
+          "suggestion": true
+        },
+        {
+          "id": "lever",
+          "pt": "Lever (páginas de carreiras)",
+          "en": "Lever (career pages)",
+          "url": "https://www.lever.co/",
+          "suggestion": true
+        },
+        {
+          "id": "workday",
+          "pt": "Workday (páginas de carreiras)",
+          "en": "Workday (career pages)",
+          "url": "https://www.workday.com/",
+          "suggestion": true
+        },
+        {
+          "id": "ashby",
+          "pt": "Ashby (páginas de carreiras)",
+          "en": "Ashby (career pages)",
+          "url": "https://www.ashbyhq.com/",
+          "suggestion": true
+        },
+        {
+          "id": "linkedin",
+          "pt": "LinkedIn Jobs",
+          "en": "LinkedIn Jobs",
+          "url": "https://www.linkedin.com/jobs/",
+          "suggestion": true
+        },
+        {
+          "id": "indeed",
+          "pt": "Indeed",
+          "en": "Indeed",
+          "url": "https://www.indeed.com/",
+          "suggestion": true
+        },
+        {
+          "id": "glassdoor",
+          "pt": "Glassdoor Jobs",
+          "en": "Glassdoor Jobs",
+          "url": "https://www.glassdoor.com/Job/",
+          "suggestion": true
+        },
+        {
+          "id": "ziprecruiter",
+          "pt": "ZipRecruiter",
+          "en": "ZipRecruiter",
+          "url": "https://www.ziprecruiter.com/",
+          "suggestion": true
+        },
+        {
+          "id": "handshake",
+          "pt": "Handshake",
+          "en": "Handshake",
+          "url": "https://joinhandshake.com/",
+          "suggestion": true
+        },
+        {
+          "id": "wellfound",
+          "pt": "Wellfound",
+          "en": "Wellfound",
+          "url": "https://wellfound.com/jobs",
+          "suggestion": true
+        },
+        {
+          "id": "dice",
+          "pt": "Dice",
+          "en": "Dice",
+          "url": "https://www.dice.com/",
+          "suggestion": true
+        },
+        {
+          "id": "usajobs",
+          "pt": "USAJOBS",
+          "en": "USAJOBS",
+          "url": "https://www.usajobs.gov/",
+          "suggestion": true
+        }
+      ],
+      "rules": {
+        "pt": "Estados Unidos: trate como equivalentes os termos internship, co-op, new grad, entry-level, mid-level e senior, além de estágio e níveis locais quando aparecerem. Para internship ou co-op, peça a temporada (por exemplo, Summer 2027), duração e prazo. Aceite remuneração por hora, mês ou ano exatamente como publicada; nunca converta nem estime. Priorize páginas oficiais com publicação ou atualização recente e avise sinais de vaga antiga ou repostada.",
+        "en": "United States: treat internship, co-op, new grad, entry-level, mid-level, and senior as equivalent type or level terms when the posting supports it. For an internship or co-op, request the season (for example, Summer 2027), duration, and deadline. Accept hourly, monthly, or annual compensation exactly as posted; never convert or estimate. Prioritize official pages with a recent publication or update and flag signs of an old or reposted job."
+      }
+    },
+    "gb": {
+      "label": {
+        "pt": "Reino Unido",
+        "en": "United Kingdom"
+      },
+      "suggestion": true,
+      "sources": [
+        {
+          "id": "reed",
+          "pt": "Reed",
+          "en": "Reed",
+          "url": "https://www.reed.co.uk/",
+          "suggestion": true
+        },
+        {
+          "id": "totaljobs",
+          "pt": "Totaljobs",
+          "en": "Totaljobs",
+          "url": "https://www.totaljobs.com/",
+          "suggestion": true
+        },
+        {
+          "id": "prospects",
+          "pt": "Prospects",
+          "en": "Prospects",
+          "url": "https://www.prospects.ac.uk/",
+          "suggestion": true
+        },
+        {
+          "id": "gradcracker",
+          "pt": "Gradcracker",
+          "en": "Gradcracker",
+          "url": "https://www.gradcracker.com/",
+          "suggestion": true
+        }
+      ],
+      "rules": {
+        "pt": "Reino Unido: use os termos do anúncio, incluindo internship, placement, graduate, entry-level, mid-level e senior. Para estágio ou placement, registre a temporada ou ano (por exemplo, Summer 2027) e o prazo. Aceite remuneração por hora, mês ou ano exatamente como publicada; nunca converta nem estime. Priorize páginas oficiais com publicação ou atualização recente e avise sinais de vaga antiga ou repostada.",
+        "en": "United Kingdom: use the posting's terms, including internship, placement, graduate, entry-level, mid-level, and senior. For an internship or placement, record the season or year (for example, Summer 2027) and deadline. Accept hourly, monthly, or annual compensation exactly as posted; never convert or estimate. Prioritize official pages with a recent publication or update and flag signs of an old or reposted job."
+      }
+    },
+    "jp": {
+      "label": {
+        "pt": "Japão",
+        "en": "Japan"
+      },
+      "suggestion": true,
+      "sources": [
+        {
+          "id": "mynavi",
+          "pt": "Mynavi",
+          "en": "Mynavi",
+          "url": "https://job.mynavi.jp/",
+          "suggestion": true
+        },
+        {
+          "id": "rikunabi",
+          "pt": "Rikunabi",
+          "en": "Rikunabi",
+          "url": "https://job.rikunabi.com/",
+          "suggestion": true
+        }
+      ],
+      "rules": {
+        "pt": "Japão: pesquise em japonês e inglês e preserve o termo usado no anúncio para estágio,新卒 (new graduate), 第二新卒 ou nível experiente. Para estágio, registre a temporada ou período (por exemplo, Summer 2027) e o prazo. Aceite remuneração por hora, mês ou ano exatamente como publicada; nunca converta nem estime. Priorize páginas oficiais com publicação ou atualização recente e avise sinais de vaga antiga ou repostada.",
+        "en": "Japan: search in Japanese and English and preserve the posting's term for internship, 新卒 (new graduate), 第二新卒, or experienced level. For internships, record the season or period (for example, Summer 2027) and deadline. Accept hourly, monthly, or annual compensation exactly as posted; never convert or estimate. Prioritize official pages with a recent publication or update and flag signs of an old or reposted job."
+      }
+    }
+  },
+  "genericRules": {
+    "pt": "País sem regra própria: use os termos locais e os equivalentes que a publicação explicar. Para estágio, registre a temporada ou período (por exemplo, Summer 2027) e o prazo. Aceite remuneração por hora, mês ou ano exatamente como publicada; nunca converta nem estime. Priorize páginas oficiais com publicação ou atualização recente e avise sinais de vaga antiga ou repostada.",
+    "en": "Country without a dedicated rule: use local terms and equivalents explained by the posting. For internships, record the season or period (for example, Summer 2027) and deadline. Accept hourly, monthly, or annual compensation exactly as posted; never convert or estimate. Prioritize official pages with a recent publication or update and flag signs of an old or reposted job."
+  }
+}

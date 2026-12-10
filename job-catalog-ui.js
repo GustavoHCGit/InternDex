@@ -61,6 +61,14 @@
     });
     $('#catalog-count').textContent = countMessage(staged.length + free.length);
   }
+  function syncPills(selectId) {
+    var select = document.getElementById(selectId); if (!select) return;
+    var values = Array.from(select.selectedOptions).map(function (o) { return o.value; });
+    document.querySelectorAll('[data-select="' + selectId + '"]').forEach(function (b) {
+      var value = b.dataset.value;
+      b.setAttribute('aria-pressed', String(value === 'any' ? !values.length : values.indexOf(value) >= 0));
+    });
+  }
   function toggleLevels() {
     var types = window.readMulti('vf-vaga-tipo'), intern = types.some(function (x) { return x === 'estagio' || x === 'trainee'; }), onlyIntern = intern && types.every(function (x) { return x === 'estagio' || x === 'trainee'; });
     $('#vf-nivel-wrap').hidden = onlyIntern;
@@ -70,7 +78,7 @@
     if (title && title.nodeType === 3) title.nodeValue = (onlyIntern ? 'Bolsa mínima esperada' : 'Remuneração mínima');
     var internshipSources = document.querySelector('#vf-tipo [data-t="programas"]');
     if (internshipSources) { internshipSources.hidden = types.indexOf('estagio') < 0; if (internshipSources.hidden && $('#vf-tipo').getAttribute('data-tipo') === 'programas') window.setTipo('linkedin'); }
-    document.querySelectorAll('#vf-nivel-pills [data-value]').forEach(function (b) { var values = window.readMulti('vf-nivel'), v = b.dataset.value; b.setAttribute('aria-pressed', String(v === 'any' ? !values.length : values.indexOf(v) >= 0)); });
+    syncPills('vf-vaga-tipo'); syncPills('vf-nivel');
   }
   fetch('job-catalog.json').then(function (r) { if (!r.ok) throw new Error('catalog'); return r.json(); }).then(function (data) { jobs = data.jobs || []; categories = data.categories || {}; }).catch(function () { jobs = []; });
   try {
@@ -97,6 +105,7 @@
     var select = document.getElementById(b.dataset.select), v = b.dataset.value, values = window.readMulti(select.id);
     if (select.id === 'vf-nivel' && v === 'any') values = []; else { var ix = values.indexOf(v); if (ix >= 0) values.splice(ix, 1); else values.push(v); }
     Array.from(select.options).forEach(function (o) { o.selected = values.indexOf(o.value) >= 0; });
+    syncPills(select.id);
     select.dispatchEvent(new Event('change', { bubbles: true }));
   });
   ['vf-pais','vf-modalidade','vf-vaga-tipo','vf-nivel','vf-moeda','vf-periodo'].forEach(function (id) {

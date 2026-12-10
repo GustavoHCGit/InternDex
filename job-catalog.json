@@ -1,0 +1,1568 @@
+{
+  "categories": {
+    "dados": {
+      "pt": "Dados",
+      "en": "Data"
+    },
+    "technology": {
+      "pt": "Tecnologia",
+      "en": "Technology"
+    },
+    "product": {
+      "pt": "Produto",
+      "en": "Product"
+    },
+    "logistics": {
+      "pt": "Logística e cadeia de suprimentos",
+      "en": "Logistics & Supply Chain"
+    },
+    "finance": {
+      "pt": "Finanças",
+      "en": "Finance"
+    },
+    "marketing": {
+      "pt": "Marketing",
+      "en": "Marketing"
+    },
+    "sales": {
+      "pt": "Vendas",
+      "en": "Sales"
+    },
+    "hr": {
+      "pt": "Recursos humanos",
+      "en": "Human Resources"
+    },
+    "legal": {
+      "pt": "Jurídico",
+      "en": "Legal"
+    },
+    "engineering": {
+      "pt": "Engenharia",
+      "en": "Engineering"
+    },
+    "health": {
+      "pt": "Saúde",
+      "en": "Healthcare"
+    },
+    "education": {
+      "pt": "Educação",
+      "en": "Education"
+    },
+    "design": {
+      "pt": "Design",
+      "en": "Design"
+    },
+    "operations": {
+      "pt": "Operações",
+      "en": "Operations"
+    },
+    "support": {
+      "pt": "Atendimento",
+      "en": "Customer Support"
+    }
+  },
+  "jobs": [
+    {
+      "id": "dados-1",
+      "category": "dados",
+      "pt": "Analista de dados",
+      "en": "Data Analyst",
+      "synonyms": [
+        "analista de dados",
+        "data analyst",
+        "dados"
+      ]
+    },
+    {
+      "id": "dados-2",
+      "category": "dados",
+      "pt": "Cientista de dados",
+      "en": "Data Scientist",
+      "synonyms": [
+        "cientista de dados",
+        "data scientist"
+      ]
+    },
+    {
+      "id": "dados-3",
+      "category": "dados",
+      "pt": "Engenheiro de dados",
+      "en": "Data Engineer",
+      "synonyms": [
+        "engenheiro de dados",
+        "data engineer"
+      ]
+    },
+    {
+      "id": "dados-4",
+      "category": "dados",
+      "pt": "Analista de BI",
+      "en": "BI Analyst",
+      "synonyms": [
+        "analista de bi",
+        "bi analyst"
+      ]
+    },
+    {
+      "id": "dados-5",
+      "category": "dados",
+      "pt": "Engenheiro de analytics",
+      "en": "Analytics Engineer",
+      "synonyms": [
+        "engenheiro de analytics",
+        "analytics engineer"
+      ]
+    },
+    {
+      "id": "dados-6",
+      "category": "dados",
+      "pt": "Analista de inteligência de negócios",
+      "en": "Business Intelligence Analyst",
+      "synonyms": [
+        "analista de inteligência de negócios",
+        "business intelligence analyst"
+      ]
+    },
+    {
+      "id": "dados-7",
+      "category": "dados",
+      "pt": "Analista de operações de dados",
+      "en": "Data Operations Analyst",
+      "synonyms": [
+        "analista de operações de dados",
+        "data operations analyst"
+      ]
+    },
+    {
+      "id": "dados-8",
+      "category": "dados",
+      "pt": "Arquiteto de dados",
+      "en": "Data Architect",
+      "synonyms": [
+        "arquiteto de dados",
+        "data architect"
+      ]
+    },
+    {
+      "id": "dados-9",
+      "category": "dados",
+      "pt": "Especialista em machine learning",
+      "en": "Machine Learning Specialist",
+      "synonyms": [
+        "especialista em machine learning",
+        "machine learning specialist"
+      ]
+    },
+    {
+      "id": "dados-10",
+      "category": "dados",
+      "pt": "Analista de pesquisa",
+      "en": "Research Analyst",
+      "synonyms": [
+        "analista de pesquisa",
+        "research analyst"
+      ]
+    },
+    {
+      "id": "technology-1",
+      "category": "technology",
+      "pt": "Engenheiro de software",
+      "en": "Software Engineer",
+      "synonyms": [
+        "engenheiro de software",
+        "software engineer"
+      ]
+    },
+    {
+      "id": "technology-2",
+      "category": "technology",
+      "pt": "Desenvolvedor front-end",
+      "en": "Frontend Developer",
+      "synonyms": [
+        "desenvolvedor front-end",
+        "frontend developer"
+      ]
+    },
+    {
+      "id": "technology-3",
+      "category": "technology",
+      "pt": "Desenvolvedor back-end",
+      "en": "Backend Developer",
+      "synonyms": [
+        "desenvolvedor back-end",
+        "backend developer"
+      ]
+    },
+    {
+      "id": "technology-4",
+      "category": "technology",
+      "pt": "Desenvolvedor full-stack",
+      "en": "Full Stack Developer",
+      "synonyms": [
+        "desenvolvedor full-stack",
+        "full stack developer"
+      ]
+    },
+    {
+      "id": "technology-5",
+      "category": "technology",
+      "pt": "Engenheiro de DevOps",
+      "en": "DevOps Engineer",
+      "synonyms": [
+        "engenheiro de devops",
+        "devops engineer"
+      ]
+    },
+    {
+      "id": "technology-6",
+      "category": "technology",
+      "pt": "Engenheiro de segurança",
+      "en": "Security Engineer",
+      "synonyms": [
+        "engenheiro de segurança",
+        "security engineer"
+      ]
+    },
+    {
+      "id": "technology-7",
+      "category": "technology",
+      "pt": "Administrador de sistemas",
+      "en": "Systems Administrator",
+      "synonyms": [
+        "administrador de sistemas",
+        "systems administrator"
+      ]
+    },
+    {
+      "id": "technology-8",
+      "category": "technology",
+      "pt": "Engenheiro de qualidade de software",
+      "en": "Software QA Engineer",
+      "synonyms": [
+        "engenheiro de qualidade de software",
+        "software qa engineer"
+      ]
+    },
+    {
+      "id": "technology-9",
+      "category": "technology",
+      "pt": "Arquiteto de soluções",
+      "en": "Solutions Architect",
+      "synonyms": [
+        "arquiteto de soluções",
+        "solutions architect"
+      ]
+    },
+    {
+      "id": "technology-10",
+      "category": "technology",
+      "pt": "Analista de suporte técnico",
+      "en": "Technical Support Analyst",
+      "synonyms": [
+        "analista de suporte técnico",
+        "technical support analyst"
+      ]
+    },
+    {
+      "id": "product-1",
+      "category": "product",
+      "pt": "Gerente de produto",
+      "en": "Product Manager",
+      "synonyms": [
+        "gerente de produto",
+        "product manager"
+      ]
+    },
+    {
+      "id": "product-2",
+      "category": "product",
+      "pt": "Analista de produto",
+      "en": "Product Analyst",
+      "synonyms": [
+        "analista de produto",
+        "product analyst"
+      ]
+    },
+    {
+      "id": "product-3",
+      "category": "product",
+      "pt": "Designer de produto",
+      "en": "Product Designer",
+      "synonyms": [
+        "designer de produto",
+        "product designer"
+      ]
+    },
+    {
+      "id": "product-4",
+      "category": "product",
+      "pt": "Gerente de produto associado",
+      "en": "Associate Product Manager",
+      "synonyms": [
+        "gerente de produto associado",
+        "associate product manager"
+      ]
+    },
+    {
+      "id": "product-5",
+      "category": "product",
+      "pt": "Líder de produto",
+      "en": "Product Lead",
+      "synonyms": [
+        "líder de produto",
+        "product lead"
+      ]
+    },
+    {
+      "id": "product-6",
+      "category": "product",
+      "pt": "Pesquisador de produto",
+      "en": "Product Researcher",
+      "synonyms": [
+        "pesquisador de produto",
+        "product researcher"
+      ]
+    },
+    {
+      "id": "product-7",
+      "category": "product",
+      "pt": "Analista de operações de produto",
+      "en": "Product Operations Analyst",
+      "synonyms": [
+        "analista de operações de produto",
+        "product operations analyst"
+      ]
+    },
+    {
+      "id": "product-8",
+      "category": "product",
+      "pt": "Estrategista de produto",
+      "en": "Product Strategist",
+      "synonyms": [
+        "estrategista de produto",
+        "product strategist"
+      ]
+    },
+    {
+      "id": "product-9",
+      "category": "product",
+      "pt": "Gerente de programa técnico",
+      "en": "Technical Program Manager",
+      "synonyms": [
+        "gerente de programa técnico",
+        "technical program manager"
+      ]
+    },
+    {
+      "id": "product-10",
+      "category": "product",
+      "pt": "Especialista de adoção de produto",
+      "en": "Product Adoption Specialist",
+      "synonyms": [
+        "especialista de adoção de produto",
+        "product adoption specialist"
+      ]
+    },
+    {
+      "id": "logistics-1",
+      "category": "logistics",
+      "pt": "Analista de logística",
+      "en": "Logistics Analyst",
+      "synonyms": [
+        "analista de logística",
+        "logistics analyst",
+        "logística"
+      ]
+    },
+    {
+      "id": "logistics-2",
+      "category": "logistics",
+      "pt": "Coordenador de logística",
+      "en": "Logistics Coordinator",
+      "synonyms": [
+        "coordenador de logística",
+        "logistics coordinator"
+      ]
+    },
+    {
+      "id": "logistics-3",
+      "category": "logistics",
+      "pt": "Analista de cadeia de suprimentos",
+      "en": "Supply Chain Analyst",
+      "synonyms": [
+        "analista de cadeia de suprimentos",
+        "supply chain analyst"
+      ]
+    },
+    {
+      "id": "logistics-4",
+      "category": "logistics",
+      "pt": "Gerente de cadeia de suprimentos",
+      "en": "Supply Chain Manager",
+      "synonyms": [
+        "gerente de cadeia de suprimentos",
+        "supply chain manager"
+      ]
+    },
+    {
+      "id": "logistics-5",
+      "category": "logistics",
+      "pt": "Analista de compras",
+      "en": "Procurement Analyst",
+      "synonyms": [
+        "analista de compras",
+        "procurement analyst"
+      ]
+    },
+    {
+      "id": "logistics-6",
+      "category": "logistics",
+      "pt": "Especialista em compras",
+      "en": "Purchasing Specialist",
+      "synonyms": [
+        "especialista em compras",
+        "purchasing specialist"
+      ]
+    },
+    {
+      "id": "logistics-7",
+      "category": "logistics",
+      "pt": "Planejador de demanda",
+      "en": "Demand Planner",
+      "synonyms": [
+        "planejador de demanda",
+        "demand planner"
+      ]
+    },
+    {
+      "id": "logistics-8",
+      "category": "logistics",
+      "pt": "Analista de estoque",
+      "en": "Inventory Analyst",
+      "synonyms": [
+        "analista de estoque",
+        "inventory analyst"
+      ]
+    },
+    {
+      "id": "logistics-9",
+      "category": "logistics",
+      "pt": "Coordenador de transporte",
+      "en": "Transportation Coordinator",
+      "synonyms": [
+        "coordenador de transporte",
+        "transportation coordinator"
+      ]
+    },
+    {
+      "id": "logistics-10",
+      "category": "logistics",
+      "pt": "Especialista em operações de armazém",
+      "en": "Warehouse Operations Specialist",
+      "synonyms": [
+        "especialista em operações de armazém",
+        "warehouse operations specialist"
+      ]
+    },
+    {
+      "id": "finance-1",
+      "category": "finance",
+      "pt": "Analista financeiro",
+      "en": "Financial Analyst",
+      "synonyms": [
+        "analista financeiro",
+        "financial analyst"
+      ]
+    },
+    {
+      "id": "finance-2",
+      "category": "finance",
+      "pt": "Analista contábil",
+      "en": "Accountant",
+      "synonyms": [
+        "analista contábil",
+        "accountant"
+      ]
+    },
+    {
+      "id": "finance-3",
+      "category": "finance",
+      "pt": "Analista de investimentos",
+      "en": "Investment Analyst",
+      "synonyms": [
+        "analista de investimentos",
+        "investment analyst"
+      ]
+    },
+    {
+      "id": "finance-4",
+      "category": "finance",
+      "pt": "Analista de risco",
+      "en": "Risk Analyst",
+      "synonyms": [
+        "analista de risco",
+        "risk analyst"
+      ]
+    },
+    {
+      "id": "finance-5",
+      "category": "finance",
+      "pt": "Analista de crédito",
+      "en": "Credit Analyst",
+      "synonyms": [
+        "analista de crédito",
+        "credit analyst"
+      ]
+    },
+    {
+      "id": "finance-6",
+      "category": "finance",
+      "pt": "Consultor tributário",
+      "en": "Tax Consultant",
+      "synonyms": [
+        "consultor tributário",
+        "tax consultant"
+      ]
+    },
+    {
+      "id": "finance-7",
+      "category": "finance",
+      "pt": "Auditor interno",
+      "en": "Internal Auditor",
+      "synonyms": [
+        "auditor interno",
+        "internal auditor"
+      ]
+    },
+    {
+      "id": "finance-8",
+      "category": "finance",
+      "pt": "Analista de tesouraria",
+      "en": "Treasury Analyst",
+      "synonyms": [
+        "analista de tesouraria",
+        "treasury analyst"
+      ]
+    },
+    {
+      "id": "finance-9",
+      "category": "finance",
+      "pt": "Controller",
+      "en": "Controller",
+      "synonyms": [
+        "controller"
+      ]
+    },
+    {
+      "id": "finance-10",
+      "category": "finance",
+      "pt": "Planejador financeiro",
+      "en": "Financial Planner",
+      "synonyms": [
+        "planejador financeiro",
+        "financial planner"
+      ]
+    },
+    {
+      "id": "marketing-1",
+      "category": "marketing",
+      "pt": "Analista de marketing",
+      "en": "Marketing Analyst",
+      "synonyms": [
+        "analista de marketing",
+        "marketing analyst",
+        "marketing"
+      ]
+    },
+    {
+      "id": "marketing-2",
+      "category": "marketing",
+      "pt": "Gerente de marketing",
+      "en": "Marketing Manager",
+      "synonyms": [
+        "gerente de marketing",
+        "marketing manager"
+      ]
+    },
+    {
+      "id": "marketing-3",
+      "category": "marketing",
+      "pt": "Especialista em marketing digital",
+      "en": "Digital Marketing Specialist",
+      "synonyms": [
+        "especialista em marketing digital",
+        "digital marketing specialist"
+      ]
+    },
+    {
+      "id": "marketing-4",
+      "category": "marketing",
+      "pt": "Analista de SEO",
+      "en": "SEO Analyst",
+      "synonyms": [
+        "analista de seo",
+        "seo analyst"
+      ]
+    },
+    {
+      "id": "marketing-5",
+      "category": "marketing",
+      "pt": "Gerente de conteúdo",
+      "en": "Content Manager",
+      "synonyms": [
+        "gerente de conteúdo",
+        "content manager"
+      ]
+    },
+    {
+      "id": "marketing-6",
+      "category": "marketing",
+      "pt": "Especialista em mídias sociais",
+      "en": "Social Media Specialist",
+      "synonyms": [
+        "especialista em mídias sociais",
+        "social media specialist"
+      ]
+    },
+    {
+      "id": "marketing-7",
+      "category": "marketing",
+      "pt": "Analista de pesquisa de mercado",
+      "en": "Market Research Analyst",
+      "synonyms": [
+        "analista de pesquisa de mercado",
+        "market research analyst"
+      ]
+    },
+    {
+      "id": "marketing-8",
+      "category": "marketing",
+      "pt": "Especialista em crescimento",
+      "en": "Growth Marketing Specialist",
+      "synonyms": [
+        "especialista em crescimento",
+        "growth marketing specialist"
+      ]
+    },
+    {
+      "id": "marketing-9",
+      "category": "marketing",
+      "pt": "Redator publicitário",
+      "en": "Copywriter",
+      "synonyms": [
+        "redator publicitário",
+        "copywriter"
+      ]
+    },
+    {
+      "id": "marketing-10",
+      "category": "marketing",
+      "pt": "Gerente de marca",
+      "en": "Brand Manager",
+      "synonyms": [
+        "gerente de marca",
+        "brand manager"
+      ]
+    },
+    {
+      "id": "sales-1",
+      "category": "sales",
+      "pt": "Representante de vendas",
+      "en": "Sales Representative",
+      "synonyms": [
+        "representante de vendas",
+        "sales representative"
+      ]
+    },
+    {
+      "id": "sales-2",
+      "category": "sales",
+      "pt": "Executivo de contas",
+      "en": "Account Executive",
+      "synonyms": [
+        "executivo de contas",
+        "account executive"
+      ]
+    },
+    {
+      "id": "sales-3",
+      "category": "sales",
+      "pt": "Analista de vendas",
+      "en": "Sales Analyst",
+      "synonyms": [
+        "analista de vendas",
+        "sales analyst"
+      ]
+    },
+    {
+      "id": "sales-4",
+      "category": "sales",
+      "pt": "Gerente de contas",
+      "en": "Account Manager",
+      "synonyms": [
+        "gerente de contas",
+        "account manager"
+      ]
+    },
+    {
+      "id": "sales-5",
+      "category": "sales",
+      "pt": "Desenvolvedor de negócios",
+      "en": "Business Development Representative",
+      "synonyms": [
+        "desenvolvedor de negócios",
+        "business development representative"
+      ]
+    },
+    {
+      "id": "sales-6",
+      "category": "sales",
+      "pt": "Gerente de desenvolvimento de negócios",
+      "en": "Business Development Manager",
+      "synonyms": [
+        "gerente de desenvolvimento de negócios",
+        "business development manager"
+      ]
+    },
+    {
+      "id": "sales-7",
+      "category": "sales",
+      "pt": "Engenheiro de vendas",
+      "en": "Sales Engineer",
+      "synonyms": [
+        "engenheiro de vendas",
+        "sales engineer"
+      ]
+    },
+    {
+      "id": "sales-8",
+      "category": "sales",
+      "pt": "Especialista de sucesso do cliente",
+      "en": "Customer Success Specialist",
+      "synonyms": [
+        "especialista de sucesso do cliente",
+        "customer success specialist"
+      ]
+    },
+    {
+      "id": "sales-9",
+      "category": "sales",
+      "pt": "Coordenador de vendas",
+      "en": "Sales Coordinator",
+      "synonyms": [
+        "coordenador de vendas",
+        "sales coordinator"
+      ]
+    },
+    {
+      "id": "sales-10",
+      "category": "sales",
+      "pt": "Consultor comercial",
+      "en": "Sales Consultant",
+      "synonyms": [
+        "consultor comercial",
+        "sales consultant"
+      ]
+    },
+    {
+      "id": "hr-1",
+      "category": "hr",
+      "pt": "Analista de recursos humanos",
+      "en": "Human Resources Analyst",
+      "synonyms": [
+        "analista de recursos humanos",
+        "human resources analyst",
+        "recursos humanos"
+      ]
+    },
+    {
+      "id": "hr-2",
+      "category": "hr",
+      "pt": "Recrutador",
+      "en": "Recruiter",
+      "synonyms": [
+        "recrutador",
+        "recruiter"
+      ]
+    },
+    {
+      "id": "hr-3",
+      "category": "hr",
+      "pt": "Especialista de aquisição de talentos",
+      "en": "Talent Acquisition Specialist",
+      "synonyms": [
+        "especialista de aquisição de talentos",
+        "talent acquisition specialist"
+      ]
+    },
+    {
+      "id": "hr-4",
+      "category": "hr",
+      "pt": "Parceiro de negócios de RH",
+      "en": "HR Business Partner",
+      "synonyms": [
+        "parceiro de negócios de rh",
+        "hr business partner"
+      ]
+    },
+    {
+      "id": "hr-5",
+      "category": "hr",
+      "pt": "Analista de folha de pagamento",
+      "en": "Payroll Analyst",
+      "synonyms": [
+        "analista de folha de pagamento",
+        "payroll analyst"
+      ]
+    },
+    {
+      "id": "hr-6",
+      "category": "hr",
+      "pt": "Especialista em remuneração e benefícios",
+      "en": "Compensation and Benefits Specialist",
+      "synonyms": [
+        "especialista em remuneração e benefícios",
+        "compensation and benefits specialist"
+      ]
+    },
+    {
+      "id": "hr-7",
+      "category": "hr",
+      "pt": "Coordenador de treinamento",
+      "en": "Learning and Development Coordinator",
+      "synonyms": [
+        "coordenador de treinamento",
+        "learning and development coordinator"
+      ]
+    },
+    {
+      "id": "hr-8",
+      "category": "hr",
+      "pt": "Analista de people analytics",
+      "en": "People Analytics Analyst",
+      "synonyms": [
+        "analista de people analytics",
+        "people analytics analyst"
+      ]
+    },
+    {
+      "id": "hr-9",
+      "category": "hr",
+      "pt": "Gerente de RH",
+      "en": "HR Manager",
+      "synonyms": [
+        "gerente de rh",
+        "hr manager"
+      ]
+    },
+    {
+      "id": "hr-10",
+      "category": "hr",
+      "pt": "Generalista de RH",
+      "en": "HR Generalist",
+      "synonyms": [
+        "generalista de rh",
+        "hr generalist"
+      ]
+    },
+    {
+      "id": "legal-1",
+      "category": "legal",
+      "pt": "Advogado",
+      "en": "Lawyer",
+      "synonyms": [
+        "advogado",
+        "lawyer"
+      ]
+    },
+    {
+      "id": "legal-2",
+      "category": "legal",
+      "pt": "Analista jurídico",
+      "en": "Legal Analyst",
+      "synonyms": [
+        "analista jurídico",
+        "legal analyst"
+      ]
+    },
+    {
+      "id": "legal-3",
+      "category": "legal",
+      "pt": "Assistente jurídico",
+      "en": "Legal Assistant",
+      "synonyms": [
+        "assistente jurídico",
+        "legal assistant"
+      ]
+    },
+    {
+      "id": "legal-4",
+      "category": "legal",
+      "pt": "Consultor jurídico",
+      "en": "Legal Counsel",
+      "synonyms": [
+        "consultor jurídico",
+        "legal counsel"
+      ]
+    },
+    {
+      "id": "legal-5",
+      "category": "legal",
+      "pt": "Paralegal",
+      "en": "Paralegal",
+      "synonyms": [
+        "paralegal"
+      ]
+    },
+    {
+      "id": "legal-6",
+      "category": "legal",
+      "pt": "Analista de conformidade",
+      "en": "Compliance Analyst",
+      "synonyms": [
+        "analista de conformidade",
+        "compliance analyst"
+      ]
+    },
+    {
+      "id": "legal-7",
+      "category": "legal",
+      "pt": "Especialista em privacidade",
+      "en": "Privacy Specialist",
+      "synonyms": [
+        "especialista em privacidade",
+        "privacy specialist"
+      ]
+    },
+    {
+      "id": "legal-8",
+      "category": "legal",
+      "pt": "Analista de contratos",
+      "en": "Contract Analyst",
+      "synonyms": [
+        "analista de contratos",
+        "contract analyst"
+      ]
+    },
+    {
+      "id": "legal-9",
+      "category": "legal",
+      "pt": "Advogado trabalhista",
+      "en": "Employment Lawyer",
+      "synonyms": [
+        "advogado trabalhista",
+        "employment lawyer"
+      ]
+    },
+    {
+      "id": "legal-10",
+      "category": "legal",
+      "pt": "Especialista em relações governamentais",
+      "en": "Government Affairs Specialist",
+      "synonyms": [
+        "especialista em relações governamentais",
+        "government affairs specialist"
+      ]
+    },
+    {
+      "id": "engineering-1",
+      "category": "engineering",
+      "pt": "Engenheiro mecânico",
+      "en": "Mechanical Engineer",
+      "synonyms": [
+        "engenheiro mecânico",
+        "mechanical engineer"
+      ]
+    },
+    {
+      "id": "engineering-2",
+      "category": "engineering",
+      "pt": "Engenheiro eletricista",
+      "en": "Electrical Engineer",
+      "synonyms": [
+        "engenheiro eletricista",
+        "electrical engineer"
+      ]
+    },
+    {
+      "id": "engineering-3",
+      "category": "engineering",
+      "pt": "Engenheiro civil",
+      "en": "Civil Engineer",
+      "synonyms": [
+        "engenheiro civil",
+        "civil engineer"
+      ]
+    },
+    {
+      "id": "engineering-4",
+      "category": "engineering",
+      "pt": "Engenheiro químico",
+      "en": "Chemical Engineer",
+      "synonyms": [
+        "engenheiro químico",
+        "chemical engineer"
+      ]
+    },
+    {
+      "id": "engineering-5",
+      "category": "engineering",
+      "pt": "Engenheiro de processos",
+      "en": "Process Engineer",
+      "synonyms": [
+        "engenheiro de processos",
+        "process engineer"
+      ]
+    },
+    {
+      "id": "engineering-6",
+      "category": "engineering",
+      "pt": "Engenheiro de produção",
+      "en": "Manufacturing Engineer",
+      "synonyms": [
+        "engenheiro de produção",
+        "manufacturing engineer"
+      ]
+    },
+    {
+      "id": "engineering-7",
+      "category": "engineering",
+      "pt": "Engenheiro ambiental",
+      "en": "Environmental Engineer",
+      "synonyms": [
+        "engenheiro ambiental",
+        "environmental engineer"
+      ]
+    },
+    {
+      "id": "engineering-8",
+      "category": "engineering",
+      "pt": "Engenheiro de qualidade",
+      "en": "Quality Engineer",
+      "synonyms": [
+        "engenheiro de qualidade",
+        "quality engineer"
+      ]
+    },
+    {
+      "id": "engineering-9",
+      "category": "engineering",
+      "pt": "Engenheiro de automação",
+      "en": "Automation Engineer",
+      "synonyms": [
+        "engenheiro de automação",
+        "automation engineer"
+      ]
+    },
+    {
+      "id": "engineering-10",
+      "category": "engineering",
+      "pt": "Engenheiro de projetos",
+      "en": "Project Engineer",
+      "synonyms": [
+        "engenheiro de projetos",
+        "project engineer"
+      ]
+    },
+    {
+      "id": "health-1",
+      "category": "health",
+      "pt": "Enfermeiro",
+      "en": "Registered Nurse",
+      "synonyms": [
+        "enfermeiro",
+        "registered nurse"
+      ]
+    },
+    {
+      "id": "health-2",
+      "category": "health",
+      "pt": "Médico",
+      "en": "Physician",
+      "synonyms": [
+        "médico",
+        "physician"
+      ]
+    },
+    {
+      "id": "health-3",
+      "category": "health",
+      "pt": "Farmacêutico",
+      "en": "Pharmacist",
+      "synonyms": [
+        "farmacêutico",
+        "pharmacist"
+      ]
+    },
+    {
+      "id": "health-4",
+      "category": "health",
+      "pt": "Fisioterapeuta",
+      "en": "Physical Therapist",
+      "synonyms": [
+        "fisioterapeuta",
+        "physical therapist"
+      ]
+    },
+    {
+      "id": "health-5",
+      "category": "health",
+      "pt": "Analista de saúde pública",
+      "en": "Public Health Analyst",
+      "synonyms": [
+        "analista de saúde pública",
+        "public health analyst"
+      ]
+    },
+    {
+      "id": "health-6",
+      "category": "health",
+      "pt": "Técnico de laboratório",
+      "en": "Laboratory Technician",
+      "synonyms": [
+        "técnico de laboratório",
+        "laboratory technician"
+      ]
+    },
+    {
+      "id": "health-7",
+      "category": "health",
+      "pt": "Coordenador de pesquisa clínica",
+      "en": "Clinical Research Coordinator",
+      "synonyms": [
+        "coordenador de pesquisa clínica",
+        "clinical research coordinator"
+      ]
+    },
+    {
+      "id": "health-8",
+      "category": "health",
+      "pt": "Analista de informações em saúde",
+      "en": "Health Information Analyst",
+      "synonyms": [
+        "analista de informações em saúde",
+        "health information analyst"
+      ]
+    },
+    {
+      "id": "health-9",
+      "category": "health",
+      "pt": "Nutricionista",
+      "en": "Dietitian",
+      "synonyms": [
+        "nutricionista",
+        "dietitian"
+      ]
+    },
+    {
+      "id": "health-10",
+      "category": "health",
+      "pt": "Assistente de saúde",
+      "en": "Healthcare Assistant",
+      "synonyms": [
+        "assistente de saúde",
+        "healthcare assistant"
+      ]
+    },
+    {
+      "id": "education-1",
+      "category": "education",
+      "pt": "Professor",
+      "en": "Teacher",
+      "synonyms": [
+        "professor",
+        "teacher"
+      ]
+    },
+    {
+      "id": "education-2",
+      "category": "education",
+      "pt": "Instrutor",
+      "en": "Instructor",
+      "synonyms": [
+        "instrutor",
+        "instructor"
+      ]
+    },
+    {
+      "id": "education-3",
+      "category": "education",
+      "pt": "Designer instrucional",
+      "en": "Instructional Designer",
+      "synonyms": [
+        "designer instrucional",
+        "instructional designer"
+      ]
+    },
+    {
+      "id": "education-4",
+      "category": "education",
+      "pt": "Orientador educacional",
+      "en": "Academic Advisor",
+      "synonyms": [
+        "orientador educacional",
+        "academic advisor"
+      ]
+    },
+    {
+      "id": "education-5",
+      "category": "education",
+      "pt": "Coordenador pedagógico",
+      "en": "Education Program Coordinator",
+      "synonyms": [
+        "coordenador pedagógico",
+        "education program coordinator"
+      ]
+    },
+    {
+      "id": "education-6",
+      "category": "education",
+      "pt": "Tutor",
+      "en": "Tutor",
+      "synonyms": [
+        "tutor"
+      ]
+    },
+    {
+      "id": "education-7",
+      "category": "education",
+      "pt": "Pesquisador acadêmico",
+      "en": "Academic Researcher",
+      "synonyms": [
+        "pesquisador acadêmico",
+        "academic researcher"
+      ]
+    },
+    {
+      "id": "education-8",
+      "category": "education",
+      "pt": "Especialista em tecnologia educacional",
+      "en": "Education Technology Specialist",
+      "synonyms": [
+        "especialista em tecnologia educacional",
+        "education technology specialist"
+      ]
+    },
+    {
+      "id": "education-9",
+      "category": "education",
+      "pt": "Administrador escolar",
+      "en": "School Administrator",
+      "synonyms": [
+        "administrador escolar",
+        "school administrator"
+      ]
+    },
+    {
+      "id": "education-10",
+      "category": "education",
+      "pt": "Assistente de ensino",
+      "en": "Teaching Assistant",
+      "synonyms": [
+        "assistente de ensino",
+        "teaching assistant"
+      ]
+    },
+    {
+      "id": "design-1",
+      "category": "design",
+      "pt": "Designer gráfico",
+      "en": "Graphic Designer",
+      "synonyms": [
+        "designer gráfico",
+        "graphic designer"
+      ]
+    },
+    {
+      "id": "design-2",
+      "category": "design",
+      "pt": "Designer de UX",
+      "en": "UX Designer",
+      "synonyms": [
+        "designer de ux",
+        "ux designer"
+      ]
+    },
+    {
+      "id": "design-3",
+      "category": "design",
+      "pt": "Designer de UI",
+      "en": "UI Designer",
+      "synonyms": [
+        "designer de ui",
+        "ui designer"
+      ]
+    },
+    {
+      "id": "design-4",
+      "category": "design",
+      "pt": "Designer de produto",
+      "en": "Product Designer",
+      "synonyms": [
+        "designer de produto",
+        "product designer"
+      ]
+    },
+    {
+      "id": "design-5",
+      "category": "design",
+      "pt": "Pesquisador de UX",
+      "en": "UX Researcher",
+      "synonyms": [
+        "pesquisador de ux",
+        "ux researcher"
+      ]
+    },
+    {
+      "id": "design-6",
+      "category": "design",
+      "pt": "Designer visual",
+      "en": "Visual Designer",
+      "synonyms": [
+        "designer visual",
+        "visual designer"
+      ]
+    },
+    {
+      "id": "design-7",
+      "category": "design",
+      "pt": "Designer de interação",
+      "en": "Interaction Designer",
+      "synonyms": [
+        "designer de interação",
+        "interaction designer"
+      ]
+    },
+    {
+      "id": "design-8",
+      "category": "design",
+      "pt": "Diretor de arte",
+      "en": "Art Director",
+      "synonyms": [
+        "diretor de arte",
+        "art director"
+      ]
+    },
+    {
+      "id": "design-9",
+      "category": "design",
+      "pt": "Designer de serviços",
+      "en": "Service Designer",
+      "synonyms": [
+        "designer de serviços",
+        "service designer"
+      ]
+    },
+    {
+      "id": "design-10",
+      "category": "design",
+      "pt": "Designer de motion",
+      "en": "Motion Designer",
+      "synonyms": [
+        "designer de motion",
+        "motion designer"
+      ]
+    },
+    {
+      "id": "operations-1",
+      "category": "operations",
+      "pt": "Analista de operações",
+      "en": "Operations Analyst",
+      "synonyms": [
+        "analista de operações",
+        "operations analyst",
+        "operações"
+      ]
+    },
+    {
+      "id": "operations-2",
+      "category": "operations",
+      "pt": "Gerente de operações",
+      "en": "Operations Manager",
+      "synonyms": [
+        "gerente de operações",
+        "operations manager"
+      ]
+    },
+    {
+      "id": "operations-3",
+      "category": "operations",
+      "pt": "Analista de processos",
+      "en": "Process Analyst",
+      "synonyms": [
+        "analista de processos",
+        "process analyst"
+      ]
+    },
+    {
+      "id": "operations-4",
+      "category": "operations",
+      "pt": "Coordenador de operações",
+      "en": "Operations Coordinator",
+      "synonyms": [
+        "coordenador de operações",
+        "operations coordinator"
+      ]
+    },
+    {
+      "id": "operations-5",
+      "category": "operations",
+      "pt": "Analista de projetos",
+      "en": "Project Analyst",
+      "synonyms": [
+        "analista de projetos",
+        "project analyst"
+      ]
+    },
+    {
+      "id": "operations-6",
+      "category": "operations",
+      "pt": "Gerente de projetos",
+      "en": "Project Manager",
+      "synonyms": [
+        "gerente de projetos",
+        "project manager"
+      ]
+    },
+    {
+      "id": "operations-7",
+      "category": "operations",
+      "pt": "Especialista em melhoria contínua",
+      "en": "Continuous Improvement Specialist",
+      "synonyms": [
+        "especialista em melhoria contínua",
+        "continuous improvement specialist"
+      ]
+    },
+    {
+      "id": "operations-8",
+      "category": "operations",
+      "pt": "Analista de qualidade",
+      "en": "Quality Analyst",
+      "synonyms": [
+        "analista de qualidade",
+        "quality analyst"
+      ]
+    },
+    {
+      "id": "operations-9",
+      "category": "operations",
+      "pt": "Analista de planejamento",
+      "en": "Planning Analyst",
+      "synonyms": [
+        "analista de planejamento",
+        "planning analyst"
+      ]
+    },
+    {
+      "id": "operations-10",
+      "category": "operations",
+      "pt": "Coordenador administrativo",
+      "en": "Administrative Coordinator",
+      "synonyms": [
+        "coordenador administrativo",
+        "administrative coordinator"
+      ]
+    },
+    {
+      "id": "support-1",
+      "category": "support",
+      "pt": "Representante de atendimento ao cliente",
+      "en": "Customer Service Representative",
+      "synonyms": [
+        "representante de atendimento ao cliente",
+        "customer service representative"
+      ]
+    },
+    {
+      "id": "support-2",
+      "category": "support",
+      "pt": "Especialista de suporte ao cliente",
+      "en": "Customer Support Specialist",
+      "synonyms": [
+        "especialista de suporte ao cliente",
+        "customer support specialist"
+      ]
+    },
+    {
+      "id": "support-3",
+      "category": "support",
+      "pt": "Agente de help desk",
+      "en": "Help Desk Agent",
+      "synonyms": [
+        "agente de help desk",
+        "help desk agent"
+      ]
+    },
+    {
+      "id": "support-4",
+      "category": "support",
+      "pt": "Analista de suporte",
+      "en": "Support Analyst",
+      "synonyms": [
+        "analista de suporte",
+        "support analyst"
+      ]
+    },
+    {
+      "id": "support-5",
+      "category": "support",
+      "pt": "Coordenador de atendimento",
+      "en": "Customer Service Coordinator",
+      "synonyms": [
+        "coordenador de atendimento",
+        "customer service coordinator"
+      ]
+    },
+    {
+      "id": "support-6",
+      "category": "support",
+      "pt": "Especialista de sucesso do cliente",
+      "en": "Customer Success Specialist",
+      "synonyms": [
+        "especialista de sucesso do cliente",
+        "customer success specialist"
+      ]
+    },
+    {
+      "id": "support-7",
+      "category": "support",
+      "pt": "Gerente de experiência do cliente",
+      "en": "Customer Experience Manager",
+      "synonyms": [
+        "gerente de experiência do cliente",
+        "customer experience manager"
+      ]
+    },
+    {
+      "id": "support-8",
+      "category": "support",
+      "pt": "Agente de suporte técnico",
+      "en": "Technical Support Agent",
+      "synonyms": [
+        "agente de suporte técnico",
+        "technical support agent"
+      ]
+    },
+    {
+      "id": "support-9",
+      "category": "support",
+      "pt": "Especialista de suporte bilíngue",
+      "en": "Bilingual Support Specialist",
+      "synonyms": [
+        "especialista de suporte bilíngue",
+        "bilingual support specialist"
+      ]
+    },
+    {
+      "id": "support-10",
+      "category": "support",
+      "pt": "Analista de qualidade de atendimento",
+      "en": "Customer Service Quality Analyst",
+      "synonyms": [
+        "analista de qualidade de atendimento",
+        "customer service quality analyst"
+      ]
+    }
+  ]
+}

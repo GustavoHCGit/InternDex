@@ -133,6 +133,8 @@ class LocalSecurityTests(unittest.TestCase):
         self.assertIn("lacunas", self.index)
         self.assertIn("dominio_empresa", self.index)
         self.assertIn("banner_url", self.index)
+        self.assertIn("monoAv(v)", self.index)
+        self.assertIn("assets/company-logos/grupo-boticario.png", self.index)
         self.assertIn("https://www.google.com/s2/favicons", self.index)
         self.assertIn("Análise de compatibilidade", self.index)
         self.assertIn("data-user-content", self.index)

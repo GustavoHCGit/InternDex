@@ -713,10 +713,9 @@ body:has(#ov-login:not([hidden])) #language-toggle { display: none !important; }
   .mobile-drawer-links button:focus-visible, .mobile-drawer-links a:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
   .mobile-fab { position: fixed; z-index: 69; right: 18px; bottom: calc(82px + env(safe-area-inset-bottom, 0px)); display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid #ff7777; border-radius: 50%; background: var(--red); color: #000; box-shadow: 0 12px 28px rgba(255,69,69,.35); font: 400 31px/1 var(--sans); cursor: pointer; }
   .mobile-fab:active { transform: scale(.95); }
-  #deadlines { display: flex; gap: 10px; overflow-x: auto; padding: 2px 2px 8px; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
-  #deadlines::-webkit-scrollbar { display: none; }
-  #deadlines li, #deadlines li + li { flex: 0 0 min(78vw, 270px); scroll-snap-align: start; border: 1px solid var(--line2); border-radius: 16px; background: rgba(255,255,255,.035); }
-  #deadlines li button { width: 100%; min-height: 88px; padding: 12px; }
+  #deadlines { display: block; overflow: visible; padding: 2px 0 8px; }
+  #deadlines li { width: 100%; }
+  #deadlines li button:first-child { width: 100%; min-height: 88px; padding: 12px 0; }
   .chips { scroll-snap-type: x proximity; }
   .chip { min-height: 40px; }
   .card-foot .btn, .card-controls button, .status-select, .favorite-toggle, #et-add, .modal-foot .btn { min-height: 44px; }

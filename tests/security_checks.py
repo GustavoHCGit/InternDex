@@ -167,8 +167,8 @@ class LocalSecurityTests(unittest.TestCase):
         self.assertIn('@media (min-width: 961px)', self.index)
         self.assertIn('#deadlines { max-height: calc(100dvh - 250px); overflow-y: auto;', self.index)
         self.assertNotIn('.main { max-height: calc(100dvh - 64px); overflow-y: auto;', self.index)
-        self.assertIn('#deadlines { display: block; overflow: visible;', self.index)
-        self.assertNotIn('#deadlines { display: flex; gap: 10px; overflow-x: auto;', self.index)
+        self.assertIn('#deadlines { display: flex; flex-direction: row; flex-wrap: nowrap;', self.index)
+        self.assertIn('overflow-x: scroll; overflow-y: hidden;', self.index)
         self.assertIn("ui.view = 'vagas'; vui.filter = 'abertas'; render();", self.index)
         self.assertIn('setInterval(function () { if (!document.hidden) render(); }, 60000);', self.index)
 

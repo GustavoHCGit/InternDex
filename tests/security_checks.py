@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks locais e, com --live, verificações HTTP não destrutivas do Radar de Estágios."""
+"""Checks locais e, com --live, verificações HTTP não destrutivas do InternDex."""
 from __future__ import annotations
 
 import argparse
@@ -110,6 +110,13 @@ class LocalSecurityTests(unittest.TestCase):
         self.assertIn('data-language-toggle', self.feedback)
         self.assertIn('src="i18n.js"', self.index)
         self.assertIn('src="i18n.js"', self.feedback)
+
+    def test_product_brand_is_interndex(self):
+        self.assertIn('<title>InternDex</title>', self.index)
+        self.assertIn('<h1>InternDex</h1>', self.index)
+        self.assertIn('<title>Avaliação privada · InternDex</title>', self.feedback)
+        self.assertNotIn('Radar de Estágios', self.index)
+        self.assertNotIn('Radar de Estágios', self.feedback)
 
     def test_resume_is_local_bounded_and_delimited_in_prompts(self):
         self.assertIn('src="assets/vendor/pdfjs/pdf.min.js"', self.index)

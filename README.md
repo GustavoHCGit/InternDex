@@ -2,48 +2,42 @@
 
 [Acessar o site publicado →](https://gustavohcgit.github.io/InternDex/)
 
-Painel para organizar a busca por oportunidades: candidaturas, prazos, etapas dos processos seletivos e vagas abertas, tudo em um só lugar. Nasceu para estágios e hoje também cobre trainee e vagas efetivas em vários níveis (júnior, pleno, sênior), em português e inglês. A busca é assistida pela Manus, por meio de prompts gerados pelo próprio site.
+O InternDex é um painel pessoal para organizar oportunidades de trabalho. Ele reúne candidaturas, vagas abertas, etapas de processos seletivos e próximos prazos em um só lugar. A busca é assistida pela Manus por meio de prompts gerados pelo próprio site.
 
-> Antes chamado "Radar de Estágios".
+O projeto começou com foco em estágios e hoje também atende vagas de trainee, efetivas, temporárias, freelance e meio período, em vários níveis e idiomas.
 
-## Por que criei
+## O que o InternDex faz
 
-Durante a busca pelo primeiro estágio, as informações ficavam espalhadas entre e-mails, abas abertas e anotações: prazo de inscrição, data do teste online, entrevista, bolsa, benefícios. Além disso, pedir vagas a uma IA gerava resultados repetidos. Criei o painel para ver tudo em uma única tela, não perder prazos e evitar vagas repetidas.
-
-## O que ele faz
-
-- **Candidaturas:** registra empresa, vaga, link, remuneração e benefícios, com status (Interessado, Inscrito, Em andamento, Aprovado, Reprovado ou Desistiu); permite marcar favoritas com estrela e filtrá-las.
-- **Etapas e prazos:** cada candidatura tem suas etapas (teste, entrevista, case…) com data e prazo, e o painel mostra a próxima etapa e quantos dias faltam.
-- **Próximos prazos:** lista lateral ordenada por data, com destaque em vermelho e amarelo para o que está perto de vencer.
-- **Vagas abertas:** área para guardar vagas encontradas antes de virarem candidaturas.
-- **Busca e filtros:** por empresa ou vaga, por status e ordenação por prazo.
-- **Busca de vagas com a Manus:** formulário que gera um prompt personalizado (veja abaixo).
-- **Idiomas:** interface em português e inglês.
+- **Candidaturas:** registra empresa, vaga, link, remuneração e benefícios. Cada item pode ter status, notas e marcação de favorito.
+- **Etapas e prazos:** organiza testes, entrevistas, cases e outras etapas com suas datas.
+- **Próximos prazos:** reúne prazos de candidaturas e vagas abertas. Cada prazo pode ser ocultado individualmente e a lista tem rolagem independente em telas grandes.
+- **Vagas abertas:** guarda oportunidades antes de elas virarem candidaturas. A área permite buscar, filtrar, abrir o link original, guardar ou descartar uma vaga.
+- **Logos:** usa `logo_url` e `dominio_empresa` verificados, com aliases legados para manter importações antigas compatíveis. Quando necessário, tenta o favicon oficial do domínio.
+- **Busca com a Manus:** gera um prompt editável com cargo, país, cidade, modalidade, tipo de vaga, nível, remuneração, empresas, currículo, quantidade e fontes de pesquisa.
+- **Currículo:** aceita texto e arquivos TXT, MD ou PDF. A leitura acontece localmente no navegador e o texto extraído é incluído no prompt. O PDF original também pode ser anexado à conversa da Manus.
+- **Idiomas:** interface e prompt em português e inglês.
 - **Backup:** exporta e importa os dados em JSON.
-- **Conta com login:** com o Supabase configurado, os dados ficam na nuvem, separados por usuário. Sem essa configuração, o site funciona em modo local, salvando só no navegador.
-- **Feedback privado:** visitantes enviam nota e comentário; só o administrador do projeto Supabase consulta os registros.
-- [CONFIRMAR] **Atalhos do Gmail:** apague esta linha se foram removidos.
+- **Conta com login:** com o Supabase configurado, os dados ficam na nuvem e separados por usuário. Sem login, o site funciona em modo local.
+- **Feedback privado:** visitantes podem enviar nota e comentário sem que as avaliações sejam exibidas publicamente.
 
 ## Busca de vagas com a Manus
 
-Na janela "Buscar vagas com a Manus" você preenche o perfil e o site monta o prompt:
+Na janela **Buscar vagas com a Manus**, preencha o perfil e copie o prompt gerado. O prompt pode ser editado antes do envio e solicita uma lista JSON válida com os dados das oportunidades.
 
-- **O que procura:** cargos [CONFIRMAR: com catálogo de sugestões e texto livre], onde buscar (sites oficiais, LinkedIn, Indeed, Glassdoor ou outro site), tipo de vaga (estágio, trainee, efetivo, meio período, temporário, freelance) e nível (qualquer, júnior, pleno, sênior).
-- **Localização:** país, cidade e modalidade.
-- **Remuneração:** mínimo, moeda e período.
-- **Preferências:** quantidade de vagas, empresas de interesse, curso e previsão de formatura.
-- **Currículo (opcional):** texto, arquivo ou link. Se informado, a Manus calcula compatibilidade, pontos fortes e lacunas; se não, a análise é ignorada.
+A quantidade de vagas aceita pelo site fica entre 1 e 10. O prompt orienta a Manus a pesquisar amplamente e continuar até atingir a quantidade solicitada, retornando menos somente quando não houver mais oportunidades abertas e compatíveis.
 
-**Passo a passo**
+### Passo a passo
 
 1. Preencha o perfil e as preferências.
 2. Copie o prompt e cole na Manus.
-3. A Manus pesquisa e devolve um JSON.
-4. Cole o JSON no site e clique em **Importar vagas**.
+3. Deixe a Manus pesquisar as fontes e devolver o JSON.
+4. Cole o JSON no InternDex e clique em **Importar vagas**.
 
-**Repetidas:** [CONFIRMAR e ajustar] na importação, vagas já salvas são ignoradas, comparando o link normalizado (sem parâmetros de rastreio) e empresa + vaga + local. O site informa quantas foram novas e quantas ignoradas.
+O importador evita duplicatas comparando o link normalizado e a combinação de empresa, vaga e local. Também atualiza registros existentes quando chegam informações novas, como logo ou domínio oficial.
 
-**Formato do JSON** (exemplo fictício):
+## Formato do JSON
+
+Exemplo fictício de uma vaga:
 
 ```json
 [
@@ -68,114 +62,70 @@ Na janela "Buscar vagas com a Manus" você preenche o perfil e o site monta o pr
 ]
 ```
 
-## Currículo na busca
+`banner_url` continua aceito no JSON para compatibilidade e análise dos dados, mas os cards atuais exibem a logo da empresa sem uma faixa de imagem sobre a vaga. As URLs de logo só são usadas quando estão em HTTPS e passam pelas validações do site.
 
-O texto, o link e a opção de anexo do currículo ficam no armazenamento local do navegador (`radar-filtros-v1`), não no banco. TXT, MD e PDF são lidos localmente; os PDFs usam a cópia local do PDF.js em `assets/vendor/pdfjs/`, sob a licença incluída nesse diretório. O arquivo PDF não é enviado para extração. O texto inserido no prompt é limitado a 12.000 caracteres e só é enviado à Manus quando o usuário copia o prompt. A opção de anexar o PDF na conversa da Manus continua disponível.
+## Currículo e privacidade
 
-## Imagens de vagas
+O texto, o link e a opção de anexar o currículo ficam no armazenamento local do navegador. Os identificadores históricos `radar-filtros-v1` e `radar-estagios-v1` são mantidos no código para preservar os dados já salvos por versões anteriores.
 
-O JSON pode fornecer `dominio_empresa`, `logo_url` e `banner_url`; também são aceitos aliases antigos de domínio e logo. As URLs de logo e banner só são exibidas quando usam HTTPS. Sem logo verificada, o painel tenta o favicon do domínio via Google S2 e, se falhar, mostra a inicial da empresa em um círculo. O banner usa exclusivamente a URL OG da própria página da vaga, quando informada; sem ela, usa um gradiente local. A CSP permite imagens HTTPS para acomodar hosts oficiais variados. O favicon é servido pelo Google e as fontes podem vir do Google Fonts; esses serviços e seus endereços podem mudar.
+TXT, MD e PDF são lidos localmente. Os PDFs usam a cópia local do PDF.js em `assets/vendor/pdfjs/`. O arquivo PDF não é enviado para extração. O texto inserido no prompt é limitado a 12.000 caracteres e só é enviado à Manus quando o usuário copia o prompt.
 
-## Idiomas
-
-A interface está em português e inglês. Os textos ficam em `i18n.js`, em um dicionário por idioma, e a escolha é salva no navegador. Para adicionar um idioma, crie um novo dicionário com as mesmas chaves e inclua-o na lista de idiomas. O idioma do prompt acompanha o da interface, mantendo as chaves do JSON e o título original da vaga.
-
-## Privacidade e segurança
-
-- Cada usuário só acessa os próprios dados (RLS no Supabase).
-- Currículo processado no navegador e não salvo no banco.
-- Feedback sem leitura pública (detalhes abaixo).
-- O código público não contém a chave `service_role`.
-- O texto das vagas importadas é tratado como dado, não como código.
-- A auditoria está em `SECURITY_AUDIT.md`.
+Com o Supabase configurado, cada usuário acessa apenas os próprios dados pelas políticas RLS. O código público não contém a chave `service_role`.
 
 ## Tecnologias
 
 - HTML, CSS e JavaScript puro, sem build e sem frameworks
-- Supabase (login e PostgreSQL); RLS isola as linhas de `items` por usuário
-- PDF.js (leitura local de PDF)
-- GitHub Pages
-- Fontes Instrument Serif e Geist, via Google Fonts
-- Design dark minimalista, responsivo para computador e celular
+- Supabase para login, sincronização e armazenamento
+- PDF.js para leitura local de PDF
+- GitHub Pages para publicação
+- Instrument Serif e Geist via Google Fonts
+- Layout responsivo para computador e celular
 
-## Como configurar
+## Como configurar o Supabase
 
-O site abre em modo local sem nenhuma configuração. Para salvar na conta, com login:
+O site funciona em modo local sem configuração. Para habilitar login e sincronização:
 
-### 1. Criar o banco (Supabase)
+1. Crie um projeto no [Supabase](https://supabase.com/).
+2. Crie a tabela `public.items` com uma coluna `user_id`, uma coluna `kind`, uma coluna `id`, uma coluna `data` do tipo `jsonb` e uma coluna `updated_at`.
+3. Ative RLS e permita que cada usuário acesse apenas as próprias linhas.
+4. No `index.html`, preencha `RADAR_CONFIG` com a URL do projeto e a chave publicável.
+5. Nunca use a chave `service_role` no site.
 
-Crie uma conta em supabase.com e um projeto novo. Em **SQL Editor**, cole o código abaixo e clique em **Run**:
+O projeto também contém migrações em `supabase/migrations/` para as regras de duplicidade, prazo de expiração e feedback privado.
 
-```sql
-create table public.items (
-  user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
-  kind text not null,
-  id text not null,
-  data jsonb not null,
-  updated_at timestamptz not null default now(),
-  primary key (user_id, kind, id)
-);
-alter table public.items enable row level security;
-create policy "own rows" on public.items for all
-  using (auth.uid() = user_id) with check (auth.uid() = user_id);
-```
+## Testes
 
-Em **Project Settings → API**, copie a Project URL e a chave publicável (anon). No `index.html`, procure `RADAR_CONFIG` e preencha `supabaseUrl` e `supabaseKey`. A chave publicável pode ficar no código, porque a proteção dos dados vem das políticas RLS. **Nunca use a chave `service_role`.**
-
-### 2. Definir quem pode criar conta
-
-- **Uso pessoal:** depois de criar a sua conta, desative **Allow new users to sign up** em Authentication → Sign In / Providers.
-- **Vários usuários (demonstração, hackathon):** mantenha o cadastro aberto. Cada pessoa começa com a conta vazia, e o RLS impede que alguém veja dados de outra.
-
-Em Authentication → Sign In / Providers → Email, é possível desligar "Confirm email" para entrar na hora. [CONFIRMAR: o login com Google, quando configurado, exige registrar as URLs de redirecionamento do site no Supabase e no Google Cloud.]
-
-### 3. Feedback privado
-
-Os visitantes podem enviar uma nota e um comentário pelo link Feedback, mas a página não lista nem agrega avaliações. A política RLS de `site_feedback` permite `INSERT` validado, sem leitura pública; a leitura foi revogada para `anon` e `authenticated`, e a RPC pública de resumo foi removida. Para ver os envios, abra o painel do projeto Supabase em **Table Editor → site_feedback**. O formulário não coleta nome nem e-mail e não envia notificações. O controle de abuso é limitado: a validação de nota e tamanho é aplicada no banco, mas não há CAPTCHA nem rate limit robusto no servidor.
-
-### 4. Publicar
-
-Suba os arquivos para a branch `main` e ative o GitHub Pages (Settings → Pages → branch `main`, pasta `/root`). O GitHub Pages fornece HSTS, mas não permite configurar cabeçalhos como CSP e X-Frame-Options por arquivo. Por isso a CSP e a proteção contra iframe foram adicionadas no HTML; a proteção por cabeçalho `frame-ancestors`/`X-Frame-Options` depende de uma hospedagem que permita configurá-los.
-
-## Auditoria e testes de segurança
-
-A bateria `tests/security_checks.py` contém verificações locais e testes HTTP não destrutivos. Execute a partir da raiz do repositório:
+Execute a partir da raiz do repositório:
 
 ```bash
-python3 tests/security_checks.py
+python3 -m unittest tests.security_checks -v
 python3 tests/security_checks.py --live
 ```
 
-O modo `--live` consulta o site e o Supabase apenas com a chave publicável: verifica o bloqueio de leitura anônima, a rejeição de nota inválida, o isolamento anônimo da tabela de candidaturas, os cabeçalhos e caminhos sensíveis comuns. Não envia feedback válido, não altera registros e não faz força bruta nem testes de carga. Escopo, achados e riscos residuais estão em `SECURITY_AUDIT.md`.
+O primeiro comando executa os testes locais. O modo `--live` faz verificações HTTP não destrutivas no site e no Supabase.
 
-## Estrutura
+## Estrutura principal
 
+```text
+index.html                 # painel, prompts, importação, login e sincronização
+i18n.js                    # dicionários e alternância PT/EN
+resume.js                  # leitura local de TXT, MD e PDF
+job-catalog-ui.js          # catálogo de cargos
+mobile-nav.js              # navegação móvel
+assets/vendor/pdfjs/       # PDF.js local e licença
+feedback.html              # envio privado de feedback
+supabase/migrations/       # migrações do banco
+tests/security_checks.py   # testes locais e HTTP
+SECURITY_AUDIT.md          # auditoria de segurança
+README.md                  # esta documentação
 ```
-index.html                    # painel, login e dados pessoais
-i18n.js                       # dicionários e alternância PT/EN
-resume.js                     # leitura local de currículo TXT/MD/PDF
-assets/vendor/pdfjs/          # PDF.js local e licença
-feedback.html                 # envio privado de feedback
-supabase/migrations/20261201_make_site_feedback_private.sql
-                              # migração que revoga leituras públicas
-tests/security_checks.py      # bateria de testes locais e HTTP
-SECURITY_AUDIT.md             # achados, correções e riscos residuais
-README.md                     # esta documentação
-```
-
-[CONFIRMAR: acrescente aqui qualquer arquivo novo, como o catálogo de cargos.]
 
 ## Limitações
 
-- A Manus pode errar prazos, requisitos, visto e remuneração. **Confirme sempre na página oficial da vaga.**
-- O site não rastreia vagas sozinho: a busca depende de você executar o prompt na Manus.
-- Logos e banners dependem de serviços externos e podem não aparecer.
-- O controle de abuso do feedback é básico.
-
-## Em desenvolvimento
-
-- [CONFIRMAR] Conector MCP para a Manus consultar as vagas salvas e evitar repetições sem copiar e colar. Apague se não for planejado.
-- Mais idiomas e mais países.
+- A Manus pode errar prazos, requisitos, visto e remuneração. Confirme os dados na página oficial da vaga.
+- O InternDex não rastreia vagas sozinho. A busca depende da execução do prompt na Manus.
+- Logos dependem de URLs HTTPS e de serviços externos de favicon.
+- O controle de abuso do formulário de feedback é básico.
 
 ## Autor
 

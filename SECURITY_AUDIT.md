@@ -1,4 +1,4 @@
-# Auditoria de segurança — Radar de Estágios
+# Auditoria de segurança — InternDex
 
 **Data:** 1º de dezembro de 2026
 **Alvo:** `https://gustavohcgit.github.io/InternDex/` e projeto Supabase `ypoynxcspxcojuijbamb`

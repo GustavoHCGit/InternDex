@@ -724,6 +724,11 @@ body:has(#ov-login:not([hidden])) #language-toggle { display: none !important; }
   .modal:not(.lp)::before { content: ''; display: block; width: 42px; height: 4px; margin: -10px auto 18px; border-radius: 99px; background: var(--line2); }
   .modal-foot { position: sticky; bottom: -1px; padding-top: 12px; background: linear-gradient(180deg, transparent, var(--surface) 22%); }
 }
+@media (min-width: 769px) and (max-width: 960px) {
+  #deadlines { display: flex; flex-direction: row; flex-wrap: nowrap; gap: 10px; overflow-x: scroll; overflow-y: hidden; padding: 2px 2px 8px; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: auto; }
+  #deadlines li { flex: 0 0 min(78vw, 320px); scroll-snap-align: start; border: 1px solid var(--line2); border-radius: 16px; background: rgba(255,255,255,.035); }
+  #deadlines li button:first-child { width: 100%; min-height: 88px; padding: 12px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .mobile-drawer { transition: none; }
   .mobile-fab:active { transform: none; }

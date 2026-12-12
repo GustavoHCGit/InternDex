@@ -157,6 +157,9 @@ class LocalSecurityTests(unittest.TestCase):
         self.assertIn('data-dismiss-deadline=', self.index)
         self.assertIn('localStorage.setItem(LS_DL', self.index)
         self.assertIn('.rail { order: 1;', self.index)
+        self.assertIn('@media (min-width: 961px)', self.index)
+        self.assertIn('#deadlines { max-height: calc(100dvh - 250px); overflow-y: auto;', self.index)
+        self.assertIn('.main { max-height: calc(100dvh - 64px); overflow-y: auto;', self.index)
         self.assertIn("ui.view = 'vagas'; vui.filter = 'abertas'; render();", self.index)
         self.assertIn('setInterval(function () { if (!document.hidden) render(); }, 60000);', self.index)
 

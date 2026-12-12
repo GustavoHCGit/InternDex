@@ -154,6 +154,9 @@ class LocalSecurityTests(unittest.TestCase):
         self.assertIn('function vacancyEventsOf(v)', self.index)
         self.assertIn('renderDeadlines(L, vagas)', self.index)
         self.assertIn('data-open-vaga=', self.index)
+        self.assertIn('data-dismiss-deadline=', self.index)
+        self.assertIn('localStorage.setItem(LS_DL', self.index)
+        self.assertIn('.rail { order: 1;', self.index)
         self.assertIn("ui.view = 'vagas'; vui.filter = 'abertas'; render();", self.index)
         self.assertIn('setInterval(function () { if (!document.hidden) render(); }, 60000);', self.index)
 
@@ -164,6 +167,7 @@ class LocalSecurityTests(unittest.TestCase):
         self.assertIn("lacunas", self.index)
         self.assertIn("dominio_empresa", self.index)
         self.assertIn("banner_url", self.index)
+        self.assertNotIn("var banner = '<div class=\"job-banner\"", self.index)
         self.assertIn("monoAv(v)", self.index)
         self.assertIn("assets/company-logos/grupo-boticario.png", self.index)
         self.assertIn("https://www.google.com/s2/favicons", self.index)

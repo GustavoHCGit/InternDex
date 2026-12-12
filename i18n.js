@@ -98,7 +98,7 @@ window.RADAR_I18N_DATA = {"pt":{"Radar de Estágios":"Radar de Estágios","Próx
       '4. Use YYYY-MM-DD dates. If the page omits a year, use the next year in which the date has not passed. If only a month or period is given, leave the date field empty and explain it in notes.\n\n' +
       '5. Never invent details. If information is missing, leave its field empty and note what is missing. Do not estimate pay or seniority. If pay is not explicitly stated, use “not provided”.\n\n' +
       '6. Set status to "inscrito" only if I say that I applied, and "interessado" if I say that I plan to apply. Keep all JSON keys and stored status values unchanged.\n\n' +
-      '7. Use a direct HTTPS URL for an official company logo only when verified. Use null when uncertain. Include the official company domain only when verified. A banner URL must be the Open Graph image from the job-posting page itself. Never invent URLs.\n\n' +
+      '7. For the company image, verify a direct HTTPS URL for the official company logo. Fill logo_url and dominio_empresa, and repeat the same values in legacy aliases logo and logoDominio. The logo must belong to the company, not the aggregator favicon or the job image. Use null when uncertain. A banner URL must be the Open Graph image from the job-posting page itself. Never invent URLs.\n\n' +
       '8. Return only a valid JSON code block with the same keys and structure used by my dashboard.\n\n' + deliveryEn('open “New application”, choose “Organize with Manus”, paste the JSON into “Manus response (JSON)”, and choose “Import”.');
   };
   window.prompt2 = function () {

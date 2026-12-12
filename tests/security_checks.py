@@ -141,6 +141,22 @@ class LocalSecurityTests(unittest.TestCase):
         self.assertIn("filters.cvLink = link.value.trim()", resume)
         self.assertIn("filters.cvAnexo = attached.checked", resume)
 
+    def test_logo_prompt_and_import_keep_canonical_and_legacy_fields(self):
+        self.assertIn('"logo_url": "URL HTTPS direta da logo oficial da empresa', self.index)
+        self.assertIn('"dominio_empresa": "domínio oficial da empresa', self.index)
+        self.assertIn('repita os mesmos valores nos aliases legados', self.index)
+        self.assertIn('logo_url: n.logo', self.index)
+        self.assertIn('m.logo_url = n.logo', self.index)
+        self.assertIn('m.dominio = n.logoDominio', self.index)
+        self.assertIn('Fill logo_url and dominio_empresa', self.i18n)
+
+    def test_deadline_rail_includes_unsaved_vacancies_and_refreshes(self):
+        self.assertIn('function vacancyEventsOf(v)', self.index)
+        self.assertIn('renderDeadlines(L, vagas)', self.index)
+        self.assertIn('data-open-vaga=', self.index)
+        self.assertIn("ui.view = 'vagas'; vui.filter = 'abertas'; render();", self.index)
+        self.assertIn('setInterval(function () { if (!document.hidden) render(); }, 60000);', self.index)
+
     def test_imported_compatibility_is_normalized_and_rendered(self):
         self.assertIn("compatibilidade: score", self.index)
         self.assertIn("score > 100", self.index)
